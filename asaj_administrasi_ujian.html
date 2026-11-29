@@ -371,6 +371,9 @@
           <button data-tab="daftar_nilai" onclick="switchTab('daftar_nilai')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-left transition text-slate-300 hover:bg-slate-800/70">
             <i data-lucide="award" class="w-4 h-4 shrink-0"></i> 19. Daftar Nilai Lengkap Siswa
           </button>
+          <button data-tab="paket_ruang" onclick="switchTab('paket_ruang')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-left transition text-slate-300 hover:bg-slate-800/70">
+            <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i> 20. Paket Berkas Ruang &amp; Kontrol
+          </button>
         </nav>
       </div>
 
@@ -584,7 +587,26 @@
               <i data-lucide="plus" class="w-4 h-4"></i> Tambah Peserta
             </button>
           </div>
-
+          <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="prefixUserCbt" value="peserta" placeholder="Prefix user..." class="w-28 px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs" />
+              <select id="modePassCbt" class="px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs">
+                <option value="angka6">Pass Angka (6 Digit)</option>
+                <option value="angka5">Pass Angka (5 Digit)</option>
+                <option value="alnum6">Pass Huruf+Angka (6 Krktr)</option>
+              </select>
+              <button onclick="generateUserPassBulk(false)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white flex items-center gap-1">
+                <i data-lucide="key-round" class="w-4 h-4"></i> Isi yang Kosong
+              </button>
+              <button onclick="generateUserPassBulk(true)" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white flex items-center gap-1">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Generate Ulang Semua
+              </button>
+              <button onclick="exportCbtAccountsCsv()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white flex items-center gap-1">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Unduh CSV CBT
+              </button>
+              <button onclick="addStudentRow()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i> Tambah Peserta
+              </button>
+            </div>
           <div class="overflow-x-auto max-h-[460px] border border-slate-700/70 rounded-xl">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-900 text-slate-300 sticky top-0 z-10">
@@ -1137,6 +1159,55 @@
           <div class="text-xs text-slate-400">Form Daftar Nilai resmi per kelas &amp; mapel dengan TTD Kepala Sekolah dan Guru Mapel.</div>
         </div>
         <div id="preview-daftar_nilai" class="print-workspace"></div>
+      </section>
+
+      <!-- =========================================================
+           MODUL 20: PAKET BERKAS HARIAN RUANG & PUSAT KONTROL UJIAN
+           ========================================================= -->
+      <section id="tab-paket_ruang" class="tab-section hidden space-y-4">
+        <div id="auditSummaryCards" class="no-print grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+
+        <div class="glass-panel rounded-2xl p-4 space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/70 pb-2.5">
+            <div>
+              <h3 class="text-sm font-bold text-white">Generator Paket Berkas Pengawas Per Ruang &amp; Sesi</h3>
+              <p class="text-xs text-slate-400">Menggabungkan Daftar Hadir Peserta + Berita Acara Pelaksanaan + Serah Terima Berkas secara otomatis sesuai jadwal &amp; pengawas bertugas.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportBackupJson()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup JSON
+              </button>
+              <label class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Pulihkan JSON
+                <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">1. Pilih Ruangan Ujian</label>
+              <select id="paketRuangSelect" onchange="renderPaketRuang()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">2. Pilih Hari / Tanggal Jadwal</label>
+              <select id="paketHariSelect" onchange="renderPaketRuang()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">3. Pilih Jam / Mata Pelajaran</label>
+              <select id="paketJamSelect" onchange="renderPaketRuang()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">4. Isi Paket Dokumen</label>
+              <select id="paketKomponenSelect" onchange="renderPaketRuang()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-semibold">
+                <option value="lengkap">Lengkap (Daftar Hadir + BA Pelaksanaan + Serah Terima)</option>
+                <option value="dh_ba">Daftar Hadir + BA Pelaksanaan Saja</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="preview-paket_ruang" class="print-workspace"></div>
       </section>
 
     </main>
@@ -4907,6 +4978,273 @@ function buildJsonResponse(obj) {
       saveLocalState();
       lucide.createIcons();
     });
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `SIMPAN8_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('File cadangan JSON berhasil diunduh!');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          appState = { ...appState, ...parsed };
+          saveLocalState();
+          populateAllForms();
+          refreshAllDropdowns();
+          renderActiveTab();
+          showToast('Data berhasil dipulihkan dari file backup JSON!');
+        } catch (err) {
+          showToast('Format file JSON tidak valid: ' + err.message, true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderPaketRuang() {
+      const rooms = getUniqueRooms();
+      const days = appState.settings.scheduleDays || [];
+      const activeRows = appState.schedule.filter(r => !r.istirahat);
+
+      const ruangSel = document.getElementById('paketRuangSelect');
+      const hariSel = document.getElementById('paketHariSelect');
+      const jamSel = document.getElementById('paketJamSelect');
+
+      if (ruangSel && ruangSel.options.length === 0) {
+        ruangSel.innerHTML = rooms.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+      }
+      if (hariSel && hariSel.options.length === 0) {
+        hariSel.innerHTML = days.map((d, idx) => `<option value="${idx}">${escapeHtml(d.tanggal || d.label)}</option>`).join('');
+      }
+      if (jamSel && jamSel.options.length === 0) {
+        jamSel.innerHTML = activeRows.map((r, idx) => `<option value="${idx}">Jam ${escapeHtml(r.jam)} (${escapeHtml(r.pukul)})</option>`).join('');
+      }
+
+      const ruang = ruangSel?.value || rooms[0] || 'RUANG 1';
+      const dayIdx = parseInt(hariSel?.value || '0', 10);
+      const jamIdx = parseInt(jamSel?.value || '0', 10);
+      const komponen = document.getElementById('paketKomponenSelect')?.value || 'lengkap';
+
+      const selectedDay = days[dayIdx] || { key: 'senin', label: 'SENIN', tanggal: '' };
+      const selectedJam = activeRows[jamIdx] || { jam: '1', pukul: '07.30 - 08.30', senin: '-' };
+      const mapel = selectedJam[selectedDay.key] || '-';
+      const hariTgl = selectedDay.tanggal || selectedDay.label;
+      const roomStudents = appState.students.filter(st => (st.ruang || 'RUANG 1') === ruang);
+
+      // Cari otomatis pengawas yang terjadwal di hari & ruang tersebut
+      const matchedProctors = [];
+      appState.staff.filter(p => p.peran !== 'Panitia').forEach(rawP => {
+        const norm = normalizeStaffItem(rawP);
+        const hit = norm.jadwalSlots.some(sl =>
+          String(sl.ruang || '').trim() === ruang &&
+          (!sl.hariTanggal || String(sl.hariTanggal).trim() === hariTgl)
+        );
+        if (hit) matchedProctors.push(norm);
+      });
+
+      const p1 = matchedProctors[0] || { nama: '( .................................................... )', nip: '.............................................' };
+      const p2 = matchedProctors[1] || null;
+
+      // Update Kartu Audit Kesiapan Data
+      const auditBox = document.getElementById('auditSummaryCards');
+      if (auditBox) {
+        const missingPhoto = appState.students.filter(st => !st.foto).length;
+        const missingNisn = appState.students.filter(st => !st.nisn).length;
+        auditBox.innerHTML = `
+          <div class="glass-panel rounded-xl p-3 border border-slate-700/70">
+            <div class="text-[11px] text-slate-400">Total Peserta / Ruang</div>
+            <div class="text-base font-extrabold text-white mt-0.5">${appState.students.length} Siswa <span class="text-xs font-normal text-cyan-300">(${rooms.length} Ruang)</span></div>
+          </div>
+          <div class="glass-panel rounded-xl p-3 border border-slate-700/70">
+            <div class="text-[11px] text-slate-400">Kelengkapan Foto Drive</div>
+            <div class="text-base font-extrabold ${missingPhoto === 0 ? 'text-emerald-400' : 'text-amber-300'} mt-0.5">${appState.students.length - missingPhoto}/${appState.students.length} Terisi</div>
+          </div>
+          <div class="glass-panel rounded-xl p-3 border border-slate-700/70">
+            <div class="text-[11px] text-slate-400">Kelengkapan NISN</div>
+            <div class="text-base font-extrabold ${missingNisn === 0 ? 'text-emerald-400' : 'text-amber-300'} mt-0.5">${appState.students.length - missingNisn}/${appState.students.length} Terisi</div>
+          </div>
+          <div class="glass-panel rounded-xl p-3 border border-slate-700/70">
+            <div class="text-[11px] text-slate-400">Pengawas Terdeteksi (${escapeHtml(ruang)})</div>
+            <div class="text-xs font-bold text-emerald-300 mt-1 truncate">${matchedProctors.length > 0 ? matchedProctors.map(x => x.nama).join(' & ') : 'Belum dijadwalkan di Tab 1D'}</div>
+          </div>
+        `;
+      }
+
+      const s = appState.settings;
+      const dhRows = roomStudents.map((st, idx) => {
+        const isOdd = (idx + 1) % 2 === 1;
+        return `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td style="text-align:center; font-weight:bold;">${escapeHtml(st.noPeserta)}</td>
+            <td style="text-align:center;">${escapeHtml(st.nisn)}</td>
+            <td>${escapeHtml(st.nama)}</td>
+            <td style="text-align:center;">${escapeHtml(st.kelas)}</td>
+            <td style="font-size:8pt;">${isOdd ? (idx + 1) + '.' : ''}</td>
+            <td style="font-size:8pt;">${!isOdd ? (idx + 1) + '.' : ''}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const page1DaftarHadir = `
+        <div class="a4-page a4-auto-height" style="font-size:9.5pt;">
+          ${buildFullKopHTML()}
+          <div style="text-align:center; margin-bottom:8px;">
+            <div style="font-size:11.5pt; font-weight:bold; text-decoration:underline;">DAFTAR HADIR PESERTA UJIAN</div>
+            <div style="font-size:10pt; font-weight:bold;">${escapeHtml(s.namaUjian)} - ${escapeHtml(s.tahunAjaran)}</div>
+          </div>
+          <table style="width:100%; font-size:9pt; margin-bottom:6px; border-collapse:collapse;">
+            <tr>
+              <td style="width:110px;">Ruang Ujian</td><td style="width:10px;">:</td><td><strong>${escapeHtml(ruang)}</strong></td>
+              <td style="width:110px;">Hari / Tanggal</td><td style="width:10px;">:</td><td><strong>${escapeHtml(hariTgl)}</strong></td>
+            </tr>
+            <tr>
+              <td>Mata Pelajaran</td><td>:</td><td><strong>${escapeHtml(mapel)}</strong></td>
+              <td>Pukul / Sesi</td><td>:</td><td><strong>Jam ${escapeHtml(selectedJam.jam)} (${escapeHtml(selectedJam.pukul)} WIB)</strong></td>
+            </tr>
+          </table>
+          <table class="doc-table" style="font-size:9pt; margin-bottom:12px;">
+            <thead>
+              <tr>
+                <th style="width:30px;">No</th>
+                <th style="width:88px;">No. Peserta</th>
+                <th style="width:90px;">NISN</th>
+                <th>Nama Peserta</th>
+                <th style="width:52px;">Kelas</th>
+                <th colspan="2" style="width:140px;">Tanda Tangan</th>
+              </tr>
+            </thead>
+            <tbody>${dhRows}</tbody>
+          </table>
+          <table style="width:100%; font-size:9pt; border-collapse:collapse; margin-top:10px; break-inside:avoid;">
+            <tr>
+              <td style="width:55%; vertical-align:top;">${buildFormalKepsekBlockHTML('Mengetahui,', false, 'paket_ruang')}</td>
+              <td style="width:45%; vertical-align:top;">
+                <div>Pengawas Ruang,</div>
+                <div style="height:52px;"></div>
+                <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(p1.nama)}</div>
+                <div>NIP. ${escapeHtml(p1.nip)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const page2BeritaAcara = `
+        <div class="a4-page" style="font-size:10.5pt; line-height:1.45;">
+          ${buildFullKopHTML()}
+          <div style="text-align:center; margin-bottom:10px;">
+            <div style="font-size:12pt; font-weight:bold; text-decoration:underline;">BERITA ACARA PELAKSANAAN UJIAN</div>
+            <div style="font-size:10pt; font-weight:bold;">${escapeHtml(s.namaUjian)} - ${escapeHtml(s.tahunAjaran)}</div>
+          </div>
+          <p style="text-align:justify; margin-bottom:8px;">
+            Pada hari <strong>${escapeHtml(hariTgl)}</strong>, telah diselenggarakan <strong>${escapeHtml(s.namaUjian)}</strong> di <strong>${escapeHtml(s.sekolah)}</strong> pada pukul <strong>${escapeHtml(selectedJam.pukul)} WIB</strong>:
+          </p>
+          <table style="width:100%; margin-bottom:10px; border-collapse:collapse;">
+            <tr><td style="width:210px; padding:2px 0;">1. Ruang Ujian</td><td style="width:12px;">:</td><td><strong>${escapeHtml(ruang)}</strong></td></tr>
+            <tr><td style="padding:2px 0;">2. Mata Pelajaran</td><td>:</td><td><strong>${escapeHtml(mapel)}</strong></td></tr>
+            <tr><td style="padding:2px 0;">3. Jumlah Peserta Seharusnya</td><td>:</td><td><strong>${roomStudents.length}</strong> orang</td></tr>
+            <tr><td style="padding:2px 0;">4. Jumlah Peserta Yang Hadir</td><td>:</td><td><span class="fill-blank" style="min-width:65px;"></span> orang</td></tr>
+            <tr><td style="padding:2px 0;">5. Jumlah Peserta Tidak Hadir</td><td>:</td><td><span class="fill-blank" style="min-width:65px;"></span> orang</td></tr>
+            <tr><td style="padding:2px 0;">6. Nomor Peserta Tidak Hadir</td><td>:</td><td><span class="fill-blank" style="min-width:240px;"></span></td></tr>
+          </table>
+          <div style="font-weight:bold; margin-bottom:4px;">Catatan Kejadian / Situasi Selama Pelaksanaan Ujian:</div>
+          <div style="border:1px solid #000; height:64px; padding:6px; margin-bottom:10px; font-size:9pt; color:#64748b;">
+            ................................................................................................................................................................................<br>
+            ................................................................................................................................................................................
+          </div>
+          <p style="text-align:justify; margin-bottom:6px;">Demikian Berita Acara ini dibuat dengan sebenarnya untuk diketahui dan dipergunakan sebagaimana mestinya.</p>
+          <table style="width:100%; border-collapse:collapse; text-align:center; margin-top:16px;">
+            <tr>
+              <td style="width:52%; vertical-align:top;">${buildFormalKepsekBlockHTML('Mengetahui,', false, 'paket_ruang')}</td>
+              <td style="width:48%; vertical-align:top;">
+                <div>Pengawas Ruang,</div>
+                <div style="height:52px;"></div>
+                <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(p1.nama)}</div>
+                <div>NIP. ${escapeHtml(p1.nip)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('preview-paket_ruang').innerHTML = page1DaftarHadir + page2BeritaAcara;
+    }
+    function createRandomPassword(mode) {
+      const digits = '23456789';
+      const safeChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const len = mode === 'angka5' ? 5 : 6;
+      const pool = (mode === 'angka6' || mode === 'angka5') ? digits : safeChars;
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        out += pool.charAt(Math.floor(Math.random() * pool.length));
+      }
+      return out;
+    }
+
+    function generateUserPassBulk(overwriteAll = false) {
+      if (!Array.isArray(appState.students) || appState.students.length === 0) {
+        showToast('Belum ada data siswa untuk digenerate.', true);
+        return;
+      }
+
+      const prefix = (document.getElementById('prefixUserCbt')?.value || 'peserta').trim();
+      const passMode = document.getElementById('modePassCbt')?.value || 'angka6';
+      const padWidth = String(appState.students.length).length < 3 ? 3 : String(appState.students.length).length;
+      let updatedCount = 0;
+
+      appState.students.forEach((st, idx) => {
+        const numSeq = String(idx + 1).padStart(padWidth, '0');
+        const cleanNoPeserta = String(st.noPeserta || '').replace(/[^a-zA-Z0-9]/g, '');
+        const candidateUser = prefix
+          ? `${prefix}${numSeq}`
+          : (cleanNoPeserta || `peserta${numSeq}`);
+
+        if (overwriteAll || !String(st.username || '').trim()) {
+          st.username = candidateUser;
+        }
+        if (overwriteAll || !String(st.password || '').trim()) {
+          st.password = createRandomPassword(passMode);
+        }
+        updatedCount++;
+      });
+
+      saveLocalState();
+      renderStudentTable();
+      renderActiveTab();
+      showToast(`Username & Password CBT diperbarui (${updatedCount} data siswa). Klik "Simpan ke Sheets" untuk menyimpan ke cloud.`);
+    }
+
+    function exportCbtAccountsCsv() {
+      const headers = ['No', 'No_Peserta', 'NISN', 'Nama_Peserta', 'Kelas', 'Ruang', 'Username_CBT', 'Password_CBT'];
+      const rows = appState.students.map((st, idx) => [
+        idx + 1,
+        st.noPeserta || '',
+        st.nisn || '',
+        st.nama || '',
+        st.kelas || '',
+        st.ruang || '',
+        st.username || '',
+        st.password || ''
+      ]);
+
+      const csvContent = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\r\n');
+
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Akun_CBT_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      showToast('File CSV Akun CBT berhasil diunduh!');
+    }
   </script>
 </body>
 </html>
