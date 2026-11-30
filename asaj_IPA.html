@@ -806,6 +806,30 @@
     </div>
   </div>
 
+  <!-- MODAL PEMBATASAN RESET 10X & PASSWORD ADMIN -->
+  <div id="admin-unlock-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <i class="fa-solid fa-user-lock modal-icon-danger"></i>
+      <h3>Batas Reset Ujian Tercapai (10x)</h3>
+      <p id="admin-unlock-msg">
+        Peserta <b id="locked-student-name">-</b> telah tercatat melakukan pelanggaran/reset sebanyak <b>10 kali</b> pada hari ini. Ujian dihentikan sementara untuk hari ini dan dapat dilanjutkan kembali esok hari, atau dibuka sekarang menggunakan <b>Password Admin/Pengawas</b>.
+      </p>
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label for="input-admin-unlock-pass">Password Admin / Pengawas</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-key input-icon"></i>
+          <input type="password" id="input-admin-unlock-pass" placeholder="Masukkan Password Admin" onkeypress="if(event.key==='Enter') verifyAdminUnlockPassword()">
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-secondary" onclick="closeAdminUnlockModal()">Tutup</button>
+        <button class="btn-primary" style="background: linear-gradient(135deg, #ef4444, #8b5cf6);" onclick="verifyAdminUnlockPassword()">
+          <i class="fa-solid fa-unlock"></i> Buka Akses
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL HASIL SKOR SISWA -->
   <div id="score-modal" class="modal-overlay hidden">
     <div class="modal-card modal-score-card">
@@ -851,6 +875,11 @@
     
     // URL CSV SKOR AKHIR (UNTUK MODAL JIKA UJIAN DITUTUP)
     const SCORE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTr8wxIym4rsar67A1_qfTVAEK7n12a4zmNOeGI3IXABIRJUPCd1hxCGyX9-cIq7Xs9osFyJXg_6unv/pub?gid=1306770666&single=true&output=csv";
+
+    // URL CSV CATATAN RESET / PELANGGARAN (SHEET REPORT)
+    const REPORT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTr8wxIym4rsar67A1_qfTVAEK7n12a4zmNOeGI3IXABIRJUPCd1hxCGyX9-cIq7Xs9osFyJXg_6unv/pub?gid=1689434596&single=true&output=csv";
+    const ADMIN_UNLOCK_PASSWORD = "nedacitra@8";
+    const MAX_VIOLATIONS_PER_SESSION = 10;
 
     const SCHEDULE_CONFIG = {
       closeTime: "2099-12-31T09:59:59+07:00",
@@ -1387,6 +1416,7 @@
     let quizActive = false;
     let isExamSessionActive = false; // True saat masuk menu/soal fullscreen
     let csvScoresData = [];
+    let lockedStudentCandidate = null; // Menyimpan kandidat siswa yang terblokir 10x reset
 
     window.onload = function() {
       checkAccessSchedule();
@@ -1512,9 +1542,168 @@
     }
 
     // ==========================================
+    // FITUR TAMBAHAN: CEK BATAS 10X RESET / PELANGGARAN HARI INI
+    // ==========================================
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getStudentUnlockOffset(studentName) {
+      const key = `asaj_unlock_offset_${getTodayDateString()}_${studentName.toLowerCase().trim()}`;
+      return parseInt(localStorage.getItem(key) || "0", 10);
+    }
+
+    function setStudentUnlockOffset(studentName, offsetValue) {
+      const key = `asaj_unlock_offset_${getTodayDateString()}_${studentName.toLowerCase().trim()}`;
+      localStorage.setItem(key, String(offsetValue));
+    }
+
+    function getLocalTodayViolationCount(studentName) {
+      const key = `asaj_local_violations_${getTodayDateString()}_${studentName.toLowerCase().trim()}`;
+      return parseInt(localStorage.getItem(key) || "0", 10);
+    }
+
+    function incrementLocalTodayViolationCount(studentName) {
+      const key = `asaj_local_violations_${getTodayDateString()}_${studentName.toLowerCase().trim()}`;
+      const current = getLocalTodayViolationCount(studentName) + 1;
+      localStorage.setItem(key, String(current));
+      return current;
+    }
+
+    function isRowFromToday(row) {
+      const now = new Date();
+      const y = String(now.getFullYear());
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const mNoPad = String(now.getMonth() + 1);
+      const dNoPad = String(now.getDate());
+
+      const monthNamesID = ["jan", "feb", "mar", "apr", "mei", "jun", "jul", "agu", "sep", "okt", "nov", "des"];
+      const monthNamesEN = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+      const mID = monthNamesID[now.getMonth()];
+      const mEN = monthNamesEN[now.getMonth()];
+
+      const rowJoined = row.join(" ").toLowerCase();
+      // Cek apakah baris memuat informasi tanggal/waktu
+      const hasDatePattern = /\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{2,4}|\d{1,2}\s+[a-z]{3,9}\s+\d{4}/.test(rowJoined);
+      if (!hasDatePattern) {
+        // Jika sheet Report tidak memiliki kolom tanggal, anggap seluruh catatan berlaku
+        return true;
+      }
+
+      const patterns = [
+        `${y}-${m}-${d}`,
+        `${y}/${m}/${d}`,
+        `${d}/${m}/${y}`,
+        `${d}-${m}-${y}`,
+        `${mNoPad}/${dNoPad}/${y}`,
+        `${dNoPad}/${mNoPad}/${y}`,
+        `${d} ${mID} ${y}`,
+        `${dNoPad} ${mID} ${y}`,
+        `${d} ${mEN} ${y}`,
+        `${dNoPad} ${mEN} ${y}`
+      ];
+
+      return patterns.some(p => rowJoined.includes(p));
+    }
+
+    async function fetchTodayViolationCountForStudent(studentName) {
+      const targetName = studentName.toLowerCase().trim();
+      const localCount = getLocalTodayViolationCount(studentName);
+      try {
+        const cacheBuster = `&t=${Date.now()}`;
+        const res = await fetch(REPORT_CSV_URL + cacheBuster);
+        if (!res.ok) throw new Error("Gagal membaca CSV Report");
+        const csvText = await res.text();
+        const rows = parseCSVLines(csvText);
+        if (rows.length < 2) return localCount;
+
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        const idxNama = headers.findIndex(h => h.includes('nama'));
+
+        let csvCount = 0;
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!isRowFromToday(r)) continue;
+
+          if (idxNama !== -1 && r[idxNama]) {
+            if (r[idxNama].toLowerCase().trim() === targetName) {
+              csvCount++;
+            }
+          } else {
+            // Fallback jika header nama tidak standar
+            if (r.some(cell => cell.toLowerCase().trim() === targetName)) {
+              csvCount++;
+            }
+          }
+        }
+        return Math.max(csvCount, localCount);
+      } catch (err) {
+        console.warn("Fallback ke hitungan lokal pelanggaran:", err);
+        return localCount;
+      }
+    }
+
+    function openAdminUnlockModal(studentObj, totalCount) {
+      lockedStudentCandidate = { student: studentObj, totalCount: totalCount };
+      document.getElementById("locked-student-name").innerText = studentObj.nama;
+      document.getElementById("admin-unlock-msg").innerHTML = `
+        Peserta <b>${studentObj.nama}</b> telah tercatat melakukan pelanggaran/reset sebanyak <b>${totalCount} kali</b> pada hari ini. Ujian dihentikan sementara untuk hari ini dan dapat dilanjutkan kembali esok hari, atau dibuka sekarang menggunakan <b>Password Admin/Pengawas</b> (mendapat tambahan 10 kesempatan reset).
+      `;
+      document.getElementById("input-admin-unlock-pass").value = "";
+      document.getElementById("admin-unlock-modal").classList.remove("hidden");
+    }
+
+    function closeAdminUnlockModal() {
+      lockedStudentCandidate = null;
+      document.getElementById("admin-unlock-modal").classList.add("hidden");
+    }
+
+    function verifyAdminUnlockPassword() {
+      const inputPass = document.getElementById("input-admin-unlock-pass").value.trim();
+      if (!lockedStudentCandidate) return;
+
+      if (inputPass !== ADMIN_UNLOCK_PASSWORD) {
+        showInfoModal("Password Admin salah! Akses ujian tetap dikunci untuk hari ini.");
+        return;
+      }
+
+      const { student, totalCount } = lockedStudentCandidate;
+      // Set offset baru sehingga siswa mendapat jatah 10x kesempatan reset berikutnya
+      setStudentUnlockOffset(student.nama, totalCount);
+      closeAdminUnlockModal();
+      proceedToStudentConfirmation(student);
+    }
+
+    function proceedToStudentConfirmation(matched) {
+      pendingStudent = matched;
+
+      // Isi kartu konfirmasi data siswa
+      const fotoEl = document.getElementById("verify-foto");
+      fotoEl.src = matched.foto_url && matched.foto_url.startsWith("http")
+        ? matched.foto_url
+        : getAvatarFallback(matched.nama);
+      fotoEl.onerror = function() { this.src = getAvatarFallback(matched.nama); };
+
+      document.getElementById("verify-nama").innerText = matched.nama;
+      document.getElementById("verify-kelas-badge").innerText = `Kelas ${matched.kelas} • Ruang ${matched.ruang}`;
+      document.getElementById("verify-nopeserta").innerText = matched.no_peserta;
+      document.getElementById("verify-nisn").innerText = matched.nisn;
+      document.getElementById("verify-kelas").innerText = matched.kelas;
+      document.getElementById("verify-ruang").innerText = matched.ruang;
+
+      document.getElementById("login-page").classList.add("hidden");
+      document.getElementById("confirm-student-page").classList.remove("hidden");
+    }
+
+    // ==========================================
     // PROSES LOGIN & KONFIRMASI DATA SISWA
     // ==========================================
-    function handleLogin() {
+    async function handleLogin() {
       const userVal = document.getElementById("input-username").value.trim();
       const passVal = document.getElementById("input-password").value.trim();
 
@@ -1537,24 +1726,24 @@
         return;
       }
 
-      pendingStudent = matched;
+      const btnLogin = document.getElementById("btn-login");
+      const originalBtnHTML = btnLogin.innerHTML;
+      btnLogin.disabled = true;
+      btnLogin.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa riwayat peserta...';
 
-      // Isi kartu konfirmasi data siswa
-      const fotoEl = document.getElementById("verify-foto");
-      fotoEl.src = matched.foto_url && matched.foto_url.startsWith("http")
-        ? matched.foto_url
-        : getAvatarFallback(matched.nama);
-      fotoEl.onerror = function() { this.src = getAvatarFallback(matched.nama); };
+      const totalTodayViolations = await fetchTodayViolationCountForStudent(matched.nama);
+      const unlockOffset = getStudentUnlockOffset(matched.nama);
+      const effectiveViolations = totalTodayViolations - unlockOffset;
 
-      document.getElementById("verify-nama").innerText = matched.nama;
-      document.getElementById("verify-kelas-badge").innerText = `Kelas ${matched.kelas} • Ruang ${matched.ruang}`;
-      document.getElementById("verify-nopeserta").innerText = matched.no_peserta;
-      document.getElementById("verify-nisn").innerText = matched.nisn;
-      document.getElementById("verify-kelas").innerText = matched.kelas;
-      document.getElementById("verify-ruang").innerText = matched.ruang;
+      btnLogin.disabled = false;
+      btnLogin.innerHTML = originalBtnHTML;
 
-      document.getElementById("login-page").classList.add("hidden");
-      document.getElementById("confirm-student-page").classList.remove("hidden");
+      if (effectiveViolations >= MAX_VIOLATIONS_PER_SESSION) {
+        openAdminUnlockModal(matched, totalTodayViolations);
+        return;
+      }
+
+      proceedToStudentConfirmation(matched);
     }
 
     function cancelConfirmation() {
@@ -1914,6 +2103,10 @@
     function logViolationToSheet(catatanTeks) {
       const nama = currentStudent ? currentStudent.nama : "Anonim";
       const kelas = currentStudent ? currentStudent.kelas : "-";
+
+      if (currentStudent && currentStudent.nama) {
+        incrementLocalTodayViolationCount(currentStudent.nama);
+      }
 
       const payload = {
         action: "logViolation",
