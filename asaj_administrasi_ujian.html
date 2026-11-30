@@ -5347,7 +5347,26 @@ function buildJsonResponse(obj) {
     /* =====================================================================
        MODUL 16: JURNAL AGENDA & KARTU KENDALI SISWA
        ===================================================================== */
-    function renderJurnalSiswa() {
+    function buildAgendaRowsFromSchedule() {
+      const days = appState.settings.scheduleDays || [];
+      const items = [];
+      days.forEach(d => {
+        (appState.schedule || []).forEach(row => {
+          if (!row.istirahat) {
+            const mapel = String(row[d.key] || '').trim();
+            if (mapel && mapel !== '-' && mapel.toUpperCase() !== 'ISTIRAHAT') {
+              items.push({
+                hariTanggal: d.tanggal || d.label,
+                mapel: mapel,
+                pukul: row.pukul || ''
+              });
+            }
+          }
+        });
+      });
+      return items;
+    }
+       function renderJurnalSiswa() {
       const ruangFilter = document.getElementById('filterRuangJurnal').value || 'ALL';
       const opsiParaf = document.getElementById('opsiParafJurnal')?.value || 'keduanya';
       const perPage = parseInt(document.getElementById('kolomCetakJurnal')?.value || '4', 10);
