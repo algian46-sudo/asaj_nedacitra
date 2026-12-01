@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrasi Ujian Praktik ASAJ - SIMPAN-8</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --glass-bg: rgba(15, 23, 42, 0.68);
+      --glass-card: rgba(255, 255, 255, 0.08);
+      --glass-panel: rgba(248, 250, 252, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-dark: rgba(15, 23, 42, 0.12);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #0f172a;
+      background-color: #090d16;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(20, 184, 166, 0.24), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(99, 102, 241, 0.24), transparent 38%),
+        radial-gradient(circle at 78% 85%, rgba(245, 158, 11, 0.16), transparent 40%),
+        linear-gradient(145deg, #070b14 0%, #0f172a 55%, #111c33 100%);
+      background-attachment: fixed;
+    }
+
+    /* Efek Glass pada Header & Navigasi */
+    .glass-header {
+      background: rgba(11, 17, 30, 0.72);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Panel Utama Frosted Glass Terang (Nyaman Dibaca & Diisi) */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
+    }
+
+    /* Sub-kartu Glass Lembut di Dalam Tab */
+    .glass-subcard {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(241, 245, 249, 0.65));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .glass-subcard:hover {
+      border-color: rgba(13, 148, 136, 0.45);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(100, 116, 139, 0.32);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    }
+
+    .glass-pill-badge {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.28), rgba(99, 102, 241, 0.28));
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Area Cetak A4 Tetap Bersih Kertas Putih */
+    .a4-page {
+      width: 210mm;
+      min-height: 296mm;
+      background: #ffffff;
+      color: #000000;
+      padding: 12mm 14mm;
+      margin: 0 auto 16px auto;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      box-sizing: border-box;
+      border-radius: 4px;
+    }
+
+    .print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+    }
+
+    .print-table th,
+    .print-table td {
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      vertical-align: top;
+    }
+
+    .print-table th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-area {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .a4-page {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 auto !important;
+        padding: 4mm 6mm !important;
+        width: 100% !important;
+        min-height: auto !important;
+        page-break-after: always;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+      }
+      .print-table thead {
+        display: table-header-group;
+      }
+      .print-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- TOPBAR KONTROL (TIDAK IKUT TERCETAK) -->
+  <!-- TOPBAR KONTROL GLASS (TIDAK IKUT TERCETAK) -->
+  <header class="no-print glass-header text-white sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="glass-pill-badge px-2.5 py-0.5 text-xs font-bold rounded-full text-teal-200">
+            SIMPAN-8 PRAKTIK
+          </span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight bg-gradient-to-r from-white via-teal-100 to-indigo-200 bg-clip-text text-transparent">
+            Administrasi Ujian Praktik ASAJ
+          </h1>
+        </div>
+        <p id="statusBar" class="text-xs text-teal-300 mt-0.5">Siap digunakan • Data induk terhubung ke SIMPAN-8</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" onclick="fetchFromCloud()"
+          class="px-3 py-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/35 text-sky-100 font-semibold backdrop-blur-md transition">
+          Tarik Data Sheets
+        </button>
+        <button type="button" onclick="savePraktikToCloud()"
+          class="px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/35 text-emerald-100 font-semibold backdrop-blur-md transition">
+          Simpan ke Sheets
+        </button>
+        <button type="button" onclick="exportBackupJson()"
+          class="px-3 py-1.5 rounded-lg bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-300/35 text-indigo-100 font-semibold backdrop-blur-md transition">
+          Export JSON
+        </button>
+        <label class="px-3 py-1.5 rounded-lg bg-violet-500/25 hover:bg-violet-500/40 border border-violet-300/35 text-violet-100 font-semibold backdrop-blur-md transition cursor-pointer">
+          Import JSON
+          <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)" />
+        </label>
+        <button type="button" onclick="window.print()"
+          class="px-3 py-1.5 rounded-lg bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/35 text-amber-100 font-semibold backdrop-blur-md transition">
+          Cetak A4
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVIGASI TAB GLASS -->
+    <nav class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-wrap gap-1.5 text-xs">
+      <button type="button" data-tab="pengaturan" onclick="switchTab('pengaturan')"
+        class="tab-btn px-3 py-1.5 rounded-lg font-semibold bg-gradient-to-r from-teal-500/80 to-emerald-500/80 text-white border border-white/25 shadow">
+        1. Pengaturan
+      </button>
+      <button type="button" data-tab="mapel" onclick="switchTab('mapel')"
+        class="tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/5 text-slate-300 hover:bg-white/15 border border-white/10 transition">
+        2. Mapel & Sarpras
+      </button>
+      <button type="button" data-tab="jadwal" onclick="switchTab('jadwal')"
+        class="tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/5 text-slate-300 hover:bg-white/15 border border-white/10 transition">
+        3. Jadwal & Kelompok
+      </button>
+      <button type="button" data-tab="absensi" onclick="switchTab('absensi')"
+        class="tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/5 text-slate-300 hover:bg-white/15 border border-white/10 transition">
+        4. Daftar Hadir (A4)
+      </button>
+      <button type="button" data-tab="berita_acara" onclick="switchTab('berita_acara')"
+        class="tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/5 text-slate-300 hover:bg-white/15 border border-white/10 transition">
+        5. Berita Acara (A4)
+      </button>
+      <button type="button" data-tab="nilai" onclick="switchTab('nilai')"
+        class="tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/5 text-slate-300 hover:bg-white/15 border border-white/10 transition">
+        6. Nilai & Susulan
+      </button>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-7xl mx-auto px-4 py-5 print-area">
+
+    <!-- TAB 1: PENGATURAN -->
+    <section id="panel-pengaturan" class="tab-panel bg-white rounded-xl p-5 shadow">
+      <h2 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2">Pengaturan Identitas & Koneksi Google Sheets</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="md:col-span-2">
+          <label class="block font-semibold text-slate-700 mb-1">URL Web App Google Apps Script (/exec)</label>
+          <input id="inpGasUrl" type="text" class="w-full border rounded-lg px-3 py-2 text-xs font-mono"
+            oninput="updateSetting('gasUrl', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah</label>
+          <input id="inpSekolah" type="text" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('namaSekolah', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tahun Ajaran & Jenis Ujian</label>
+          <input id="inpKegiatan" type="text" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('namaKegiatan', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Kepala Sekolah</label>
+          <input id="inpKepsek" type="text" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('kepalaSekolah', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
+          <input id="inpNipKepsek" type="text" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('nipKepsek', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Ketua Panitia Ujian Praktik</label>
+          <input id="inpKetuaPanitia" type="text" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('ketuaPanitia', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">NIP / Keterangan Ketua Panitia</label>
+          <input id="inpNipPanitia" type="text" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('nipPanitia', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tempat & Tanggal Dokumen</label>
+          <input id="inpTempatTanggal" type="text" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('tempatTanggal', this.value)" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">KKM / Kriteria Minimal Praktik</label>
+          <input id="inpKkm" type="number" min="0" max="100" class="w-full border rounded-lg px-3 py-2"
+            oninput="updateSetting('kkm', Number(this.value || 75))" />
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+        <div>
+          Data induk dimuat dari SIMPAN-8:
+          <strong id="infoIndukCount">0 Siswa • 0 Guru/Panitia</strong>
+        </div>
+        <button onclick="savePraktikToCloud()" class="px-4 py-2 rounded-lg bg-teal-700 text-white font-semibold hover:bg-teal-600">
+          Simpan Pengaturan Praktik ke Sheets
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: MAPEL & SARPRAS -->
+    <section id="panel-mapel" class="tab-panel hidden bg-white rounded-xl p-5 shadow">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b pb-2">
+        <h2 class="text-lg font-bold text-slate-800">Mata Pelajaran Praktik, Penguji & Kebutuhan Alat/Bahan</h2>
+        <button type="button" onclick="addMapelPraktik()" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-500">
+  + Tambah Mapel Praktik
+</button>
+      </div>
+      <div id="mapelList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: JADWAL & KELOMPOK -->
+    <section id="panel-jadwal" class="tab-panel hidden bg-white rounded-xl p-5 shadow">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b pb-2">
+        <h2 class="text-lg font-bold text-slate-800">Jadwal Sesi / Kelompok Ujian Praktik</h2>
+        <button onclick="addJadwalPraktik()" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-500">
+          + Tambah Sesi / Kelompok
+        </button>
+      </div>
+      <div id="jadwalList" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: DAFTAR HADIR (A4) -->
+    <section id="panel-absensi" class="tab-panel hidden">
+      <div class="no-print bg-white rounded-xl p-4 shadow mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <label class="font-semibold text-slate-700">Pilih Jadwal / Sesi:</label>
+          <select id="selAbsenJadwal" onchange="renderAbsensiTab()" class="border rounded-lg px-3 py-1.5 text-sm"></select>
+        </div>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-500">
+          Cetak Daftar Hadir Ini
+        </button>
+      </div>
+      <div id="preview-absensi"></div>
+    </section>
+
+    <!-- TAB 5: BERITA ACARA (A4) -->
+    <section id="panel-berita_acara" class="tab-panel hidden">
+      <div class="no-print bg-white rounded-xl p-4 shadow mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <label class="font-semibold text-slate-700">Pilih Jenis BA:</label>
+          <select id="selJenisBa" onchange="renderBeritaAcaraTab()" class="border rounded-lg px-3 py-1.5 text-sm">
+            <option value="Pelaksanaan">Berita Acara Pelaksanaan Ujian Praktik</option>
+            <option value="Penyerahan Nilai">Berita Acara Penyerahan Nilai Praktik</option>
+          </select>
+          <label class="font-semibold text-slate-700 ml-2">Jadwal / Mapel:</label>
+          <select id="selBaJadwal" onchange="renderBeritaAcaraTab()" class="border rounded-lg px-3 py-1.5 text-sm"></select>
+        </div>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-500">
+          Cetak Berita Acara
+        </button>
+      </div>
+      <div id="preview-berita_acara"></div>
+    </section>
+
+    <!-- TAB 6: NILAI & SUSULAN -->
+    <section id="panel-nilai" class="tab-panel hidden bg-white rounded-xl p-5 shadow">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 border-b pb-3">
+        <h2 class="text-lg font-bold text-slate-800">Input & Rekap Nilai Ujian Praktik (Termasuk Susulan)</h2>
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <label class="font-semibold text-slate-700">Mapel Praktik:</label>
+          <select id="selNilaiMapel" onchange="renderNilaiTab()" class="border rounded-lg px-3 py-1.5 text-sm"></select>
+          <label class="font-semibold text-slate-700 ml-2">Filter Kelas:</label>
+          <select id="selNilaiKelas" onchange="renderNilaiTab()" class="border rounded-lg px-3 py-1.5 text-sm"></select>
+        </div>
+      </div>
+      <div id="nilaiTableWrap" class="overflow-x-auto"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwVHCJ83UkHzcFHFX1RCpt7SCLWl3qot92hOcRWFdfUd-rBynomK5a5xXlTQar-_6So/exec';
+    const STORAGE_KEY = 'SIMPAN8_PRAKTIK_STATE_V1';
+
+    let state = {
+      activeTab: 'pengaturan',
+      // Data induk dari SIMPAN-8 (hanya dibaca agar aman)
+      students: [],
+      staff: [],
+      // Data khusus Ujian Praktik
+      praktik: {
+        settings: {
+          gasUrl: DEFAULT_GAS_URL,
+          namaSekolah: 'SMP NEGERI 8 CIKARANG UTARA',
+          namaKegiatan: 'ASESMEN SUMATIF AKHIR JENJANG (ASAJ) - UJIAN PRAKTIK TAHUN AJARAN 2026/2027',
+          kepalaSekolah: 'Hasanah Aisah, M.Pd',
+          nipKepsek: '196902031998022005',
+          ketuaPanitia: 'Algian Manggara, S.Agr',
+          nipPanitia: 'NIP. 199404122025211046',
+          tempatTanggal: 'Bekasi, Desember 2026',
+          kkm: 75
+        },
+        mapel: [
+          {
+            idMapel: 'MP1',
+            namaMapel: 'Ilmu Pengetahuan Alam (IPA)',
+            jenisPelaksanaan: 'Kelompok',
+            ruangTempat: 'Laboratorium IPA',
+            pengujiUtama: '',
+            pengujiPendamping: '',
+            alatBahanSarpras: 'Gelas ukur, termometer, larutan uji, LKPD praktik',
+            rubrik: []
+          },
+          {
+            idMapel: 'MP2',
+            namaMapel: 'Seni Rupa',
+            jenisPelaksanaan: 'Individu',
+            ruangTempat: 'Ruang Kelas / Studio Seni',
+            pengujiUtama: '',
+            pengujiPendamping: '',
+            alatBahanSarpras: 'Kertas gambar A3, cat/spidol/krayon, alat tulis',
+            rubrik: []
+          }
+        ],
+        jadwal: [],
+        absensi: [],
+        beritaAcara: [],
+        nilai: []
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById('statusBar');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError ? 'text-xs text-rose-400 mt-0.5' : 'text-xs text-teal-300 mt-0.5';
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          students: state.students,
+          staff: state.staff,
+          praktik: state.praktik
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.students)) state.students = parsed.students;
+        if (Array.isArray(parsed.staff)) state.staff = parsed.staff;
+        if (parsed.praktik && typeof parsed.praktik === 'object') {
+          state.praktik = {
+            ...state.praktik,
+            ...parsed.praktik,
+            settings: {
+              ...state.praktik.settings,
+              ...(parsed.praktik.settings || {})
+            }
+          };
+        }
+      } catch (e) {}
+    }
+
+    function updateSetting(key, val) {
+      state.praktik.settings[key] = val;
+      if (key === 'namaSekolah' || key === 'kepalaSekolah' || key === 'nipKepsek' || key === 'namaKegiatan') {
+        renderAll();
+      } else {
+        saveLocal();
+      }
+    }
+
+    async function fetchFromCloud() {
+      const url = (state.praktik.settings.gasUrl || DEFAULT_GAS_URL).trim();
+      if (!url) {
+        setStatus('URL Google Apps Script belum diisi.', true);
+        return;
+      }
+      setStatus('Menarik data SIMPAN-8 & Ujian Praktik dari Google Sheets...');
+      try {
+        const res = await fetch(url, { method: 'GET' });
+        const json = await res.json();
+        if (json.status !== 'success' || !json.data) {
+          throw new Error(json.message || 'Respon tidak valid');
+        }
+
+        if (Array.isArray(json.data.students)) state.students = json.data.students;
+        if (Array.isArray(json.data.staff)) state.staff = json.data.staff;
+
+        const p = json.data.praktik || {};
+        state.praktik = {
+          settings: {
+            ...state.praktik.settings,
+            ...(p.settings || {})
+          },
+          mapel: Array.isArray(p.mapel) && p.mapel.length ? p.mapel : state.praktik.mapel,
+          jadwal: Array.isArray(p.jadwal) ? p.jadwal : [],
+          absensi: Array.isArray(p.absensi) ? p.absensi : [],
+          beritaAcara: Array.isArray(p.beritaAcara) ? p.beritaAcara : [],
+          nilai: Array.isArray(p.nilai) ? p.nilai : []
+        };
+
+        saveLocal();
+        renderAll();
+        setStatus('Berhasil menarik data (' + state.students.length + ' siswa, ' + state.praktik.mapel.length + ' mapel praktik).');
+      } catch (err) {
+        setStatus('Gagal tarik data: ' + err.message, true);
+      }
+    }
+
+    async function savePraktikToCloud() {
+      const url = (state.praktik.settings.gasUrl || DEFAULT_GAS_URL).trim();
+      if (!url) {
+        setStatus('URL Google Apps Script belum diisi.', true);
+        return;
+      }
+      saveLocal();
+      setStatus('Menyimpan data Ujian Praktik ke Google Sheets...');
+      try {
+        // Hanya kirim payload.praktik agar sheet utama SIMPAN-8 tidak tersentuh
+        const payload = { praktik: state.praktik };
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        setStatus('Data Ujian Praktik berhasil dikirim ke Google Sheets (' + new Date().toLocaleTimeString('id-ID') + ').');
+      } catch (err) {
+        setStatus('Gagal mengirim data: ' + err.message, true);
+      }
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify({ praktik: state.praktik }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'backup_ujian_praktik_simpan8.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const p = data.praktik || data;
+          state.praktik = {
+            ...state.praktik,
+            ...p,
+            settings: { ...state.praktik.settings, ...(p.settings || {}) }
+          };
+          saveLocal();
+          renderAll();
+          setStatus('Backup JSON berhasil diimpor.');
+        } catch (err) {
+          setStatus('File JSON tidak valid: ' + err.message, true);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const activePanel = document.getElementById('panel-' + tabName);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      const activePalette = {
+        pengaturan: 'bg-gradient-to-r from-teal-500/85 to-emerald-500/85 text-white border border-white/30 shadow',
+        mapel: 'bg-gradient-to-r from-sky-500/85 to-cyan-500/85 text-white border border-white/30 shadow',
+        jadwal: 'bg-gradient-to-r from-indigo-500/85 to-violet-500/85 text-white border border-white/30 shadow',
+        absensi: 'bg-gradient-to-r from-amber-500/85 to-orange-500/85 text-white border border-white/30 shadow',
+        berita_acara: 'bg-gradient-to-r from-rose-500/85 to-pink-500/85 text-white border border-white/30 shadow',
+        nilai: 'bg-gradient-to-r from-emerald-500/85 to-teal-500/85 text-white border border-white/30 shadow'
+      };
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const key = btn.dataset.tab;
+        const isActive = key === tabName;
+        btn.className = isActive
+          ? `tab-btn px-3 py-1.5 rounded-lg font-semibold ${activePalette[key] || activePalette.pengaturan}`
+          : 'tab-btn px-3 py-1.5 rounded-lg font-semibold bg-white/5 text-slate-300 hover:bg-white/15 border border-white/10 transition';
+      });
+
+      if (tabName === 'absensi') renderAbsensiTab();
+      if (tabName === 'berita_acara') renderBeritaAcaraTab();
+      if (tabName === 'nilai') renderNilaiTab();
+    }
+
+    function syncPengaturanInputs() {
+      const s = state.praktik.settings;
+      document.getElementById('inpGasUrl').value = s.gasUrl || '';
+      document.getElementById('inpSekolah').value = s.namaSekolah || '';
+      document.getElementById('inpKegiatan').value = s.namaKegiatan || '';
+      document.getElementById('inpKepsek').value = s.kepalaSekolah || '';
+      document.getElementById('inpNipKepsek').value = s.nipKepsek || '';
+      document.getElementById('inpKetuaPanitia').value = s.ketuaPanitia || '';
+      document.getElementById('inpNipPanitia').value = s.nipPanitia || '';
+      document.getElementById('inpTempatTanggal').value = s.tempatTanggal || '';
+      document.getElementById('inpKkm').value = s.kkm ?? 75;
+      document.getElementById('infoIndukCount').textContent =
+        state.students.length + ' Siswa • ' + state.staff.length + ' Guru/Panitia';
+    }
+
+    function addMapelPraktik() {
+  if (!Array.isArray(state.praktik.mapel)) {
+    state.praktik.mapel = [];
+  }
+  const idx = state.praktik.mapel.length + 1;
+  const newItem = {
+    idMapel: 'MP' + Date.now().toString().slice(-5) + idx,
+    namaMapel: 'Mapel Praktik ' + idx,
+    jenisPelaksanaan: 'Individu',
+    ruangTempat: 'Ruang Praktik',
+    pengujiUtama: '',
+    pengujiPendamping: '',
+    alatBahanSarpras: '',
+    rubrik: []
+  };
+  state.praktik.mapel.push(newItem);
+  saveLocal();
+  renderMapelTab();
+  setStatus('Mapel praktik baru ditambahkan (' + newItem.namaMapel + '). Total: ' + state.praktik.mapel.length + ' mapel.');
+}
+
+function removeMapelPraktik(i) {
+  if (!Array.isArray(state.praktik.mapel) || !state.praktik.mapel[i]) return;
+  const removedName = state.praktik.mapel[i].namaMapel || 'Mapel';
+  state.praktik.mapel.splice(i, 1);
+  saveLocal();
+  renderMapelTab();
+  setStatus('Menghapus "' + removedName + '".');
+}
+
+function updateMapelField(i, field, val) {
+  if (!Array.isArray(state.praktik.mapel) || !state.praktik.mapel[i]) return;
+  state.praktik.mapel[i][field] = val;
+  saveLocal();
+}
+
+function renderMapelTab() {
+  const wrap = document.getElementById('mapelList');
+  if (!wrap) return;
+
+  if (!Array.isArray(state.praktik.mapel)) {
+    state.praktik.mapel = [];
+  }
+
+  if (state.praktik.mapel.length === 0) {
+    wrap.innerHTML = '<p class="text-sm text-slate-500">Belum ada mata pelajaran praktik. Klik "+ Tambah Mapel Praktik".</p>';
+    return;
+  }
+
+  const guruOptionsHtml = (Array.isArray(state.staff) ? state.staff : [])
+    .map(g => `<option value="${escapeHtml(g.nama || '')}"></option>`)
+    .join('');
+
+  wrap.innerHTML = `
+    <datalist id="daftarGuruList">${guruOptionsHtml}</datalist>
+    ${state.praktik.mapel.map((m, i) => `
+      <div class="border rounded-xl p-4 bg-slate-50 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Mata Pelajaran</label>
+          <input type="text" value="${escapeHtml(m.namaMapel)}" oninput="updateMapelField(${i}, 'namaMapel', this.value)"
+            class="w-full border rounded px-2.5 py-1.5 bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Pelaksanaan</label>
+          <select onchange="updateMapelField(${i}, 'jenisPelaksanaan', this.value)" class="w-full border rounded px-2.5 py-1.5 bg-white">
+            <option value="Individu" ${m.jenisPelaksanaan === 'Individu' ? 'selected' : ''}>Individu</option>
+            <option value="Kelompok" ${m.jenisPelaksanaan === 'Kelompok' ? 'selected' : ''}>Kelompok</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Ruang / Tempat Praktik</label>
+          <input type="text" value="${escapeHtml(m.ruangTempat)}" oninput="updateMapelField(${i}, 'ruangTempat', this.value)"
+            class="w-full border rounded px-2.5 py-1.5 bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji Utama</label>
+          <input type="text" list="daftarGuruList" value="${escapeHtml(m.pengujiUtama)}" oninput="updateMapelField(${i}, 'pengujiUtama', this.value)"
+            class="w-full border rounded px-2.5 py-1.5 bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji Pendamping</label>
+          <input type="text" list="daftarGuruList" value="${escapeHtml(m.pengujiPendamping)}" oninput="updateMapelField(${i}, 'pengujiPendamping', this.value)"
+            class="w-full border rounded px-2.5 py-1.5 bg-white" />
+        </div>
+        <div class="flex items-end justify-between gap-2">
+          <div class="flex-1">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Alat, Bahan & Sarpras</label>
+            <input type="text" value="${escapeHtml(m.alatBahanSarpras)}" oninput="updateMapelField(${i}, 'alatBahanSarpras', this.value)"
+              class="w-full border rounded px-2.5 py-1.5 bg-white" />
+          </div>
+          <button type="button" onclick="removeMapelPraktik(${i})" class="px-2.5 py-1.5 rounded bg-rose-600 text-white text-xs font-semibold hover:bg-rose-500">
+            Hapus
+          </button>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+    function addJadwalPraktik() {
+      const firstMapel = state.praktik.mapel[0] || { idMapel: 'MP1', namaMapel: 'Mapel Praktik', ruangTempat: 'Ruang Praktik', pengujiUtama: '' };
+      const idx = state.praktik.jadwal.length + 1;
+      state.praktik.jadwal.push({
+        idJadwal: 'JP' + Date.now().toString().slice(-4) + '_' + idx,
+        idMapel: firstMapel.idMapel,
+        namaMapel: firstMapel.namaMapel,
+        kelompokSesi: 'Kelompok / Sesi ' + idx,
+        hariTanggal: '',
+        jamMulaiSelesai: '08.00 - 09.30',
+        ruangTempat: firstMapel.ruangTempat || 'Ruang Praktik',
+        penguji: firstMapel.pengujiUtama || '',
+        pesertaIds: []
+      });
+      saveLocal();
+      renderJadwalTab();
+    }
+
+    function removeJadwalPraktik(i) {
+      state.praktik.jadwal.splice(i, 1);
+      saveLocal();
+      renderJadwalTab();
+    }
+
+    function updateJadwalField(i, field, val) {
+      const j = state.praktik.jadwal[i];
+      if (!j) return;
+      j[field] = val;
+      if (field === 'idMapel') {
+        const found = state.praktik.mapel.find(m => m.idMapel === val);
+        if (found) {
+          j.namaMapel = found.namaMapel;
+          if (!j.ruangTempat) j.ruangTempat = found.ruangTempat;
+          if (!j.penguji) j.penguji = found.pengujiUtama;
+        }
+      }
+      saveLocal();
+    }
+
+    function togglePesertaInJadwal(jIdx, studentId, checked) {
+      const j = state.praktik.jadwal[jIdx];
+      if (!j) return;
+      const set = new Set(j.pesertaIds || []);
+      if (checked) set.add(studentId);
+      else set.delete(studentId);
+      j.pesertaIds = Array.from(set);
+      saveLocal();
+    }
+
+    function isiPesertaPerKelas(jIdx, kelas) {
+      const j = state.praktik.jadwal[jIdx];
+      if (!j || !kelas) return;
+      const ids = state.students.filter(s => s.kelas === kelas).map(s => s.id);
+      j.pesertaIds = Array.from(new Set([...(j.pesertaIds || []), ...ids]));
+      saveLocal();
+      renderJadwalTab();
+    }
+
+    function renderJadwalTab() {
+      const wrap = document.getElementById('jadwalList');
+      if (!state.praktik.jadwal.length) {
+        wrap.innerHTML = '<p class="text-sm text-slate-500">Belum ada jadwal/sesi praktik. Klik "+ Tambah Sesi / Kelompok".</p>';
+        return;
+      }
+
+      const kelasList = Array.from(new Set(state.students.map(s => s.kelas).filter(Boolean)));
+
+      wrap.innerHTML = state.praktik.jadwal.map((j, i) => {
+        const selectedSet = new Set(j.pesertaIds || []);
+        return `
+          <div class="border rounded-xl p-4 bg-slate-50 space-y-3 text-sm">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Mapel Praktik</label>
+                <select onchange="updateJadwalField(${i}, 'idMapel', this.value); renderJadwalTab();" class="w-full border rounded px-2.5 py-1.5 bg-white">
+                  ${state.praktik.mapel.map(m => `<option value="${escapeHtml(m.idMapel)}" ${m.idMapel === j.idMapel ? 'selected' : ''}>${escapeHtml(m.namaMapel)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelompok / Sesi</label>
+                <input type="text" value="${escapeHtml(j.kelompokSesi)}" oninput="updateJadwalField(${i}, 'kelompokSesi', this.value)"
+                  class="w-full border rounded px-2.5 py-1.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Hari, Tanggal</label>
+                <input type="text" value="${escapeHtml(j.hariTanggal)}" placeholder="Senin, 14 Desember 2026"
+                  oninput="updateJadwalField(${i}, 'hariTanggal', this.value)" class="w-full border rounded px-2.5 py-1.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu / Jam</label>
+                <input type="text" value="${escapeHtml(j.jamMulaiSelesai)}" oninput="updateJadwalField(${i}, 'jamMulaiSelesai', this.value)"
+                  class="w-full border rounded px-2.5 py-1.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Ruang / Tempat</label>
+                <input type="text" value="${escapeHtml(j.ruangTempat)}" oninput="updateJadwalField(${i}, 'ruangTempat', this.value)"
+                  class="w-full border rounded px-2.5 py-1.5 bg-white" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji</label>
+                <input type="text" value="${escapeHtml(j.penguji)}" oninput="updateJadwalField(${i}, 'penguji', this.value)"
+                  class="w-full border rounded px-2.5 py-1.5 bg-white" />
+              </div>
+              <div class="flex items-end justify-end">
+                <button onclick="removeJadwalPraktik(${i})" class="px-3 py-1.5 rounded bg-rose-600 text-white text-xs font-semibold hover:bg-rose-500">
+                  Hapus Sesi
+                </button>
+              </div>
+            </div>
+
+            <div class="border-t pt-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-slate-700">Peserta Terpilih (${selectedSet.size} siswa)</span>
+                ${kelasList.length ? `
+                  <div class="flex flex-wrap gap-1">
+                    ${kelasList.map(k => `
+                      <button onclick="isiPesertaPerKelas(${i}, '${escapeHtml(k)}')" class="px-2 py-0.5 text-[11px] rounded bg-slate-200 hover:bg-slate-300 font-semibold">
+                        + Kelas ${escapeHtml(k)}
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+              <div class="max-h-36 overflow-y-auto border rounded bg-white p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 text-xs">
+                ${state.students.map(s => `
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" ${selectedSet.has(s.id) ? 'checked' : ''}
+                      onchange="togglePesertaInJadwal(${i}, '${escapeHtml(s.id)}', this.checked)" />
+                    <span class="truncate">${escapeHtml(s.nama)} (${escapeHtml(s.kelas)})</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getStatusAbsen(idJadwal, idSiswa) {
+      const found = state.praktik.absensi.find(a => a.idJadwal === idJadwal && a.idSiswa === idSiswa);
+      return found ? found.statusKehadiran : 'Hadir';
+    }
+
+    function setStatusAbsen(idJadwal, idMapel, siswa, status) {
+      const idx = state.praktik.absensi.findIndex(a => a.idJadwal === idJadwal && a.idSiswa === siswa.id);
+      const item = {
+        idJadwal,
+        idMapel,
+        idSiswa: siswa.id,
+        noPeserta: siswa.noPeserta || '',
+        namaSiswa: siswa.nama || '',
+        kelas: siswa.kelas || '',
+        statusKehadiran: status,
+        keterangan: ''
+      };
+      if (idx >= 0) state.praktik.absensi[idx] = item;
+      else state.praktik.absensi.push(item);
+      saveLocal();
+    }
+
+    function renderKopSuratHtml(judulDokumen, subJudul) {
+      const s = state.praktik.settings;
+      return `
+        <div class="text-center border-b-2 border-black pb-2 mb-3">
+          <div class="text-sm font-bold uppercase tracking-wide">${escapeHtml(s.namaSekolah)}</div>
+          <div class="text-base font-extrabold uppercase mt-0.5">${escapeHtml(judulDokumen)}</div>
+          <div class="text-xs font-semibold">${escapeHtml(subJudul || s.namaKegiatan)}</div>
+        </div>
+      `;
+    }
+
+    function renderTtdBlokHtml(kiriJudul, kiriNama, kiriNip, kananJudul, kananNama, kananNip) {
+      const s = state.praktik.settings;
+      return `
+        <div class="mt-6 text-xs">
+          <div class="text-right mb-2">${escapeHtml(s.tempatTanggal)}</div>
+          <div class="grid grid-cols-2 gap-8 text-center">
+            <div>
+              <div>${escapeHtml(kiriJudul)}</div>
+              <div class="h-16"></div>
+              <div class="font-bold underline">${escapeHtml(kiriNama || '______________________')}</div>
+              <div>${escapeHtml(kiriNip || '')}</div>
+            </div>
+            <div>
+              <div>${escapeHtml(kananJudul)}</div>
+              <div class="h-16"></div>
+              <div class="font-bold underline">${escapeHtml(kananNama || '______________________')}</div>
+              <div>${escapeHtml(kananNip || '')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAbsensiTab() {
+      const sel = document.getElementById('selAbsenJadwal');
+      const prevVal = sel.value;
+      sel.innerHTML = state.praktik.jadwal.length
+        ? state.praktik.jadwal.map((j, idx) => `<option value="${idx}">${escapeHtml(j.namaMapel)} - ${escapeHtml(j.kelompokSesi)}</option>`).join('')
+        : '<option value="">-- Belum ada jadwal praktik --</option>';
+      if (prevVal && sel.querySelector(`option[value="${prevVal}"]`)) sel.value = prevVal;
+
+      const wrap = document.getElementById('preview-absensi');
+      if (!state.praktik.jadwal.length) {
+        wrap.innerHTML = '<div class="a4-page"><p class="text-sm">Silakan tambahkan jadwal/sesi praktik terlebih dahulu di tab <strong>3. Jadwal & Kelompok</strong>.</p></div>';
+        return;
+      }
+
+      const j = state.praktik.jadwal[Number(sel.value || 0)] || state.praktik.jadwal[0];
+      const pesertaList = state.students.filter(s => (j.pesertaIds || []).includes(s.id));
+      const s = state.praktik.settings;
+
+      const rowsHtml = pesertaList.length
+        ? pesertaList.map((st, idx) => {
+            const stAbsen = getStatusAbsen(j.idJadwal, st.id);
+            return `
+              <tr>
+                <td class="text-center">${idx + 1}</td>
+                <td>${escapeHtml(st.noPeserta)}</td>
+                <td>${escapeHtml(st.nama)}</td>
+                <td class="text-center">${escapeHtml(st.kelas)}</td>
+                <td class="text-center">
+                  <select onchange="setStatusAbsen('${escapeHtml(j.idJadwal)}', '${escapeHtml(j.idMapel)}', {id:'${escapeHtml(st.id)}',noPeserta:'${escapeHtml(st.noPeserta)}',nama:'${escapeHtml(st.nama)}',kelas:'${escapeHtml(st.kelas)}'}, this.value)"
+                    class="border rounded px-1 py-0.5 text-xs bg-white">
+                    <option value="Hadir" ${stAbsen === 'Hadir' ? 'selected' : ''}>Hadir</option>
+                    <option value="Sakit" ${stAbsen === 'Sakit' ? 'selected' : ''}>Sakit</option>
+                    <option value="Izin" ${stAbsen === 'Izin' ? 'selected' : ''}>Izin</option>
+                    <option value="Alpha" ${stAbsen === 'Alpha' ? 'selected' : ''}>Alpha</option>
+                    <option value="Susulan" ${stAbsen === 'Susulan' ? 'selected' : ''}>Susulan</option>
+                  </select>
+                </td>
+                <td></td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="6" class="text-center">Belum ada peserta dipilih pada sesi ini.</td></tr>`;
+
+      wrap.innerHTML = `
+        <div class="a4-page">
+          ${renderKopSuratHtml('DAFTAR HADIR PESERTA UJIAN PRAKTIK', s.namaKegiatan)}
+          <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+            <div><strong>Mata Pelajaran:</strong> ${escapeHtml(j.namaMapel)}</div>
+            <div><strong>Kelompok / Sesi:</strong> ${escapeHtml(j.kelompokSesi)}</div>
+            <div><strong>Hari / Tanggal:</strong> ${escapeHtml(j.hariTanggal || '-')}</div>
+            <div><strong>Waktu / Ruang:</strong> ${escapeHtml(j.jamMulaiSelesai || '-')} / ${escapeHtml(j.ruangTempat || '-')}</div>
+          </div>
+
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width:36px;">No</th>
+                <th style="width:120px;">No. Peserta</th>
+                <th>Nama Peserta</th>
+                <th style="width:70px;">Kelas</th>
+                <th style="width:95px;">Status</th>
+                <th style="width:120px;">Tanda Tangan</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          ${renderTtdBlokHtml(
+            'Guru Penguji Praktik,',
+            j.penguji,
+            '',
+            'Mengetahui, Kepala Sekolah',
+            s.kepalaSekolah,
+            s.nipKepsek ? 'NIP. ' + s.nipKepsek : ''
+          )}
+        </div>
+      `;
+    }
+
+    function renderBeritaAcaraTab() {
+      const selJadwal = document.getElementById('selBaJadwal');
+      const prevVal = selJadwal.value;
+      selJadwal.innerHTML = state.praktik.jadwal.length
+        ? state.praktik.jadwal.map((j, idx) => `<option value="${idx}">${escapeHtml(j.namaMapel)} - ${escapeHtml(j.kelompokSesi)}</option>`).join('')
+        : '<option value="">-- Belum ada jadwal praktik --</option>';
+      if (prevVal && selJadwal.querySelector(`option[value="${prevVal}"]`)) selJadwal.value = prevVal;
+
+      const jenisBa = document.getElementById('selJenisBa').value || 'Pelaksanaan';
+      const wrap = document.getElementById('preview-berita_acara');
+      if (!state.praktik.jadwal.length) {
+        wrap.innerHTML = '<div class="a4-page"><p class="text-sm">Silakan tambahkan jadwal/sesi praktik terlebih dahulu.</p></div>';
+        return;
+      }
+
+      const j = state.praktik.jadwal[Number(selJadwal.value || 0)] || state.praktik.jadwal[0];
+      const pesertaIds = j.pesertaIds || [];
+      const hadirCount = pesertaIds.filter(id => getStatusAbsen(j.idJadwal, id) === 'Hadir').length;
+      const absenCount = Math.max(0, pesertaIds.length - hadirCount);
+      const s = state.praktik.settings;
+
+      const judul = jenisBa === 'Penyerahan Nilai'
+        ? 'BERITA ACARA PENYERAHAN NILAI UJIAN PRAKTIK'
+        : 'BERITA ACARA PELAKSANAAN UJIAN PRAKTIK';
+
+      wrap.innerHTML = `
+        <div class="a4-page">
+          ${renderKopSuratHtml(judul, s.namaKegiatan)}
+          <div class="text-xs leading-relaxed space-y-3 mt-4">
+            <p>
+              Pada hari/tanggal <strong>${escapeHtml(j.hariTanggal || '________________')}</strong> pukul
+              <strong>${escapeHtml(j.jamMulaiSelesai || '________')}</strong> bertempat di
+              <strong>${escapeHtml(j.ruangTempat || '________________')}</strong> telah dilaksanakan
+              ${jenisBa === 'Penyerahan Nilai' ? 'penyerahan hasil/nilai' : 'kegiatan'} ujian praktik untuk mata pelajaran
+              <strong>${escapeHtml(j.namaMapel)}</strong> (${escapeHtml(j.kelompokSesi)}).
+            </p>
+
+            <table class="print-table">
+              <tbody>
+                <tr><td style="width:220px;"><strong>Jumlah Peserta Terdaftar</strong></td><td>${pesertaIds.length} peserta</td></tr>
+                <tr><td><strong>Jumlah Peserta Hadir</strong></td><td>${hadirCount} peserta</td></tr>
+                <tr><td><strong>Jumlah Tidak Hadir / Susulan</strong></td><td>${absenCount} peserta</td></tr>
+                <tr><td><strong>Guru Penguji</strong></td><td>${escapeHtml(j.penguji || '-')}</td></tr>
+              </tbody>
+            </table>
+
+            <div>
+              <strong>Catatan Kejadian / Kendala Sarpras / Keterangan:</strong>
+              <div class="border border-black p-2 mt-1 min-h-[70px]">
+                ${jenisBa === 'Penyerahan Nilai'
+                  ? 'Nilai ujian praktik telah diserahkan oleh tim penguji kepada panitia untuk direkap.'
+                  : 'Pelaksanaan ujian praktik berjalan tertib dan lancar.'}
+              </div>
+            </div>
+          </div>
+
+          ${renderTtdBlokHtml(
+            'Yang Menyerahkan / Penguji,',
+            j.penguji,
+            '',
+            'Yang Menerima / Ketua Panitia,',
+            s.ketuaPanitia,
+            s.nipPanitia
+          )}
+        </div>
+      `;
+    }
+
+    function getNilaiEntry(idMapel, idSiswa) {
+      return state.praktik.nilai.find(n => n.idMapel === idMapel && n.idSiswa === idSiswa) || {
+        idMapel,
+        idSiswa,
+        nilaiAkhir: '',
+        statusSusulan: 'Utama',
+        catatan: ''
+      };
+    }
+
+    function setNilaiEntry(idMapel, namaMapel, siswa, patch) {
+      const idx = state.praktik.nilai.findIndex(n => n.idMapel === idMapel && n.idSiswa === siswa.id);
+      const curr = idx >= 0 ? state.praktik.nilai[idx] : {
+        idMapel,
+        namaMapel,
+        idSiswa: siswa.id,
+        noPeserta: siswa.noPeserta || '',
+        namaSiswa: siswa.nama || '',
+        kelas: siswa.kelas || '',
+        aspek: {},
+        nilaiAkhir: '',
+        statusSusulan: 'Utama',
+        catatan: ''
+      };
+      const updated = { ...curr, ...patch };
+      if (idx >= 0) state.praktik.nilai[idx] = updated;
+      else state.praktik.nilai.push(updated);
+      saveLocal();
+    }
+
+    function renderNilaiTab() {
+      const selMapel = document.getElementById('selNilaiMapel');
+      const prevMapel = selMapel.value;
+      selMapel.innerHTML = state.praktik.mapel.length
+        ? state.praktik.mapel.map(m => `<option value="${escapeHtml(m.idMapel)}">${escapeHtml(m.namaMapel)}</option>`).join('')
+        : '<option value="">-- Belum ada mapel --</option>';
+      if (prevMapel && selMapel.querySelector(`option[value="${prevMapel}"]`)) selMapel.value = prevMapel;
+
+      const selKelas = document.getElementById('selNilaiKelas');
+      const prevKelas = selKelas.value;
+      const kelasOpts = Array.from(new Set(state.students.map(s => s.kelas).filter(Boolean)));
+      selKelas.innerHTML = '<option value="ALL">Semua Kelas</option>' +
+        kelasOpts.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      if (prevKelas && selKelas.querySelector(`option[value="${prevKelas}"]`)) selKelas.value = prevKelas;
+
+      const idMapel = selMapel.value;
+      const mapelObj = state.praktik.mapel.find(m => m.idMapel === idMapel) || { namaMapel: 'Mapel Praktik' };
+      const filterKelas = selKelas.value || 'ALL';
+      const rows = state.students.filter(s => filterKelas === 'ALL' || s.kelas === filterKelas);
+
+      const wrap = document.getElementById('nilaiTableWrap');
+      if (!rows.length) {
+        wrap.innerHTML = '<p class="text-sm text-slate-500">Belum ada data siswa. Klik "Tarik Data Sheets" untuk memuat data siswa dari SIMPAN-8.</p>';
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="border p-2 w-12 text-center">No</th>
+              <th class="border p-2 w-32">No. Peserta</th>
+              <th class="border p-2">Nama Siswa</th>
+              <th class="border p-2 w-24 text-center">Kelas</th>
+              <th class="border p-2 w-28 text-center">Nilai Praktik</th>
+              <th class="border p-2 w-32 text-center">Jalur</th>
+              <th class="border p-2">Catatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((st, idx) => {
+              const entry = getNilaiEntry(idMapel, st.id);
+              const sJson = JSON.stringify({ id: st.id, noPeserta: st.noPeserta, nama: st.nama, kelas: st.kelas }).replace(/"/g, '&quot;');
+              return `
+                <tr>
+                  <td class="border p-2 text-center">${idx + 1}</td>
+                  <td class="border p-2">${escapeHtml(st.noPeserta)}</td>
+                  <td class="border p-2 font-medium">${escapeHtml(st.nama)}</td>
+                  <td class="border p-2 text-center">${escapeHtml(st.kelas)}</td>
+                  <td class="border p-2 text-center">
+                    <input type="number" min="0" max="100" value="${escapeHtml(entry.nilaiAkhir)}"
+                      oninput="setNilaiEntry('${escapeHtml(idMapel)}', '${escapeHtml(mapelObj.namaMapel)}', JSON.parse(this.dataset.st), { nilaiAkhir: this.value })"
+                      data-st="${sJson}" class="w-20 border rounded px-2 py-1 text-center" />
+                  </td>
+                  <td class="border p-2 text-center">
+                    <select onchange="setNilaiEntry('${escapeHtml(idMapel)}', '${escapeHtml(mapelObj.namaMapel)}', JSON.parse(this.dataset.st), { statusSusulan: this.value })"
+                      data-st="${sJson}" class="border rounded px-2 py-1 text-xs bg-white">
+                      <option value="Utama" ${entry.statusSusulan === 'Utama' ? 'selected' : ''}>Utama</option>
+                      <option value="Susulan" ${entry.statusSusulan === 'Susulan' ? 'selected' : ''}>Susulan</option>
+                    </select>
+                  </td>
+                  <td class="border p-2">
+                    <input type="text" value="${escapeHtml(entry.catatan)}"
+                      oninput="setNilaiEntry('${escapeHtml(idMapel)}', '${escapeHtml(mapelObj.namaMapel)}', JSON.parse(this.dataset.st), { catatan: this.value })"
+                      data-st="${sJson}" class="w-full border rounded px-2 py-1 text-xs" />
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAll() {
+      syncPengaturanInputs();
+      renderMapelTab();
+      renderJadwalTab();
+      renderAbsensiTab();
+      renderBeritaAcaraTab();
+      renderNilaiTab();
+    }
+
+    (function init() {
+      loadLocal();
+      renderAll();
+      switchTab(state.activeTab);
+      if (state.students.length === 0 && (state.praktik.settings.gasUrl || '').includes('/exec')) {
+        fetchFromCloud();
+      }
+    })();
+  </script>
+</body>
+</html>
