@@ -199,6 +199,14 @@
        ATURAN PRINT (@media print)
        ========================================= */
     @media print {
+  .surat-no-inp {
+    border-bottom: none !important;
+  }
+  .surat-no-inp::placeholder {
+    color: transparent !important;
+  }
+}
+       @media print {
       @page {
         size: A4 portrait;
         margin: 0;
@@ -1749,6 +1757,7 @@ function buildJsonResponse(obj) {
       suratNomor2: '',
       suratNomor3: '',
       suratNomor4: '',
+      suratNomor5: '',
       settings: {
         instansi: 'PEMERINTAH KABUPATEN BEKASI - DINAS PENDIDIKAN',
         sekolah: 'SIMPAN-8 — PANITIA PENYELENGGARA UJIAN SMP NEGERI 8 CIKARANG UTARA',
@@ -2158,6 +2167,27 @@ function buildJsonResponse(obj) {
       window.addEventListener('pointerup', onUp);
     }
 
+    function resizeSuratInput(el) {
+  if (!el) return;
+  const text = el.value || '';
+  const placeholderText = el.getAttribute('placeholder') || '';
+  const displayLen = Math.max(text.trim().length, text ? 0 : placeholderText.length, 3);
+
+  // Set lebar awal berbasis karakter + buffer agar scrollWidth terukur akurat
+  el.style.width = (displayLen + 3) + 'ch';
+
+  // Sesuaikan persis dengan lebar konten aktualnya (ditambah sedikit ruang napas)
+  const neededPx = el.scrollWidth + 10;
+  el.style.width = neededPx + 'px';
+}
+
+function onSuratNomorInput(idx, el) {
+  const n = Number(idx);
+  if (![1, 2, 3, 4, 5].includes(n)) return;
+  appState['suratNomor' + n] = el.value;
+  resizeSuratInput(el);
+  saveLocalState();
+}
     /* =====================================================================
        SINKRON OPSI TAMPILKAN USER/PASS CBT
        ===================================================================== */
@@ -5504,6 +5534,13 @@ function buildJsonResponse(obj) {
       const n2 = escapeHtml(appState.suratNomor2 || '');
       const n3 = escapeHtml(appState.suratNomor3 || '');
       const n4 = escapeHtml(appState.suratNomor4 || '');
+      const n5 = escapeHtml(appState.suratNomor5 || '');
+
+      const w1 = Math.max((appState.suratNomor1 || '').trim().length, 3) + 1;
+      const w2 = Math.max((appState.suratNomor2 || '').trim().length, 3) + 1;
+      const w3 = Math.max((appState.suratNomor3 || '').trim().length, 3) + 1;
+      const w4 = Math.max((appState.suratNomor4 || '').trim().length, 3) + 1;
+      const w5 = Math.max((appState.suratNomor5 || '').trim().length, 3) + 1;
 
       document.getElementById('preview-surat_ijin').innerHTML = `
         <div class="a4-page" style="font-size:11pt; line-height:1.55;">
@@ -5512,11 +5549,27 @@ function buildJsonResponse(obj) {
             <div style="font-size:12.5pt; font-weight:bold; text-decoration:underline;">SURAT KETERANGAN / IJIN MENGIKUTI UJIAN</div>
             <div style="font-size:10pt; margin-top:2px;">
               Nomor :
-              <input type="text" value="${n1}" oninput="onSuratNomorInput(1, this.value)" placeholder="......" class="inline-nomor-input" style="width:52px;" /> /
-              <input type="text" value="${n2}" oninput="onSuratNomorInput(2, this.value)" placeholder="......" class="inline-nomor-input" style="width:58px;" /> /
-              <input type="text" value="${n3}" oninput="onSuratNomorInput(3, this.value)" placeholder="......" class="inline-nomor-input" style="width:68px;" /> /
-              <input type="text" value="${n4}" oninput="onSuratNomorInput(4, this.value)" placeholder="......" class="inline-nomor-input" style="width:52px;" />
-            </div>
+              <div style="display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:2px;">
+  <input type="text" class="surat-no-inp" value="${n1}" placeholder="141.02"
+    style="width:${w1}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+    oninput="onSuratNomorInput(1, this)">
+  <span>/</span>
+  <input type="text" class="surat-no-inp" value="${n2}" placeholder="001"
+    style="width:${w2}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+    oninput="onSuratNomorInput(2, this)">
+  <span>/</span>
+  <input type="text" class="surat-no-inp" value="${n3}" placeholder="PAN_US-NEDACITRA"
+    style="width:${w3}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+    oninput="onSuratNomorInput(3, this)">
+  <span>/</span>
+  <input type="text" class="surat-no-inp" value="${n4}" placeholder="XI"
+    style="width:${w4}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+    oninput="onSuratNomorInput(4, this)">
+  <span>/</span>
+  <input type="text" class="surat-no-inp" value="${n5}" placeholder="2026"
+    style="width:${w5}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+    oninput="onSuratNomorInput(5, this)">
+</div>
           </div>
 
           <p style="text-align:justify; margin-bottom:10px;">
