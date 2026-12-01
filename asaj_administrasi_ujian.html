@@ -198,7 +198,27 @@
     /* =========================================
        ATURAN PRINT (@media print)
        ========================================= */
-    @media print {
+@media print {
+  /* Pastikan tabel panjang mengulang header kolom di halaman baru */
+  .a4-auto-height table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .a4-auto-height thead {
+    display: table-header-group;
+  }
+  .a4-auto-height tfoot {
+    display: table-footer-group;
+  }
+  /* Cegah satu baris siswa terpotong dua di batas halaman */
+  .a4-auto-height tr,
+  .a4-auto-height td,
+  .a4-auto-height th {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+       @media print {
   .surat-no-inp {
     border-bottom: none !important;
   }
@@ -1380,6 +1400,13 @@
   <div id="toastBox" class="no-print fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 border border-indigo-500/50 text-xs font-semibold text-white shadow-2xl items-center gap-2"></div>
 
   <script>
+    function scheduleQrRender(fn) {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (typeof fn === 'function') fn();
+    });
+  });
+}
     const STORAGE_KEY = 'siadu_pro_state_v11';
     const EXEC_URL_KEY = 'siadu_pro_exec_url';
 
@@ -4381,88 +4408,88 @@ function onSuratNomorInput(idx, el) {
     }
 
     function renderKartuPeserta() {
-      const ruangFilter = document.getElementById('filterRuangKartu').value || 'ALL';
-      const modeKartu = document.getElementById('modeKartuPeserta').value || 'dengan_jadwal';
-      const showCbt = Boolean(appState.showCbt);
+  const ruangFilter = document.getElementById('filterRuangKartu').value || 'ALL';
+  const modeKartu = document.getElementById('modeKartuPeserta').value || 'dengan_jadwal';
+  const showCbt = Boolean(appState.showCbt);
 
-      const list = ruangFilter === 'ALL'
-        ? appState.students
-        : appState.students.filter(s => (s.ruang || 'RUANG 1') === ruangFilter);
+  const list = ruangFilter === 'ALL'
+    ? appState.students
+    : appState.students.filter(s => (s.ruang || 'RUANG 1') === ruangFilter);
 
-      const container = document.getElementById('preview-kartu_peserta');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="text-slate-300 text-sm">Tidak ada peserta pada filter ini.</div>`;
-        return;
-      }
+  const container = document.getElementById('preview-kartu_peserta');
+  if (list.length === 0) {
+    container.innerHTML = `<div class="text-slate-300 text-sm">Tidak ada peserta pada filter ini.</div>`;
+    return;
+  }
 
-      const qrQueue = [];
-      let pagesHtml = '';
+  const qrQueue = [];
+  let pagesHtml = '';
 
-      if (modeKartu === 'dengan_jadwal') {
-        const perPage = 4;
-        for (let i = 0; i < list.length; i += perPage) {
-          const chunk = list.slice(i, i + perPage);
-          const rowsHtml = chunk.map((st, idx) => {
-            const qrDomId = `qr_kp_${i}_${idx}`;
-            qrQueue.push({
-              id: qrDomId,
-              size: 84,
-              text: String(st.noPeserta || '')
-            });
-            return `
-              <div style="display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border:1.5px solid #000; background:#fff; height:100%; overflow:visible;">
-                <div style="border-right:1.5px dashed #000; padding:0; height:100%; overflow:visible; min-width:0;">
-                  ${buildSingleParticipantCardHTML(st, showCbt, qrDomId, false)}
-                </div>
-                <div style="padding:3px 4px; height:100%; overflow:visible; min-width:0;">
-                  ${buildScheduleMatrixMiniHTML()}
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          pagesHtml += `
-            <div class="a4-page" style="padding:5.5mm 7mm;">
-              <div style="display:grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap:6px; height:100%;">
-                ${rowsHtml}
-              </div>
+  if (modeKartu === 'dengan_jadwal') {
+    const perPage = 4;
+    for (let i = 0; i < list.length; i += perPage) {
+      const chunk = list.slice(i, i + perPage);
+      const rowsHtml = chunk.map((st, idx) => {
+        const qrDomId = `qr_kp_${i}_${idx}`;
+        qrQueue.push({
+          id: qrDomId,
+          size: 76,
+          text: String(st.noPeserta || '')
+        });
+        return `
+          <div style="display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border:1.5px solid #000; background:#fff; height:100%; min-height:0; overflow:hidden;">
+            <div style="border-right:1.5px dashed #000; padding:0; height:100%; min-height:0; min-width:0; overflow:hidden;">
+              ${buildSingleParticipantCardHTML(st, showCbt, qrDomId, false)}
             </div>
-          `;
-        }
-      } else {
-        const perPage = 8;
-        for (let i = 0; i < list.length; i += perPage) {
-          const chunk = list.slice(i, i + perPage);
-          const cardsHtml = chunk.map((st, idx) => {
-            const qrDomId = `qr_kp8_${i}_${idx}`;
-            qrQueue.push({
-              id: qrDomId,
-              size: 72,
-              text: String(st.noPeserta || '')
-            });
-            return `
-              <div style="border:1.5px solid #000; background:#fff; height:100%; overflow:visible; min-width:0;">
-                ${buildSingleParticipantCardHTML(st, showCbt, qrDomId, true)}
-              </div>
-            `;
-          }).join('');
-
-          pagesHtml += `
-            <div class="a4-page" style="padding:6mm 7mm;">
-              <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap:7px; height:100%;">
-                ${cardsHtml}
-              </div>
+            <div style="padding:3px 4px; height:100%; min-height:0; min-width:0; overflow:hidden;">
+              ${buildScheduleMatrixMiniHTML()}
             </div>
-          `;
-        }
-      }
+          </div>
+        `;
+      }).join('');
 
-      container.innerHTML = pagesHtml;
-
-      setTimeout(() => {
-        qrQueue.forEach(q => renderQrIntoElement(q.id, q.text, q.size));
-      }, 30);
+      pagesHtml += `
+        <div class="a4-page" style="padding:5.5mm 7mm;">
+          <div style="display:grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap:6px; height:100%; min-height:0;">
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
     }
+  } else {
+    const perPage = 8;
+    for (let i = 0; i < list.length; i += perPage) {
+      const chunk = list.slice(i, i + perPage);
+      const cardsHtml = chunk.map((st, idx) => {
+        const qrDomId = `qr_kp8_${i}_${idx}`;
+        qrQueue.push({
+          id: qrDomId,
+          size: 64,
+          text: String(st.noPeserta || '')
+        });
+        return `
+          <div style="border:1.5px solid #000; background:#fff; height:100%; min-height:0; min-width:0; overflow:hidden;">
+            ${buildSingleParticipantCardHTML(st, showCbt, qrDomId, true)}
+          </div>
+        `;
+      }).join('');
+
+      pagesHtml += `
+        <div class="a4-page" style="padding:6mm 7mm;">
+          <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap:7px; height:100%; min-height:0;">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  container.innerHTML = pagesHtml;
+
+  scheduleQrRender(() => {
+    qrQueue.forEach(q => renderQrIntoElement(q.id, q.text, q.size));
+  });
+}
 
     /* =====================================================================
        MODUL 8: CETAK KARTU CUSTOM (PILIH SISWA TERTENTU / HILANG / RUSAK)
