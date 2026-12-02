@@ -5,17 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Monitoring ASAJ — SMP Negeri 8 Cikarang Utara</title>
-  
-  <!-- Tailwind CSS -->
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- PapaParse for robust CSV parsing -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-  
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,20 +19,6 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#f0f5ff',
-              100: '#e0ebff',
-              500: '#3b82f6',
-              600: '#8b5cf6',
-              700: '#7c3aed',
-              900: '#1e1b4b',
-            }
-          },
-          animation: {
-            'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'bounce-short': 'bounce 0.8s ease-in-out 1',
           }
         }
       }
@@ -48,16 +26,11 @@
   </script>
   <style>
     :root {
-      --bg-base: #f8faff;
       --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-bg-strong: rgba(255, 255, 255, 0.92);
       --glass-border: rgba(255, 255, 255, 0.92);
       --glass-shadow: 0 12px 40px rgba(99, 102, 241, 0.12);
       --primary-grad: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
       --primary-grad-hover: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
-      --accent-purple: #8b5cf6;
-      --accent-pink: #ec4899;
-      --accent-blue: #3b82f6;
       --text-main: #1e1b4b;
       --text-muted: #475569;
     }
@@ -80,7 +53,6 @@
       color: #f1f5f9;
     }
 
-    /* Ambient Animated Blobs */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
@@ -90,32 +62,10 @@
       pointer-events: none;
       animation: floatOrb 12s infinite alternate ease-in-out;
     }
-    html.dark .bg-orb {
-      opacity: 0.25;
-    }
-    .orb-1 {
-      width: 360px;
-      height: 360px;
-      background: #93c5fd;
-      top: -80px;
-      left: -80px;
-    }
-    .orb-2 {
-      width: 400px;
-      height: 400px;
-      background: #f9a8d4;
-      bottom: -100px;
-      right: -80px;
-      animation-delay: -4s;
-    }
-    .orb-3 {
-      width: 320px;
-      height: 320px;
-      background: #c4b5fd;
-      top: 40%;
-      left: 55%;
-      animation-delay: -8s;
-    }
+    html.dark .bg-orb { opacity: 0.25; }
+    .orb-1 { width: 360px; height: 360px; background: #93c5fd; top: -80px; left: -80px; }
+    .orb-2 { width: 400px; height: 400px; background: #f9a8d4; bottom: -100px; right: -80px; animation-delay: -4s; }
+    .orb-3 { width: 320px; height: 320px; background: #c4b5fd; top: 40%; left: 55%; animation-delay: -8s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
@@ -165,7 +115,6 @@
 </head>
 <body class="text-[#1e1b4b] dark:text-slate-100 font-sans min-h-full transition-colors duration-200">
 
-  <!-- Background Orbs -->
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
@@ -174,7 +123,6 @@
     <!-- Header Navbar -->
     <header class="sticky top-0 z-30 bg-white/75 dark:bg-slate-900/80 backdrop-blur-xl border-b border-white/80 dark:border-slate-800 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl btn-grad-primary flex items-center justify-center text-white shrink-0">
             <i data-lucide="shield-alert" class="w-6 h-6"></i>
@@ -182,9 +130,9 @@
           <div>
             <h1 class="font-extrabold text-lg sm:text-xl leading-tight flex items-center gap-2">
               <span class="text-grad-asaj">Live Monitoring ASAJ</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-900 dark:bg-pink-950/60 dark:text-pink-300 border border-pink-400/50 dark:border-pink-800 hidden sm:inline-block">Multi-Kelas Aktif</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-900 dark:bg-pink-950/60 dark:text-pink-300 border border-pink-400/50 dark:border-pink-800 hidden sm:inline-block">Supabase Realtime</span>
             </h1>
-            <p class="text-xs text-[#475569] dark:text-slate-400 font-semibold">Pengawasan Pelanggaran Siswa ASAJ Real-Time • SMP Negeri 8 Cikarang Utara</p>
+            <p class="text-xs text-[#475569] dark:text-slate-400 font-semibold">Pengawasan Pelanggaran & Reset Jawaban Siswa • SMP Negeri 8 Cikarang Utara</p>
           </div>
         </div>
 
@@ -197,7 +145,7 @@
             <span id="liveStatusText">Live Sync (10s)</span>
           </div>
 
-          <button id="btnRefresh" onclick="fetchAllCSVData(true)" title="Perbarui Data Sekarang" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-indigo-200/90 dark:border-slate-700 text-[#1e1b4b] dark:text-slate-200 text-xs font-bold transition shadow-sm">
+          <button id="btnRefresh" onclick="fetchViolationsFromSupabase(true)" title="Perbarui Data Sekarang" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-indigo-200/90 dark:border-slate-700 text-[#1e1b4b] dark:text-slate-200 text-xs font-bold transition shadow-sm">
             <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4 text-violet-700 dark:text-violet-400"></i>
             <span class="hidden sm:inline">Refresh</span>
           </button>
@@ -223,7 +171,7 @@
             <i data-lucide="alert-triangle" class="w-6 h-6 animate-bounce"></i>
           </div>
           <div>
-            <h4 class="font-extrabold text-sm sm:text-base">Terdeteksi Laporan Pelanggaran ASAJ Baru!</h4>
+            <h4 class="font-extrabold text-sm sm:text-base">Terdeteksi Pelanggaran & Reset Jawaban Baru!</h4>
             <p id="toastMessage" class="text-xs sm:text-sm text-white/95 font-medium">Siswa baru saja tercatat melakukan pelanggaran.</p>
           </div>
         </div>
@@ -236,7 +184,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="glass-card p-5 rounded-3xl flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold text-[#475569] dark:text-slate-400">Total Pelanggaran ASAJ</p>
+            <p class="text-xs font-bold text-[#475569] dark:text-slate-400">Total Pelanggaran & Reset</p>
             <h3 id="statTotal" class="text-2xl sm:text-3xl font-extrabold text-[#1e1b4b] dark:text-white mt-1">0</h3>
             <p class="text-[11px] text-[#475569] dark:text-slate-400 font-semibold mt-1 flex items-center gap-1">
               <i data-lucide="clock" class="w-3 h-3 text-violet-600"></i> Updated: <span id="lastUpdatedTime">-</span>
@@ -249,9 +197,9 @@
 
         <div class="glass-card p-5 rounded-3xl flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold text-[#475569] dark:text-slate-400">Sesi ASAJ Aktif</p>
-            <h3 id="statTotalClass" class="text-2xl sm:text-3xl font-extrabold text-[#1e1b4b] dark:text-white mt-1">0</h3>
-            <p class="text-[11px] text-[#475569] dark:text-slate-400 font-semibold mt-1">Status Aktif di csv_link</p>
+            <p class="text-xs font-bold text-[#475569] dark:text-slate-400">Siswa Terdampak Reset</p>
+            <h3 id="statUniqueStudents" class="text-2xl sm:text-3xl font-extrabold text-[#1e1b4b] dark:text-white mt-1">0</h3>
+            <p class="text-[11px] text-[#475569] dark:text-slate-400 font-semibold mt-1">Nama unik di violation_reports</p>
           </div>
           <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 border border-indigo-300/60 dark:border-indigo-800 flex items-center justify-center">
             <i data-lucide="users" class="w-6 h-6"></i>
@@ -291,6 +239,10 @@
           </div>
 
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <select id="mapelFilter" onchange="handleFilter()" class="px-3 py-2 bg-white/90 dark:bg-slate-900 border border-indigo-200/90 dark:border-slate-700 rounded-xl text-xs font-bold text-[#1e1b4b] dark:text-slate-200 focus:outline-none focus:ring-4 focus:ring-violet-500/15 focus:border-violet-500 transition">
+              <option value="ALL">Semua Mapel</option>
+            </select>
+
             <div class="relative flex-1 sm:w-64">
               <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-violet-600"></i>
               <input type="text" id="searchInput" oninput="handleFilter()" placeholder="Cari Nama, Kelas, Mapel, Catatan..." class="w-full pl-9 pr-8 py-2 bg-white/90 dark:bg-slate-900 border border-indigo-200/90 dark:border-slate-700 rounded-xl text-xs text-[#1e1b4b] dark:text-slate-100 font-medium placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-violet-500/15 focus:border-violet-500 transition">
@@ -313,12 +265,12 @@
       <div class="glass-card rounded-3xl overflow-hidden">
         <div class="px-5 py-4 border-b border-indigo-950/10 dark:border-slate-700/60 bg-white/40 dark:bg-slate-900/40 flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
-            <h3 class="font-extrabold text-[#1e1b4b] dark:text-white text-sm sm:text-base">Daftar Catatan Pelanggaran ASAJ</h3>
+            <h3 class="font-extrabold text-[#1e1b4b] dark:text-white text-sm sm:text-base">Daftar Catatan Pelanggaran & Reset Jawaban ASAJ</h3>
             <span id="filteredBadge" class="text-xs bg-violet-500/15 dark:bg-slate-700 text-violet-900 dark:text-slate-200 border border-violet-300/60 dark:border-slate-600 font-bold px-2.5 py-0.5 rounded-full">
               0 Data
             </span>
           </div>
-          <p class="text-xs text-[#475569] dark:text-slate-400 font-semibold">Sumber: <span id="dataSourceLabel" class="text-[#1e1b4b] dark:text-slate-200 font-bold">Sheet csv_link (Aktif)</span></p>
+          <p class="text-xs text-[#475569] dark:text-slate-400 font-semibold">Sumber: <span id="dataSourceLabel" class="text-[#1e1b4b] dark:text-slate-200 font-bold">Supabase • violation_reports</span></p>
         </div>
 
         <div class="hidden md:block overflow-x-auto custom-scrollbar bg-white/45 dark:bg-transparent">
@@ -326,10 +278,10 @@
             <thead>
               <tr class="bg-white/85 dark:bg-slate-900/60 text-[#1e1b4b] dark:text-slate-300 uppercase font-extrabold text-[11px] tracking-wider border-b border-indigo-200/80 dark:border-slate-700/80">
                 <th class="py-3.5 px-4 w-16 text-center">No</th>
-                <th class="py-3.5 px-4 w-40">Waktu</th>
-                <th class="py-3.5 px-4 w-48">Nama Siswa</th>
+                <th class="py-3.5 px-4 w-44">Waktu (WIB)</th>
+                <th class="py-3.5 px-4 w-52">Nama Siswa</th>
                 <th class="py-3.5 px-4 w-28">Kelas</th>
-                <th class="py-3.5 px-4 w-40">Mata Pelajaran</th>
+                <th class="py-3.5 px-4 w-36">Mapel</th>
                 <th class="py-3.5 px-4">Catatan / Detail Pelanggaran</th>
               </tr>
             </thead>
@@ -345,8 +297,8 @@
           <div class="inline-flex items-center justify-center p-4 bg-violet-500/15 dark:bg-slate-700/50 text-violet-700 dark:text-violet-400 rounded-full mb-3 animate-spin">
             <i data-lucide="loader-2" class="w-8 h-8"></i>
           </div>
-          <p class="text-sm font-bold text-[#1e1b4b] dark:text-slate-200">Mengambil Data Pelanggaran ASAJ via Google Apps Script...</p>
-          <p class="text-xs text-[#475569] dark:text-slate-400 font-medium mt-1">Menyaring sesi ujian berstatus Aktif dari sheet csv_link...</p>
+          <p class="text-sm font-bold text-[#1e1b4b] dark:text-slate-200">Mengambil Data Pelanggaran dari Supabase...</p>
+          <p class="text-xs text-[#475569] dark:text-slate-400 font-medium mt-1">Membaca tabel public.violation_reports secara real-time...</p>
         </div>
 
         <div id="emptyState" class="hidden py-16 text-center px-4">
@@ -354,18 +306,16 @@
             <i data-lucide="inbox" class="w-8 h-8"></i>
           </div>
           <h4 class="font-extrabold text-[#1e1b4b] dark:text-slate-200 text-base">Tidak Ada Data Pelanggaran</h4>
-          <p id="emptyStateSub" class="text-xs text-[#475569] dark:text-slate-400 font-medium max-w-md mx-auto mt-1">Belum ada catatan pelanggaran yang dilaporkan dari sesi ASAJ aktif atau tidak ada hasil yang cocok dengan kata kunci pencarian Anda.</p>
+          <p id="emptyStateSub" class="text-xs text-[#475569] dark:text-slate-400 font-medium max-w-md mx-auto mt-1">Belum ada catatan pelanggaran/reset jawaban di tabel violation_reports atau tidak ada hasil yang cocok dengan filter Anda.</p>
         </div>
-
       </div>
-
     </main>
 
     <footer class="mt-auto border-t border-white/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/80 backdrop-blur-md py-4">
       <div class="max-w-7xl mx-auto px-4 text-center text-xs text-[#475569] dark:text-slate-400 font-semibold flex flex-col sm:flex-row items-center justify-between gap-2">
         <p>© 2026 Live Monitoring ASAJ • SMP Negeri 8 Cikarang Utara • <span class="text-[#1e1b4b] dark:text-white font-bold">Algian Manggara, S.Agr</span></p>
         <p class="flex items-center gap-1.5 text-emerald-800 dark:text-emerald-400 font-bold">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Auto-Sync Google Sheets GAS
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Auto-Sync Supabase REST API
         </p>
       </div>
     </footer>
@@ -376,30 +326,30 @@
   </audio>
 
   <script>
-    // URL Web App Google Apps Script terbaru Anda
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyVggkbW4vBUj7AuLH34TrrVwdAnQwDthchtjJ2YvwYZWuldT7_GgdRUP-b4i2shoHT/exec';
+    const SUPABASE_URL = "https://dlzmdjidgmenrweuohzd.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsem1kamlkZ21lbnJ3ZXVvaHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjEyMjIsImV4cCI6MjExMTczNzIyMn0.lNDJzShdUPYwJ2l_eWXX1vmYjzAu7ICMOW0tArJtxH8";
 
     let allViolations = [];
     let filteredViolations = [];
     let selectedClass = 'ALL';
-    let previousDataLength = 0;
+    let previousLatestId = null;
     let isFirstLoad = true;
     let autoRefreshTimer = null;
     let isSoundEnabled = false;
-    let availableSources = [];
 
     const tableBody = document.getElementById('tableBody');
     const mobileCardsContainer = document.getElementById('mobileCardsContainer');
     const loadingState = document.getElementById('loadingState');
     const emptyState = document.getElementById('emptyState');
     const classTabsContainer = document.getElementById('classTabsContainer');
+    const mapelFilter = document.getElementById('mapelFilter');
     const searchInput = document.getElementById('searchInput');
     const btnClearSearch = document.getElementById('btnClearSearch');
     const sortSelect = document.getElementById('sortSelect');
     const filteredBadge = document.getElementById('filteredBadge');
 
     const statTotal = document.getElementById('statTotal');
-    const statTotalClass = document.getElementById('statTotalClass');
+    const statUniqueStudents = document.getElementById('statUniqueStudents');
     const statTopClass = document.getElementById('statTopClass');
     const statTopClassCount = document.getElementById('statTopClassCount');
     const statLatestTime = document.getElementById('statLatestTime');
@@ -410,10 +360,10 @@
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       initTheme();
-      fetchAllCSVData();
+      fetchViolationsFromSupabase(false);
 
       autoRefreshTimer = setInterval(() => {
-        fetchAllCSVData(false);
+        fetchViolationsFromSupabase(false);
       }, 10000);
     });
 
@@ -435,11 +385,9 @@
 
     function updateThemeIcon(isDark) {
       const iconContainer = document.getElementById('btnTheme');
-      if (isDark) {
-        iconContainer.innerHTML = `<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>`;
-      } else {
-        iconContainer.innerHTML = `<i data-lucide="moon" class="w-4 h-4 text-violet-700"></i>`;
-      }
+      iconContainer.innerHTML = isDark
+        ? `<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>`
+        : `<i data-lucide="moon" class="w-4 h-4 text-violet-700"></i>`;
       lucide.createIcons();
     }
 
@@ -462,57 +410,98 @@
       try {
         const audio = document.getElementById('notificationSound');
         audio.currentTime = 0;
-        audio.play().catch(e => console.log('Audio playback prevented:', e));
+        audio.play().catch(() => {});
       } catch (err) {
         console.warn('Audio play error:', err);
       }
     }
 
-    // Mengambil data terpusat melalui Google Apps Script Web App (Sheet csv_link filter Aktif)
-    async function fetchAllCSVData(isManual = false) {
+    function formatWIBTime(isoString) {
+      if (!isoString) return '-';
+      const dt = new Date(isoString);
+      if (isNaN(dt.getTime())) return isoString;
+      return dt.toLocaleString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    async function fetchViolationsFromSupabase(isManual = false) {
       const refreshIcon = document.getElementById('refreshIcon');
       if (isManual && refreshIcon) refreshIcon.classList.add('animate-spin');
 
       try {
-        const fetchUrl = `${WEB_APP_URL}?_nocache=${new Date().getTime()}`;
-        const response = await fetch(fetchUrl);
-        const jsonResult = await response.json();
+        const url = `${SUPABASE_URL}/rest/v1/violation_reports?select=id,created_at,tahun_ajaran,mapel,no_peserta,nama,kelas,catatan&order=created_at.asc,id.asc`;
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const rows = await response.json();
+        const mappedData = (Array.isArray(rows) ? rows : []).map(r => ({
+          id: r.id,
+          createdAtRaw: r.created_at,
+          waktu: formatWIBTime(r.created_at),
+          tahunAjaran: r.tahun_ajaran || '-',
+          mapel: r.mapel || '-',
+          noPeserta: r.no_peserta || '-',
+          nama: r.nama || 'Anonim',
+          kelas: r.kelas || '-',
+          catatan: r.catatan || 'Pelanggaran terdeteksi & jawaban direset'
+        }));
 
         if (isManual && refreshIcon) {
-          setTimeout(() => refreshIcon.classList.remove('animate-spin'), 500);
+          setTimeout(() => refreshIcon.classList.remove('animate-spin'), 400);
         }
 
-        if (jsonResult && jsonResult.status === 'success') {
-          availableSources = jsonResult.sources || [];
-          const mergedData = jsonResult.data || [];
-          
-          dataSourceLabel.innerText = `${availableSources.length} Sesi ASAJ Aktif Dipantau`;
-          processMergedData(mergedData);
-        } else {
-          console.error('Gagal memuat data dari GAS:', jsonResult.message);
-          dataSourceLabel.innerText = 'Error Mengambil Data';
-        }
+        dataSourceLabel.innerText = 'Supabase • violation_reports (Terhubung)';
+        processViolationsData(mappedData);
       } catch (err) {
-        console.error('Gagal koneksi ke Web App GAS:', err);
+        console.error('Gagal mengambil data violation_reports dari Supabase:', err);
         if (isManual && refreshIcon) refreshIcon.classList.remove('animate-spin');
-        dataSourceLabel.innerText = 'Koneksi Gagal';
+        dataSourceLabel.innerText = 'Gagal Koneksi Supabase';
+        loadingState.classList.add('hidden');
+        if (allViolations.length === 0) {
+          emptyState.classList.remove('hidden');
+        }
       }
     }
 
-    function processMergedData(mappedData) {
-      if (!isFirstLoad && mappedData.length > previousDataLength) {
-        const newCount = mappedData.length - previousDataLength;
-        showToastNotification(`Ada ${newCount} catatan pelanggaran ASAJ baru ditambahkan!`);
+    function processViolationsData(mappedData) {
+      const latestItem = mappedData.length > 0 ? mappedData[mappedData.length - 1] : null;
+      const latestId = latestItem ? latestItem.id : null;
+
+      if (!isFirstLoad && latestId !== null && latestId !== previousLatestId) {
+        showToastNotification(`${latestItem.nama} (${latestItem.kelas} • ${latestItem.mapel}) — ${latestItem.catatan}`);
         playAlertSound();
       }
 
-      previousDataLength = mappedData.length;
+      previousLatestId = latestId;
       allViolations = mappedData;
       isFirstLoad = false;
 
       const now = new Date();
-      lastUpdatedTime.innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      lastUpdatedTime.innerText = now.toLocaleTimeString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }) + ' WIB';
 
+      renderMapelOptions();
       renderClassTabs();
       calculateStats();
       handleFilter();
@@ -520,17 +509,34 @@
       loadingState.classList.add('hidden');
     }
 
+    function renderMapelOptions() {
+      const currentVal = mapelFilter.value;
+      const mapels = [...new Set(allViolations.map(v => v.mapel).filter(Boolean))].sort();
+
+      let html = `<option value="ALL">Semua Mapel</option>`;
+      mapels.forEach(m => {
+        html += `<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`;
+      });
+
+      mapelFilter.innerHTML = html;
+      if (mapels.includes(currentVal)) {
+        mapelFilter.value = currentVal;
+      } else {
+        mapelFilter.value = 'ALL';
+      }
+    }
+
     function calculateStats() {
       const total = allViolations.length;
       statTotal.innerText = total;
+
+      const uniqueNames = new Set(allViolations.map(v => `${v.nama.toLowerCase()}|${v.kelas.toLowerCase()}`));
+      statUniqueStudents.innerText = uniqueNames.size;
 
       const classesMap = {};
       allViolations.forEach(v => {
         classesMap[v.kelas] = (classesMap[v.kelas] || 0) + 1;
       });
-
-      const classKeys = Object.keys(classesMap);
-      statTotalClass.innerText = availableSources.length;
 
       let topClass = '-';
       let maxCount = 0;
@@ -566,8 +572,8 @@
         const count = allViolations.filter(v => v.kelas === cls).length;
         const isActive = selectedClass === cls;
         tabsHTML += `
-          <button onclick="selectClassTab('${cls}')" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all duration-200 ${isActive ? 'btn-grad-primary' : 'bg-white/85 dark:bg-slate-700/60 text-[#1e1b4b] dark:text-slate-300 border border-indigo-200/80 hover:bg-white dark:hover:bg-slate-700'}">
-            ${cls} (${count})
+          <button onclick="selectClassTab('${escapeHTML(cls)}')" class="tab-btn px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all duration-200 ${isActive ? 'btn-grad-primary' : 'bg-white/85 dark:bg-slate-700/60 text-[#1e1b4b] dark:text-slate-300 border border-indigo-200/80 hover:bg-white dark:hover:bg-slate-700'}">
+            ${escapeHTML(cls)} (${count})
           </button>
         `;
       });
@@ -583,18 +589,24 @@
 
     function handleFilter() {
       const query = searchInput.value.toLowerCase().trim();
+      const chosenMapel = mapelFilter.value;
       btnClearSearch.classList.toggle('hidden', query === '');
 
-      let result = selectedClass === 'ALL' 
-        ? [...allViolations] 
+      let result = selectedClass === 'ALL'
+        ? [...allViolations]
         : allViolations.filter(v => v.kelas === selectedClass);
 
+      if (chosenMapel !== 'ALL') {
+        result = result.filter(v => v.mapel === chosenMapel);
+      }
+
       if (query !== '') {
-        result = result.filter(v => 
+        result = result.filter(v =>
           v.nama.toLowerCase().includes(query) ||
           v.kelas.toLowerCase().includes(query) ||
           v.mapel.toLowerCase().includes(query) ||
           v.catatan.toLowerCase().includes(query) ||
+          v.noPeserta.toLowerCase().includes(query) ||
           v.waktu.toLowerCase().includes(query)
         );
       }
@@ -602,8 +614,6 @@
       const sortType = sortSelect.value;
       if (sortType === 'NEWEST') {
         result.reverse();
-      } else if (sortType === 'OLDEST') {
-        // Standard chronological
       } else if (sortType === 'NAME_ASC') {
         result.sort((a, b) => a.nama.localeCompare(b.nama));
       } else if (sortType === 'CLASS_ASC') {
@@ -621,6 +631,12 @@
       handleFilter();
     }
 
+    function getStudentResetCount(nama, mapel) {
+      return allViolations.filter(
+        v => v.nama.toLowerCase() === nama.toLowerCase() && v.mapel.toLowerCase() === mapel.toLowerCase()
+      ).length;
+    }
+
     function renderTableAndCards() {
       tableBody.innerHTML = '';
       mobileCardsContainer.innerHTML = '';
@@ -634,7 +650,8 @@
 
       filteredViolations.forEach((item, index) => {
         const rowNo = index + 1;
-        const categoryBadge = getViolationSeverityBadge(item.catatan);
+        const resetCount = getStudentResetCount(item.nama, item.mapel);
+        const categoryBadge = getViolationSeverityBadge(item.catatan, resetCount);
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-white/80 dark:hover:bg-slate-700/30 transition-colors duration-150';
@@ -651,7 +668,10 @@
               <div class="w-7 h-7 rounded-full btn-grad-primary text-white font-extrabold flex items-center justify-center text-xs shrink-0">
                 ${item.nama ? item.nama.charAt(0).toUpperCase() : '?'}
               </div>
-              <span>${escapeHTML(item.nama)}</span>
+              <div>
+                <div>${escapeHTML(item.nama)}</div>
+                <div class="text-[11px] font-semibold text-[#475569] dark:text-slate-400">No. Peserta: ${escapeHTML(item.noPeserta)}</div>
+              </div>
             </div>
           </td>
           <td class="py-3.5 px-4">
@@ -665,9 +685,14 @@
             </span>
           </td>
           <td class="py-3.5 px-4">
-            <div class="flex flex-col gap-1">
+            <div class="flex flex-col gap-1.5">
               <span class="text-[#1e1b4b] dark:text-slate-200 font-semibold">${escapeHTML(item.catatan)}</span>
-              ${categoryBadge}
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${categoryBadge}
+                <span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded text-[10px] font-extrabold bg-violet-500/15 text-violet-950 border border-violet-400/50 dark:bg-violet-950/70 dark:text-violet-300">
+                  Reset ke-${resetCount}x (Mapel)
+                </span>
+              </div>
             </div>
           </td>
         `;
@@ -679,13 +704,14 @@
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="text-xs font-extrabold text-violet-700 dark:text-slate-400">#${rowNo}</span>
-              <h4 class="font-extrabold text-[#1e1b4b] dark:text-white text-sm">${escapeHTML(item.nama)}</h4>
+              <div>
+                <h4 class="font-extrabold text-[#1e1b4b] dark:text-white text-sm">${escapeHTML(item.nama)}</h4>
+                <p class="text-[11px] font-semibold text-[#475569] dark:text-slate-400">No: ${escapeHTML(item.noPeserta)}</p>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-500/15 text-indigo-950 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-300/80 dark:border-indigo-800">
-                ${escapeHTML(item.kelas)}
-              </span>
-            </div>
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-500/15 text-indigo-950 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-300/80 dark:border-indigo-800">
+              ${escapeHTML(item.kelas)}
+            </span>
           </div>
 
           <div class="flex items-center gap-2 text-xs">
@@ -698,11 +724,16 @@
             ${escapeHTML(item.catatan)}
           </p>
 
-          <div class="flex items-center justify-between text-[11px] text-[#475569] dark:text-slate-400 font-semibold pt-1">
+          <div class="flex items-center justify-between flex-wrap gap-1.5 text-[11px] text-[#475569] dark:text-slate-400 font-semibold pt-1">
             <span class="flex items-center gap-1 font-mono">
               <i data-lucide="clock" class="w-3 h-3 text-violet-600"></i> ${escapeHTML(item.waktu || '-')}
             </span>
-            ${categoryBadge}
+            <div class="flex items-center gap-1">
+              ${categoryBadge}
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-violet-500/15 text-violet-950 border border-violet-400/50 dark:bg-violet-950/70 dark:text-violet-300">
+                Reset ke-${resetCount}x
+              </span>
+            </div>
           </div>
         `;
         mobileCardsContainer.appendChild(card);
@@ -711,25 +742,28 @@
       lucide.createIcons();
     }
 
-    function getViolationSeverityBadge(note) {
-      const text = note.toLowerCase();
-      if (text.includes('hp') || text.includes('ponsel') || text.includes('smartphone') || text.includes('menyontek') || text.includes('buka google') || text.includes('browsing') || text.includes('catatan') || text.includes('fullscreen') || text.includes('layar')) {
-        return `<span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-500/15 text-rose-900 border border-rose-400/50 dark:bg-rose-950/70 dark:text-rose-300"><i data-lucide="alert-circle" class="w-3 h-3"></i> Berat / Keluar Ujian</span>`;
-      } else if (text.includes('bicara') || text.includes('ngobrol') || text.includes('berisik') || text.includes('tengok') || text.includes('kerjasama')) {
-        return `<span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/15 text-amber-950 border border-amber-400/50 dark:bg-amber-950/70 dark:text-amber-300"><i data-lucide="alert-triangle" class="w-3 h-3"></i> Sedang / Ketenangan</span>`;
-      } else if (text.includes('terlambat') || text.includes('telat') || text.includes('atribut') || text.includes('seragam')) {
-        return `<span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-950 border border-blue-400/50 dark:bg-blue-950/70 dark:text-blue-300"><i data-lucide="info" class="w-3 h-3"></i> Ringan / Kedisiplinan</span>`;
+    function getViolationSeverityBadge(note, resetCount) {
+      const text = (note || '').toLowerCase();
+      if (
+        resetCount >= 10 ||
+        text.includes('fullscreen') ||
+        text.includes('layar') ||
+        text.includes('tab') ||
+        text.includes('screenshot') ||
+        text.includes('tangkapan layar') ||
+        text.includes('keluar')
+      ) {
+        return `<span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-500/15 text-rose-900 border border-rose-400/50 dark:bg-rose-950/70 dark:text-rose-300"><i data-lucide="alert-circle" class="w-3 h-3"></i> Jawaban Direset</span>`;
       }
-      return '';
+      return `<span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/15 text-amber-950 border border-amber-400/50 dark:bg-amber-950/70 dark:text-amber-300"><i data-lucide="alert-triangle" class="w-3 h-3"></i> Tercatat</span>`;
     }
 
     function showToastNotification(msg) {
       const toast = document.getElementById('newViolationToast');
       const toastMsg = document.getElementById('toastMessage');
-      
       toastMsg.innerText = msg;
       toast.classList.remove('hidden');
-      
+
       setTimeout(() => {
         toast.classList.remove('translate-y-[-10px]', 'opacity-0');
         toast.classList.add('translate-y-0', 'opacity-100');
