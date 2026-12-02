@@ -682,43 +682,17 @@
     });
 
     // =========================================================================
-    // LOGIKA 2: FETCH & RENDER HASIL (?type=hasil -> sheet "link_hasil")
+    // LOGIKA 2: FETCH & RENDER HASIL (HANYA DARI SUPABASE: pg_submissions & essay_submissions)
     // =========================================================================
-    function parseCSVLine(line) {
-      const result = [];
-      let cur = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === ',' && !inQuotes) {
-          result.push(cur.trim());
-          cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      result.push(cur.trim());
-      return result;
-    }
+    const SUPABASE_URL = "https://dlzmdjidgmenrweuohzd.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsem1kamlkZ21lbnJ3ZXVvaHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjEyMjIsImV4cCI6MjExMTczNzIyMn0.lNDJzShdUPYwJ2l_eWXX1vmYjzAu7ICMOW0tArJtxH8";
 
-    function isKelasMatch(sheetKelas, studentKelas) {
-      const sKelas = String(sheetKelas || "").toUpperCase().trim();
-      const stKelas = String(studentKelas || "").toUpperCase().trim();
-      if (!sKelas) return true;
-      if (sKelas === stKelas) return true;
-
-      if (sKelas === "7" && (stKelas.startsWith("7") || stKelas.startsWith("VII"))) return true;
-      if (sKelas === "8" && (stKelas.startsWith("8") || stKelas.startsWith("VIII"))) return true;
-      if (sKelas === "9" && (stKelas.startsWith("9") || stKelas.startsWith("IX"))) return true;
-
-      return false;
+    function getSupabaseHeaders() {
+      return {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json"
+      };
     }
 
     async function fetchAllCsvData() {
@@ -738,97 +712,76 @@
       detailEl.classList.add("hidden");
       refreshIcon.classList.add("animate-spin");
 
-      loadingTitle.textContent = "Mengambil Daftar Link CSV dari Sheet link_hasil...";
-      loadingDesc.textContent = "Memeriksa status Aktif dan Tidak Aktif.";
+      loadingTitle.textContent = "Mengambil Data Hasil ASAJ dari Supabase...";
+      loadingDesc.textContent = "Membaca tabel pg_submissions dan essay_submissions.";
 
       try {
-        const configRes = await fetch(`${API_URL}?type=hasil`);
-        const configJson = await configRes.json();
+        const [pgRes, essayRes] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/pg_submissions?select=*`, { headers: getSupabaseHeaders() }),
+          fetch(`${SUPABASE_URL}/rest/v1/essay_submissions?select=*`, { headers: getSupabaseHeaders() })
+        ]);
 
-        if (configJson.status !== "success") {
-          throw new Error(configJson.message || "Gagal membaca sheet link_hasil.");
+        if (!pgRes.ok) {
+          const errText = await pgRes.text();
+          throw new Error(`Gagal mengambil pg_submissions (${pgRes.status}): ${errText}`);
         }
 
-        const activeSources = (configJson.data || []).filter(item =>
-          item.aktif === true || String(item.status || "").trim().toLowerCase() === "aktif"
-        );
+        const pgList = await pgRes.json();
+        const essayList = essayRes.ok ? await essayRes.json() : [];
 
-        if (activeSources.length === 0) {
-          loadingEl.classList.add("hidden");
-          emptyOrErrorEl.classList.remove("hidden");
-          document.getElementById("hasilEmptyTitle").textContent = "Hasil ASAJ Tidak Ditampilkan";
-          document.getElementById("hasilEmptyDesc").textContent = "Semua baris pada sheet link_hasil berstatus Tidak Aktif.";
-          hasilLoaded = true;
-          return;
-        }
-
-        loadingTitle.textContent = `Memuat Data dari ${activeSources.length} CSV Aktif...`;
-        loadingDesc.textContent = "Mapel berstatus Tidak Aktif tidak ditampilkan.";
-
-        const responses = await Promise.all(
-          activeSources.map(src => {
-            const csvUrl = src.linkCsv || src.url || "";
-            return fetch(csvUrl)
-              .then(res => res.ok ? res.text() : "")
-              .then(text => ({
-                mapel: src.mapel,
-                targetKelas: src.kelas,
-                text
-              }))
-              .catch(() => ({
-                mapel: src.mapel,
-                targetKelas: src.kelas,
-                text: ""
-              }));
-          })
-        );
+        const essayMap = new Map();
+        (Array.isArray(essayList) ? essayList : []).forEach(es => {
+          const eKey = `${String(es.tahun_ajaran || "").trim()}|${String(es.mapel || "").trim().toLowerCase()}|${String(es.no_peserta || "").trim()}`;
+          essayMap.set(eKey, es);
+        });
 
         const parsedRecords = [];
 
-        responses.forEach(item => {
-          if (!item.text) return;
-          const lines = item.text.split(/\r?\n/).filter(l => l.trim() !== "");
-          if (lines.length < 2) return;
+        (Array.isArray(pgList) ? pgList : []).forEach((pg, idx) => {
+          const nama = String(pg.nama || "").trim();
+          const kelas = String(pg.kelas || "").trim().toUpperCase();
+          const mapel = String(pg.mapel || "").trim();
+          if (!nama || !kelas || !mapel) return;
 
-          const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase());
-          let idxNo = headers.findIndex(h => h === 'no' || h.includes('no'));
-          let idxNama = headers.findIndex(h => h.includes('nama'));
-          let idxKelas = headers.findIndex(h => h.includes('kelas'));
-          let idxSkor = headers.findIndex(h => h.includes('skor') || h.includes('nilai'));
+          const skorPG = parseFloat(pg.skor);
+          if (isNaN(skorPG)) return;
 
-          if (idxNo === -1) idxNo = 0;
-          if (idxNama === -1) idxNama = 1;
-          if (idxKelas === -1) idxKelas = 2;
-          if (idxSkor === -1) idxSkor = 3;
+          const eKey = `${String(pg.tahun_ajaran || "").trim()}|${mapel.toLowerCase()}|${String(pg.no_peserta || "").trim()}`;
+          const matchedEssay = essayMap.get(eKey);
+          const skorEsai = (matchedEssay && matchedEssay.skor_esai !== null && matchedEssay.skor_esai !== undefined && !isNaN(parseFloat(matchedEssay.skor_esai)))
+            ? parseFloat(matchedEssay.skor_esai)
+            : null;
 
-          for (let i = 1; i < lines.length; i++) {
-            const cols = parseCSVLine(lines[i]);
-            const nama = (cols[idxNama] || "").trim();
-            const kelas = (cols[idxKelas] || "").trim().toUpperCase();
-            const skorRaw = (cols[idxSkor] || "0").replace(",", ".");
-            const skor = parseFloat(skorRaw);
+          // Gabungkan 70% PG + 30% Esai bila skor esai tersedia; jika belum, gunakan skor PG
+          const skorFinal = skorEsai !== null ? ((skorPG * 0.7) + (skorEsai * 0.3)) : skorPG;
 
-            if (!nama || !kelas || isNaN(skor)) continue;
-            if (!isKelasMatch(item.targetKelas, kelas)) continue;
-
-            parsedRecords.push({
-              no: cols[idxNo] || i,
-              nama: nama,
-              kelas: kelas,
-              skor: skor,
-              mapel: item.mapel
-            });
-          }
+          parsedRecords.push({
+            no: pg.no_peserta || (idx + 1),
+            nama: nama,
+            kelas: kelas,
+            skor: Number(skorFinal.toFixed(2)),
+            mapel: mapel,
+            sumber: "Supabase"
+          });
         });
+
+        if (parsedRecords.length === 0) {
+          loadingEl.classList.add("hidden");
+          emptyOrErrorEl.classList.remove("hidden");
+          document.getElementById("hasilEmptyTitle").textContent = "Belum Ada Data Hasil di Supabase";
+          document.getElementById("hasilEmptyDesc").textContent = "Tabel pg_submissions / essay_submissions belum memiliki data atau kebijakan RLS belum mengizinkan baca anon.";
+          hasilLoaded = true;
+          return;
+        }
 
         allHasilData = parsedRecords;
         hasilLoaded = true;
         renderClassButtons();
 
       } catch (err) {
-        console.error("Gagal memuat CSV:", err);
+        console.error("Gagal memuat hasil dari Supabase:", err);
         emptyOrErrorEl.classList.remove("hidden");
-        document.getElementById("hasilEmptyTitle").textContent = "Gagal Memuat Hasil ASAJ";
+        document.getElementById("hasilEmptyTitle").textContent = "Gagal Memuat Hasil ASAJ dari Supabase";
         document.getElementById("hasilEmptyDesc").textContent = err.message;
       } finally {
         loadingEl.classList.add("hidden");
@@ -836,7 +789,7 @@
       }
     }
 
-    function getKKMByKelas(kelasStr) {
+            function getKKMByKelas(kelasStr) {
       const clean = kelasStr.toUpperCase().trim();
       if (clean.startsWith("7") || clean.startsWith("VII-") || clean.startsWith("VII ")) return 70;
       if (clean.startsWith("8") || clean.startsWith("VIII-") || clean.startsWith("VIII ")) return 75;
