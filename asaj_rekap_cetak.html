@@ -542,7 +542,8 @@
           <i data-lucide="calculator" class="w-6 h-6"></i>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold text-[#1e1b4b]">Analisis Hasil Sumatif & Cetak Lembar Jawaban — SMPN 8 Cikarang Utara</h1>
+          <h1 class="text-lg sm:text-xl font-extrabold text-[#1e1b4b]">SMPN 8 CIKARANG UTARA</h1>
+          <h1 class="text-lg sm:text-l font-semibold text-[#1e1b4b]">Analisis Hasil Sumatif & Cetak Lembar Jawaban</h1>
           <p class="text-xs font-semibold text-slate-600">Sinkronisasi Supabase & CSV Master Siswa • Sisip Slot Manual (+) • Cetak Lembar Jawaban 1 Halaman A4</p>
         </div>
       </div>
@@ -560,6 +561,9 @@
 
         <button id="btnHitungAnalisis" onclick="recalculateAll()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
           <i data-lucide="play" class="w-4 h-4"></i> Hitung Analisis
+        </button>
+        <button onclick="openOfficialKeyModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i> Kunci Jawaban PG
         </button>
         <button onclick="openEssayAnswersModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
           <i data-lucide="file-text" class="w-4 h-4"></i> Teks Jawaban Esai
@@ -668,6 +672,9 @@
         <span id="statusInfoText" class="font-bold text-slate-700">Memuat data dari Supabase & CSV Master Siswa...</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openOfficialKeyModal()" id="officialKeyStatusBadge" class="font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-900 hover:opacity-90 transition cursor-pointer" title="Klik untuk mengatur Kunci Jawaban Resmi PG">
+          Kunci PG: Estimasi Otomatis (Belum Diisi)
+        </button>
         <span id="csvMissingBadge" class="font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
           Master CSV: Memuat...
         </span>
@@ -689,7 +696,7 @@
         <div class="kop-text">
           <div class="instansi-1">Pemerintah Kabupaten Bekasi • Dinas Pendidikan</div>
           <div class="instansi-2">SMP Negeri 8 Cikarang Utara</div>
-          <div class="alamat">Jl. Ki Hajar Dewantara No. 23, Karangasih, Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530</div>
+          <div class="alamat">Jl. Sadewa, Kp. Bangkong Reang, RT/RW 001/001, Des. Wangunharja, Kec. Cikarang Utara, Kab. Bekasi 17530</div>
         </div>
         <div style="width: 54px;"></div>
       </div>
@@ -978,6 +985,52 @@
     </div>
   </div>
 
+  <!-- MODAL INPUT KUNCI JAWABAN RESMI PG (PER MAPEL) -->
+  <div id="officialKeyModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-indigo-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50">
+        <div>
+          <h3 class="font-extrabold text-base text-[#1e1b4b]">Kunci Jawaban Resmi Pilihan Ganda — Mapel: <span id="keyModalMapelTitle" class="text-violet-700">-</span></h3>
+          <p class="text-xs text-slate-600 font-semibold">Kunci resmi dipakai sebagai pembanding utama skor PG siswa manual & analisis butir soal PG (tersimpan per mapel).</p>
+        </div>
+        <button onclick="closeOfficialKeyModal()" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">Tutup</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs">
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="font-extrabold text-[#1e1b4b]">Input Cepat Deretan Kunci (Nomor 1 s.d. <span id="keyModalJmlPgLabel">40</span>)</label>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="fillKeyFromTopStudent()" class="px-3 py-1 rounded-lg bg-white border border-indigo-300 text-indigo-800 font-bold hover:bg-indigo-100" title="Salin dari jawaban peserta skor tertinggi di Supabase sebagai acuan awal">
+                Ambil dari Nilai Tertinggi
+              </button>
+              <button type="button" onclick="clearOfficialKeyInputs()" class="px-3 py-1 rounded-lg bg-white border border-rose-300 text-rose-700 font-bold hover:bg-rose-50">
+                Kosongkan Semua
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="quickOfficialKeyString" placeholder="Tempel / ketik kunci berurutan, misal: CDCBCACBCDCBAABCBCCCBBCDBBBCBCCBDBDABCDB" class="flex-1 px-3 py-2 rounded-xl border border-indigo-300 bg-white font-mono font-bold uppercase tracking-wider">
+            <button type="button" onclick="applyQuickOfficialKeyString()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shrink-0">
+              Terapkan ke Kotak
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 font-semibold">Otomatis mengabaikan spasi, nomor, atau tanda baca selain huruf A, B, C, D, E.</p>
+        </div>
+
+        <div id="officialKeyGridContainer" class="pg-grid-input max-h-64 overflow-y-auto p-1"></div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] font-semibold text-slate-600">Jika dikosongkan, sistem otomatis memakai estimasi dari peserta nilai tertinggi/modus.</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeOfficialKeyModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">Batal</button>
+          <button type="button" onclick="saveOfficialKeyFromModal()" class="px-5 py-2 rounded-xl btn-grad-primary text-xs font-extrabold">Simpan Kunci & Hitung Ulang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL LIHAT TEKS JAWABAN ESAI SISWA -->
   <div id="essayAnswersModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-indigo-100 overflow-hidden">
@@ -1004,6 +1057,7 @@
     const STORAGE_KEY_MANUAL_ESSAY = "asaj_manual_essay_scores_v1";
     const STORAGE_KEY_META_FIELDS = "asaj_analisis_meta_fields_v1";
     const STORAGE_KEY_MANUAL_STUDENTS = "asaj_manual_inserted_students_v1";
+    const STORAGE_KEY_OFFICIAL_PG_KEYS = "asaj_official_pg_keys_v1";
 
     let rawPgRows = [];
     let rawEssayRows = [];
@@ -1011,6 +1065,8 @@
     let manualEssayScores = {};
     // manualInsertedStudents: array of { id, insertAfterIndex, mapel, tahun_ajaran, no_peserta, nama, kelas, answersPG: [], jumlah_benar, total_soal, skorPG, essayTexts: {} }
     let manualInsertedStudents = [];
+    // officialPgKeys: { [mapel]: ["A", "B", ...] }
+    let officialPgKeys = {};
 
     let currentViewMode = "analisis";
     let modalInsertAfterIndex = 0; // posisi sisip (0 = paling atas, 1 = setelah baris 1, dst.)
@@ -1079,6 +1135,9 @@
 
         const savedManualStudents = localStorage.getItem(STORAGE_KEY_MANUAL_STUDENTS);
         if (savedManualStudents) manualInsertedStudents = JSON.parse(savedManualStudents) || [];
+
+        const savedOfficialKeys = localStorage.getItem(STORAGE_KEY_OFFICIAL_PG_KEYS);
+        if (savedOfficialKeys) officialPgKeys = JSON.parse(savedOfficialKeys) || {};
 
         const savedMeta = localStorage.getItem(STORAGE_KEY_META_FIELDS);
         if (savedMeta) {
@@ -1424,6 +1483,151 @@
     }
 
     // =========================================================
+    // KUNCI JAWABAN RESMI PG (PER MAPEL)
+    // =========================================================
+    function persistOfficialPgKeys() {
+      try {
+        localStorage.setItem(STORAGE_KEY_OFFICIAL_PG_KEYS, JSON.stringify(officialPgKeys));
+      } catch (e) {
+        console.warn("Gagal menyimpan kunci jawaban resmi ke localStorage:", e);
+      }
+    }
+
+    function getOfficialKeyForCurrentMapel(jmlPG) {
+      const selectedMapel = document.getElementById("filterMapel").value || "Umum";
+      const arr = officialPgKeys[selectedMapel];
+      if (!Array.isArray(arr) || arr.length === 0) return [];
+      const sliced = arr.slice(0, jmlPG).map(k => String(k || "").toUpperCase().trim());
+      const hasAny = sliced.some(k => ["A", "B", "C", "D", "E"].includes(k));
+      return hasAny ? sliced : [];
+    }
+
+    function updateOfficialKeyBadge() {
+      const badge = document.getElementById("officialKeyStatusBadge");
+      if (!badge) return;
+      const selectedMapel = document.getElementById("filterMapel").value || "Umum";
+      const jmlPG = Math.max(0, parseInt(document.getElementById("inputJmlPG").value, 10) || 40);
+      const keyArr = getOfficialKeyForCurrentMapel(jmlPG);
+      const filledCount = keyArr.filter(k => ["A", "B", "C", "D", "E"].includes(k)).length;
+
+      if (filledCount > 0) {
+        badge.innerText = `Kunci Resmi PG (${selectedMapel}): ${filledCount}/${jmlPG} Terisi`;
+        badge.className = "font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 hover:opacity-90 transition cursor-pointer";
+      } else {
+        badge.innerText = `Kunci PG (${selectedMapel}): Belum Diisi (Estimasi)`;
+        badge.className = "font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-900 hover:opacity-90 transition cursor-pointer";
+      }
+    }
+
+    function openOfficialKeyModal() {
+      const selectedMapel = document.getElementById("filterMapel").value || "Umum";
+      const jmlPG = Math.max(1, parseInt(document.getElementById("inputJmlPG").value, 10) || 40);
+
+      document.getElementById("keyModalMapelTitle").innerText = selectedMapel;
+      document.getElementById("keyModalJmlPgLabel").innerText = jmlPG;
+
+      const existing = Array.isArray(officialPgKeys[selectedMapel]) ? officialPgKeys[selectedMapel] : [];
+      document.getElementById("quickOfficialKeyString").value = existing.slice(0, jmlPG).map(k => k || "").join("");
+
+      const grid = document.getElementById("officialKeyGridContainer");
+      let html = "";
+      for (let i = 0; i < jmlPG; i++) {
+        const curVal = (existing[i] || "").toUpperCase().trim();
+        html += `
+          <div class="pg-item-box">
+            <div class="text-[10px] font-extrabold text-slate-600 mb-0.5">No. ${i + 1}</div>
+            <select data-key-idx="${i}" onchange="syncQuickOfficialKeyInputFromGrid()" class="official-key-select w-full text-center font-extrabold text-xs border border-slate-300 rounded py-0.5 bg-white">
+              <option value="" ${curVal === "" ? "selected" : ""}>-</option>
+              <option value="A" ${curVal === "A" ? "selected" : ""}>A</option>
+              <option value="B" ${curVal === "B" ? "selected" : ""}>B</option>
+              <option value="C" ${curVal === "C" ? "selected" : ""}>C</option>
+              <option value="D" ${curVal === "D" ? "selected" : ""}>D</option>
+              <option value="E" ${curVal === "E" ? "selected" : ""}>E</option>
+            </select>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+      document.getElementById("officialKeyModal").classList.remove("hidden");
+    }
+
+    function closeOfficialKeyModal() {
+      document.getElementById("officialKeyModal").classList.add("hidden");
+    }
+
+    function applyQuickOfficialKeyString() {
+      const str = document.getElementById("quickOfficialKeyString").value.toUpperCase().replace(/[^A-E]/g, "");
+      const selects = document.querySelectorAll(".official-key-select");
+      selects.forEach((sel, idx) => {
+        sel.value = str[idx] || "";
+      });
+    }
+
+    function syncQuickOfficialKeyInputFromGrid() {
+      const vals = Array.from(document.querySelectorAll(".official-key-select")).map(s => s.value || "-");
+      document.getElementById("quickOfficialKeyString").value = vals.join("");
+    }
+
+    function fillKeyFromTopStudent() {
+      const selectedMapel = document.getElementById("filterMapel").value;
+      const jmlPG = Math.max(1, parseInt(document.getElementById("inputJmlPG").value, 10) || 40);
+      const sameMapelPg = rawPgRows
+        .filter(r => (!selectedMapel || r.mapel === selectedMapel) && Array.isArray(r.answers))
+        .sort((a, b) => Number(b.skor || 0) - Number(a.skor || 0));
+
+      if (sameMapelPg.length === 0) {
+        alert("Belum ada data peserta PG di Supabase untuk mapel ini.");
+        return;
+      }
+
+      const topAns = sameMapelPg[0].answers.slice(0, jmlPG).map(a => String(a || "").toUpperCase().trim());
+      document.querySelectorAll(".official-key-select").forEach((sel, idx) => {
+        sel.value = ["A", "B", "C", "D", "E"].includes(topAns[idx]) ? topAns[idx] : "";
+      });
+      syncQuickOfficialKeyInputFromGrid();
+    }
+
+    function clearOfficialKeyInputs() {
+      document.querySelectorAll(".official-key-select").forEach(sel => { sel.value = ""; });
+      document.getElementById("quickOfficialKeyString").value = "";
+    }
+
+    function saveOfficialKeyFromModal() {
+      const selectedMapel = document.getElementById("filterMapel").value || "Umum";
+      const jmlPG = Math.max(0, parseInt(document.getElementById("inputJmlPG").value, 10) || 40);
+      const keyArr = Array.from(document.querySelectorAll(".official-key-select")).map(s => s.value.toUpperCase().trim());
+      const hasAny = keyArr.some(k => ["A", "B", "C", "D", "E"].includes(k));
+
+      if (hasAny) {
+        officialPgKeys[selectedMapel] = keyArr;
+      } else {
+        delete officialPgKeys[selectedMapel];
+      }
+      persistOfficialPgKeys();
+
+      // Sinkronkan ulang skor PG siswa manual pada mapel ini jika sudah terisi jawaban PG-nya
+      if (hasAny && jmlPG > 0) {
+        manualInsertedStudents.forEach(m => {
+          if (m.mapel === selectedMapel && Array.isArray(m.answersPG) && m.answersPG.some(a => a)) {
+            let benar = 0;
+            for (let i = 0; i < jmlPG; i++) {
+              const ans = String(m.answersPG[i] || "").toUpperCase().trim();
+              const k = keyArr[i] || "";
+              if (ans && k && ans === k) benar++;
+            }
+            m.jumlah_benar = benar;
+            m.total_soal = jmlPG;
+            m.skorPG = Number(((benar / jmlPG) * 100).toFixed(2));
+          }
+        });
+        persistManualStudents();
+      }
+
+      closeOfficialKeyModal();
+      recalculateAll();
+    }
+
+    // =========================================================
     // MODAL SISIPKAN / EDIT SISWA MANUAL (DARI CSV)
     // =========================================================
     function openInsertManualModal(insertAfterIndex, editId = null) {
@@ -1602,8 +1806,11 @@
       recalcManualPreviewScore();
     }
 
-    // Estimasi kunci jawaban dari peserta skor tertinggi di Supabase untuk bantu hitung otomatis jumlah benar PG siswa manual
+    // Gunakan Kunci Jawaban Resmi PG jika sudah diisi; jika belum, fallback ke jawaban peserta skor tertinggi di Supabase
     function getReferenceAnswerKey(jmlPG) {
+      const officialKey = getOfficialKeyForCurrentMapel(jmlPG);
+      if (officialKey.length > 0) return officialKey;
+
       const selectedMapel = document.getElementById("filterMapel").value;
       const sameMapelPg = rawPgRows
         .filter(r => (!selectedMapel || r.mapel === selectedMapel) && Array.isArray(r.answers))
@@ -1853,7 +2060,7 @@
                 <div class="kop-text">
                   <div class="instansi-1">Pemerintah Kabupaten Bekasi • Dinas Pendidikan</div>
                   <div class="instansi-2">SMP Negeri 8 Cikarang Utara</div>
-                  <div class="alamat">Jl. Ki Hajar Dewantara No. 23, Karangasih, Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530</div>
+                  <div class="alamat">Jl. Sadewa, Kp. Bangkong Reang, RT/RW 001/001, Des. Wangunharja, Kec. Cikarang Utara, Kab. Bekasi 17530</div>
                 </div>
                 <div style="width: 54px;"></div>
               </div>
@@ -1990,6 +2197,7 @@
 
       const participants = getFilteredParticipants();
       updateLjsStudentDropdown();
+      updateOfficialKeyBadge();
 
       document.getElementById("metaMapel").value = selectedMapel;
       document.getElementById("metaKelasSem").value = selectedKelas === "ALL" ? "Semua Kelas / Genap" : `${selectedKelas} / Genap`;
@@ -2210,6 +2418,7 @@
       const meanTotal = totalScores.reduce((a, b) => a + b, 0) / N;
       const sdTotal = Math.sqrt(totalScores.reduce((acc, x) => acc + Math.pow(x - meanTotal, 2), 0) / N);
 
+      const officialKeyArr = getOfficialKeyForCurrentMapel(jmlPG);
       const sortedByScore = [...pgStudents].sort((a, b) => b.skorPG - a.skorPG);
       const topStudent = sortedByScore[0];
 
@@ -2228,7 +2437,9 @@
           if (counts[ans] !== undefined) counts[ans]++;
         });
 
-        let keyOpt = (topStudent && topStudent.pg.answers[i]) ? topStudent.pg.answers[i].toUpperCase().trim() : "";
+        let keyOpt = (officialKeyArr[i] && ["A", "B", "C", "D", "E"].includes(officialKeyArr[i]))
+          ? officialKeyArr[i]
+          : ((topStudent && topStudent.pg.answers[i]) ? topStudent.pg.answers[i].toUpperCase().trim() : "");
         if (!["A", "B", "C", "D", "E"].includes(keyOpt)) {
           let bestOpt = "A";
           let bestCnt = -1;
