@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Hasil Sumatif & Cetak ASAJ — SMP Negeri 8 Cikarang Utara</title>
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 30%, #fae8ff 70%, #fce7f3 100%);
+      color: #1e1b4b;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.12);
+    }
+
+    .btn-grad-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-grad-primary:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+      transform: translateY(-1px);
+    }
+
+    /* LEMBAR A4 */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 12mm 14mm;
+      box-shadow: 0 15px 45px rgba(15, 23, 42, 0.14);
+      border-radius: 6px;
+      color: #000000;
+    }
+
+    .a4-sheet.landscape-mode {
+      width: 297mm;
+      min-height: 210mm;
+    }
+
+    /* KOP SURAT */
+    .kop-surat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px double #000000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .kop-surat img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .kop-text {
+      text-align: center;
+      flex: 1;
+      line-height: 1.25;
+    }
+
+    .kop-text .instansi-1 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .kop-text .instansi-2 {
+      font-size: 13.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .kop-text .alamat {
+      font-size: 8pt;
+      color: #1e293b;
+      margin-top: 2px;
+    }
+
+    /* TABEL IDENTITAS 2 KOLOM */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 12px;
+      font-size: 8.5pt;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .meta-table td {
+      padding: 2px 4px;
+      vertical-align: middle;
+    }
+
+    .meta-table td:first-child {
+      width: 130px;
+      font-weight: 700;
+    }
+
+    .meta-table td:nth-child(2) {
+      width: 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .inline-edit-meta {
+      width: 100%;
+      border: none;
+      border-bottom: 1px dashed #94a3b8;
+      background: transparent;
+      font-size: 8.5pt;
+      font-weight: 600;
+      padding: 1px 3px;
+      color: #000;
+    }
+
+    .inline-edit-meta:focus {
+      outline: none;
+      border-bottom: 1px solid #7c3aed;
+      background: #f5f3ff;
+    }
+
+    /* TABEL UTAMA ANALISIS */
+    .analysis-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin-bottom: 14px;
+    }
+
+    .analysis-table th,
+    .analysis-table td {
+      border: 1px solid #000000;
+      padding: 4px 5px;
+      vertical-align: middle;
+    }
+
+    .analysis-table th {
+      background-color: #e2e8f0 !important;
+      font-weight: 800;
+      text-align: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .analysis-table tr:nth-child(even) td {
+      background-color: #f8fafc !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* INPUT SKOR ESAI MANUAL DI DALAM TABEL */
+    .essay-score-input {
+      width: 44px;
+      text-align: center;
+      border: 1px solid #8b5cf6;
+      background: #f5f3ff;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 8pt;
+      padding: 2px;
+      color: #1e1b4b;
+    }
+
+    .essay-score-input:focus {
+      outline: 2px solid #7c3aed;
+      background: #ffffff;
+    }
+
+    /* RINGKASAN A, B, C */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .summary-box {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      font-size: 8.5pt;
+    }
+
+    .summary-box h4 {
+      font-weight: 800;
+      font-size: 9pt;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .summary-box table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .summary-box td {
+      padding: 2px 3px;
+    }
+
+    .remedial-box {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      font-size: 8.5pt;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .remedial-box h4 {
+      font-weight: 800;
+      font-size: 9pt;
+      margin-bottom: 5px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: 9.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 14px 0 6px 0;
+      padding: 4px 8px;
+      background: #e2e8f0 !important;
+      border: 1px solid #000;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .ttd-section {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 7.5pt;
+    }
+
+    .status-tuntas { background: #dcfce7; color: #166534; }
+    .status-remed { background: #fee2e2; color: #991b1b; }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .inline-edit-meta {
+        border-bottom: none !important;
+        padding: 0 !important;
+      }
+
+      .essay-score-input {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        width: auto !important;
+        -moz-appearance: textfield;
+      }
+      .essay-score-input::-webkit-outer-spin-button,
+      .essay-score-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .analysis-table thead {
+        display: table-header-group;
+      }
+
+      .analysis-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6">
+
+  <!-- PANEL KONTROL ATAS (TIDAK IKUT TERCETAK) -->
+  <div class="no-print max-w-7xl mx-auto mb-6 space-y-4">
+    <div class="glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl btn-grad-primary flex items-center justify-center text-white shrink-0">
+          <i data-lucide="calculator" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-[#1e1b4b]">Analisis Hasil Sumatif (PG & Esai) — SMPN 8 Cikarang Utara</h1>
+          <p class="text-xs font-semibold text-slate-600">Sinkronisasi Supabase • Input Skor Esai Manual Tersimpan Otomatis (LocalStorage) • Siap Cetak A4</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="recalculateAll()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="play" class="w-4 h-4"></i> Hitung Analisis
+        </button>
+        <button onclick="openEssayAnswersModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Lihat Teks Jawaban Esai
+        </button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl btn-grad-primary text-xs font-extrabold flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-4 h-4"></i> Cetak A4
+        </button>
+        <button onclick="handleResetToPGOnly()" title="Hapus semua input esai manual dan kembalikan perhitungan PG saja" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Refresh (Reset ke PG Saja)
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTER & PENGATURAN STRUKTUR ANALISIS -->
+    <div class="glass-card rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Mata Pelajaran</label>
+        <select id="filterMapel" onchange="onFilterOrStructureChange()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold">
+          <option value="">-- Pilih Mapel --</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Kelas</label>
+        <select id="filterKelas" onchange="onFilterOrStructureChange()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold">
+          <option value="ALL">Semua Kelas</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Jml Soal PG / Esai</label>
+        <div class="flex gap-1.5">
+          <input type="number" id="inputJmlPG" value="40" min="0" max="100" onchange="onFilterOrStructureChange()" title="Jumlah Soal PG" class="w-1/2 px-2 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-center">
+          <input type="number" id="inputJmlEsai" value="5" min="0" max="20" onchange="onFilterOrStructureChange()" title="Jumlah Soal Esai" class="w-1/2 px-2 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-center">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Skor Maks / Esai</label>
+        <input type="number" id="inputMaxPerEsai" value="20" min="1" max="100" onchange="onFilterOrStructureChange()" title="Skor maksimal tiap butir soal esai" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-center">
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Bobot PG (%) / KKM</label>
+        <div class="flex gap-1.5">
+          <input type="number" id="inputBobotPG" value="70" min="0" max="100" onchange="onFilterOrStructureChange()" title="Bobot PG (%)" class="w-1/2 px-2 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-center">
+          <input type="number" id="inputKKM" value="75" min="0" max="100" onchange="onFilterOrStructureChange()" title="Nilai KKM" class="w-1/2 px-2 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-center">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Orientasi Kertas A4</label>
+        <select id="paperOrientation" onchange="updatePaperOrientation()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold">
+          <option value="landscape" selected>A4 Landscape (Mendatar)</option>
+          <option value="portrait">A4 Portrait (Tegak)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Sinkronisasi Server</label>
+        <button onclick="fetchSupabaseData(true)" class="w-full px-3 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#1e1b4b] flex items-center justify-center gap-1.5">
+          <i data-lucide="cloud-download" id="syncIcon" class="w-4 h-4 text-violet-600"></i> Tarik Data Baru
+        </button>
+      </div>
+    </div>
+
+    <!-- STATUS PENYIMPANAN LOKAL ESAI -->
+    <div class="glass-card rounded-2xl px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span id="statusInfoText" class="font-bold text-slate-700">Memuat data dari Supabase...</span>
+      </div>
+      <div id="modeCalculationBadge" class="font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-900">
+        Mode Perhitungan: PG Saja (Belum ada input skor esai manual)
+      </div>
+    </div>
+  </div>
+
+  <!-- LEMBAR KERTAS A4 SIAP CETAK -->
+  <div id="a4Sheet" class="a4-sheet landscape-mode">
+    <!-- KOP SURAT -->
+    <div class="kop-surat">
+      <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMPN 8 Cikarang Utara">
+      <div class="kop-text">
+        <div class="instansi-1">Pemerintah Kabupaten Bekasi • Dinas Pendidikan</div>
+        <div class="instansi-2">SMP Negeri 8 Cikarang Utara</div>
+        <div class="alamat">Jl. Ki Hajar Dewantara No. 23, Karangasih, Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530</div>
+      </div>
+      <div style="width: 60px;"></div>
+    </div>
+
+    <!-- JUDUL DOKUMEN -->
+    <div style="text-align: center; margin-bottom: 10px;">
+      <div style="font-size: 11.5pt; font-weight: 800; text-transform: uppercase; text-decoration: underline;">
+        ANALISIS HASIL SUMATIF & BUTIR SOAL (PILIHAN GANDA & ESAI)
+      </div>
+    </div>
+
+    <!-- TABEL IDENTITAS (MENYERUPAI FORMAT REFERENSI) -->
+    <div class="meta-grid">
+      <table class="meta-table">
+        <tr>
+          <td>Satuan Pendidikan</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaSekolah" value="SMP Negeri 8 Cikarang Utara" oninput="saveMetaFields()"></td>
+        </tr>
+        <tr>
+          <td>Mata Pelajaran</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaMapel" value="-" oninput="saveMetaFields()"></td>
+        </tr>
+        <tr>
+          <td>Materi Pokok</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaMateri" value="Asesmen Sumatif Akhir Jenjang (ASAJ)" oninput="saveMetaFields()"></td>
+        </tr>
+        <tr>
+          <td>Kelas / Semester</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaKelasSem" value="-" oninput="saveMetaFields()"></td>
+        </tr>
+      </table>
+
+      <table class="meta-table">
+        <tr>
+          <td>KKM</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaKKM" value="75" readonly></td>
+        </tr>
+        <tr>
+          <td>Tahun Ajaran</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaTA" value="2026/2027" oninput="saveMetaFields()"></td>
+        </tr>
+        <tr>
+          <td>Tanggal</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaTanggal" value="Desember 2026" oninput="saveMetaFields()"></td>
+        </tr>
+        <tr>
+          <td>Banyak Siswa</td>
+          <td>:</td>
+          <td><input type="text" class="inline-edit-meta" id="metaBanyakSiswa" value="0 Siswa" readonly></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- TABEL UTAMA SKOR SISWA (PG + INPUT MANUAL ESAI + NILAI AKHIR + KETUNTASAN) -->
+    <div class="section-heading">1. Daftar Nilai Siswa & Input Skor Esai</div>
+    <div style="overflow-x: auto;">
+      <table class="analysis-table" id="studentScoresTable">
+        <thead id="studentScoresThead"></thead>
+        <tbody id="studentScoresTbody">
+          <tr><td colspan="10" style="text-align:center; padding:16px;">Sedang memuat data peserta dari Supabase...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HASIL ANALISIS NILAI: A, B, C -->
+    <div class="section-heading">2. Hasil Analisis Nilai</div>
+    <div class="summary-grid">
+      <div class="summary-box">
+        <h4>A. Ketuntasan Belajar</h4>
+        <table>
+          <tr><td style="width: 170px;">Siswa Ikut Ulangan</td><td style="width: 12px;">:</td><td id="sumIkut" style="font-weight:800;">-</td></tr>
+          <tr><td>Siswa Tuntas Belajar</td><td>:</td><td id="sumTuntas" style="font-weight:800;">-</td></tr>
+          <tr><td>Siswa Tidak Tuntas</td><td>:</td><td id="sumTidakTuntas" style="font-weight:800;">-</td></tr>
+          <tr><td>Persentase Ketuntasan</td><td>:</td><td id="sumPersenTuntas" style="font-weight:800;">-</td></tr>
+          <tr><td>Rata-Rata Nilai Kelas</td><td>:</td><td id="sumRataKelas" style="font-weight:800;">-</td></tr>
+        </table>
+      </div>
+
+      <div class="summary-box">
+        <h4>B. Ketuntasan Butir Soal (PG)</h4>
+        <table>
+          <tr><td style="width: 170px;">Banyak Soal PG</td><td style="width: 12px;">:</td><td id="sumBanyakSoal" style="font-weight:800;">-</td></tr>
+          <tr><td>Butir Soal Tuntas (≥ KKM)</td><td>:</td><td id="sumSoalTuntas" style="font-weight:800;">-</td></tr>
+          <tr><td>Butir Soal Tidak Tuntas</td><td>:</td><td id="sumSoalTidakTuntas" style="font-weight:800;">-</td></tr>
+          <tr><td>Daya Serap Klasikal PG</td><td>:</td><td id="sumDayaSerap" style="font-weight:800;">-</td></tr>
+          <tr><td>Status Perhitungan Nilai</td><td>:</td><td id="sumModeHitung" style="font-weight:800;">-</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="remedial-box">
+      <h4>C. Tindak Lanjut (Daftar Siswa Remedial — Nilai &lt; KKM)</h4>
+      <div id="sumDaftarRemedial" style="line-height: 1.5; font-weight: 600;">-</div>
+    </div>
+
+    <!-- ANALISIS BUTIR SOAL PILIHAN GANDA -->
+    <div class="section-heading">3. Analisis Butir Soal (Pilihan Ganda)</div>
+    <div style="overflow-x: auto;">
+      <table class="analysis-table" id="itemAnalysisPGTable">
+        <thead>
+          <tr>
+            <th rowspan="2" style="width:32px;">No.</th>
+            <th rowspan="2" style="width:55px;">No. Item</th>
+            <th colspan="3">Statistika Item</th>
+            <th colspan="3">Statistics Option (Sebaran Jawaban Siswa)</th>
+            <th colspan="3">Tafsiran Analisis Butir</th>
+          </tr>
+          <tr>
+            <th style="width:68px;">Prop. Correct (P)</th>
+            <th style="width:65px;">Biser (r-bis)</th>
+            <th style="width:68px;">Point Biser (r-pbis)</th>
+            <th>Prop. Endorsing (A / B / C / D / E)</th>
+            <th style="width:58px;">Key / Kunci</th>
+            <th style="width:72px;">Efektifitas Option</th>
+            <th style="width:85px;">Tingkat Kesukaran</th>
+            <th style="width:85px;">Daya Beda</th>
+            <th style="width:85px;">Status Soal</th>
+          </tr>
+        </thead>
+        <tbody id="itemAnalysisPGTbody">
+          <tr><td colspan="11" style="text-align:center; padding:12px;">Belum ada data kalkulasi analisis PG.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ANALISIS BUTIR SOAL ESAI -->
+    <div class="section-heading">4. Analisis Butir Soal (Esai)</div>
+    <div style="overflow-x: auto;">
+      <table class="analysis-table" id="itemAnalysisEssayTable">
+        <thead>
+          <tr>
+            <th style="width:35px;">No.</th>
+            <th style="width:65px;">No. Esai</th>
+            <th style="width:85px;">Rata-rata Skor</th>
+            <th style="width:75px;">Skor Maks</th>
+            <th style="width:105px;">Tingkat Kesukaran (Mean/Max)</th>
+            <th style="width:95px;">Daya Beda (r-Hitung)</th>
+            <th style="width:105px;">Tafsiran Kesukaran</th>
+            <th style="width:105px;">Tafsiran Daya Beda</th>
+            <th style="width:95px;">Status Soal</th>
+          </tr>
+        </thead>
+        <tbody id="itemAnalysisEssayTbody">
+          <tr><td colspan="9" style="text-align:center; padding:12px;">Belum ada input skor esai manual. Nilai akhir menggunakan perhitungan PG saja.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BLOK PENGESAHAN / TANDA TANGAN -->
+    <div class="ttd-section">
+      <div style="width: 45%;">
+        <div>Mengetahui,</div>
+        <div>Kepala Sekolah</div>
+        <div style="height: 55px;"></div>
+        <div style="font-weight: 800; text-decoration: underline;">
+          <input type="text" class="inline-edit-meta" id="ttdKepsek" value="Hasanah Aisah, M.Pd" style="font-weight:800; text-decoration:underline; width:240px;" oninput="saveMetaFields()">
+        </div>
+        <div>NIP. <input type="text" class="inline-edit-meta" id="ttdNipKepsek" value="196902031998022005" style="width:190px;" oninput="saveMetaFields()"></div>
+      </div>
+
+      <div style="width: 45%;">
+        <div>Cikarang Utara, <input type="text" class="inline-edit-meta" id="ttdTanggal" value="Desember 2026" style="width:160px;" oninput="saveMetaFields()"></div>
+        <div>Guru Mata Pelajaran</div>
+        <div style="height: 55px;"></div>
+        <div style="font-weight: 800; text-decoration: underline;">
+          <input type="text" class="inline-edit-meta" id="ttdGuru" value="........................................" style="font-weight:800; text-decoration:underline; width:240px;" oninput="saveMetaFields()">
+        </div>
+        <div>NIP. <input type="text" class="inline-edit-meta" id="ttdNipGuru" value="........................................" style="width:190px;" oninput="saveMetaFields()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LIHAT TEKS JAWABAN ESAI SISWA DARI SUPABASE -->
+  <div id="essayAnswersModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-indigo-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-indigo-50/70">
+        <div>
+          <h3 class="font-extrabold text-base text-[#1e1b4b]">Teks Jawaban Esai Siswa (Dari Supabase)</h3>
+          <p class="text-xs text-slate-600 font-semibold">Gunakan teks ini sebagai referensi saat menginput skor esai di tabel utama.</p>
+        </div>
+        <button onclick="closeEssayAnswersModal()" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">Tutup</button>
+      </div>
+      <div id="essayModalBody" class="p-6 overflow-y-auto space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <style id="dynamicPageStyle">
+    @page { size: A4 landscape; margin: 8mm; }
+  </style>
+
+  <script>
+    const SUPABASE_URL = "https://dlzmdjidgmenrweuohzd.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsem1kamlkZ21lbnJ3ZXVvaHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjEyMjIsImV4cCI6MjExMTczNzIyMn0.lNDJzShdUPYwJ2l_eWXX1vmYjzAu7ICMOW0tArJtxH8";
+
+    const STORAGE_KEY_MANUAL_ESSAY = "asaj_manual_essay_scores_v1";
+    const STORAGE_KEY_META_FIELDS = "asaj_analisis_meta_fields_v1";
+
+    let rawPgRows = [];
+    let rawEssayRows = [];
+    // Struktur manualEssayScores: { "<tahun_ajaran>|<mapel>|<no_peserta>": [score1, score2, ...] }
+    let manualEssayScores = {};
+
+    window.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      loadSavedLocalData();
+      fetchSupabaseData(false);
+    });
+
+    function getHeaders() {
+      return {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json"
+      };
+    }
+
+    // =========================================================
+    // LOCALSTORAGE: SIMPAN & MUAT SKOR ESAI MANUAL AGAR TIDAK HILANG SAAT RELOAD
+    // =========================================================
+    function loadSavedLocalData() {
+      try {
+        const savedEssay = localStorage.getItem(STORAGE_KEY_MANUAL_ESSAY);
+        if (savedEssay) {
+          manualEssayScores = JSON.parse(savedEssay) || {};
+        }
+        const savedMeta = localStorage.getItem(STORAGE_KEY_META_FIELDS);
+        if (savedMeta) {
+          const metaObj = JSON.parse(savedMeta) || {};
+          Object.keys(metaObj).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = metaObj[id];
+          });
+        }
+      } catch (e) {
+        console.warn("Gagal membaca localStorage:", e);
+      }
+    }
+
+    function persistManualEssayScores() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MANUAL_ESSAY, JSON.stringify(manualEssayScores));
+      } catch (e) {
+        console.warn("Gagal menyimpan skor esai ke localStorage:", e);
+      }
+    }
+
+    function saveMetaFields() {
+      const ids = ["metaSekolah", "metaMateri", "metaTA", "metaTanggal", "ttdKepsek", "ttdNipKepsek", "ttdTanggal", "ttdGuru", "ttdNipGuru"];
+      const obj = {};
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) obj[id] = el.value;
+      });
+      localStorage.setItem(STORAGE_KEY_META_FIELDS, JSON.stringify(obj));
+    }
+
+    // Tombol Refresh khusus: menghapus input esai manual sehingga kembali ke kondisi awal (perhitungan PG saja)
+    function handleResetToPGOnly() {
+      const konfirmasi = confirm(
+        "Apakah Anda yakin ingin menekan tombol Refresh (Reset ke PG Saja)?\n\nSeluruh skor esai yang diinput manual akan dihapus dan perhitungan kembali seperti semula (hanya nilai PG saja)."
+      );
+      if (!konfirmasi) return;
+
+      manualEssayScores = {};
+      localStorage.removeItem(STORAGE_KEY_MANUAL_ESSAY);
+      recalculateAll();
+    }
+
+    // =========================================================
+    // AMBIL DATA PG & ESAI DARI SUPABASE
+    // =========================================================
+    async function fetchSupabaseData(isManualSync = false) {
+      const syncIcon = document.getElementById("syncIcon");
+      const statusText = document.getElementById("statusInfoText");
+      if (syncIcon) syncIcon.classList.add("animate-spin");
+      statusText.innerText = "Mengambil data dari Supabase (pg_submissions & essay_submissions)...";
+
+      try {
+        const [pgRes, essayRes] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/pg_submissions?select=*&order=kelas.asc,nama.asc`, { headers: getHeaders() }),
+          fetch(`${SUPABASE_URL}/rest/v1/essay_submissions?select=*&order=kelas.asc,nama.asc`, { headers: getHeaders() })
+        ]);
+
+        if (!pgRes.ok || !essayRes.ok) {
+          throw new Error(`HTTP ${pgRes.status} / ${essayRes.status}`);
+        }
+
+        rawPgRows = await pgRes.json();
+        rawEssayRows = await essayRes.json();
+
+        populateMapelAndKelasFilters();
+        recalculateAll();
+
+        statusText.innerText = `Tersinkron dengan Supabase: ${rawPgRows.length} data PG & ${rawEssayRows.length} lembar Esai.`;
+      } catch (err) {
+        console.error("Supabase fetch error:", err);
+        statusText.innerText = "Gagal mengambil data dari Supabase. Periksa koneksi internet.";
+      } finally {
+        if (syncIcon) setTimeout(() => syncIcon.classList.remove("animate-spin"), 400);
+      }
+    }
+
+    function populateMapelAndKelasFilters() {
+      const mapelSelect = document.getElementById("filterMapel");
+      const kelasSelect = document.getElementById("filterKelas");
+      const prevMapel = mapelSelect.value;
+      const prevKelas = kelasSelect.value;
+
+      const mapelSet = new Set();
+      const kelasSet = new Set();
+
+      [...rawPgRows, ...rawEssayRows].forEach(r => {
+        if (r.mapel) mapelSet.add(r.mapel);
+        if (r.kelas) kelasSet.add(r.kelas);
+      });
+
+      const sortedMapels = Array.from(mapelSet).sort();
+      mapelSelect.innerHTML = sortedMapels.length > 0
+        ? sortedMapels.map(m => `<option value="${escapeHTML(m)}">${escapeHTML(m)}</option>`).join("")
+        : `<option value="">-- Belum Ada Data --</option>`;
+
+      if (prevMapel && sortedMapels.includes(prevMapel)) {
+        mapelSelect.value = prevMapel;
+      }
+
+      const sortedKelas = Array.from(kelasSet).sort();
+      kelasSelect.innerHTML = `<option value="ALL">Semua Kelas</option>` +
+        sortedKelas.map(k => `<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join("");
+
+      if (prevKelas && (prevKelas === "ALL" || sortedKelas.includes(prevKelas))) {
+        kelasSelect.value = prevKelas;
+      }
+    }
+
+    function onFilterOrStructureChange() {
+      recalculateAll();
+    }
+
+    function updatePaperOrientation() {
+      const orientation = document.getElementById("paperOrientation").value;
+      const sheet = document.getElementById("a4Sheet");
+      const pageStyle = document.getElementById("dynamicPageStyle");
+
+      if (orientation === "landscape") {
+        sheet.classList.add("landscape-mode");
+        pageStyle.innerHTML = `@page { size: A4 landscape; margin: 8mm; }`;
+      } else {
+        sheet.classList.remove("landscape-mode");
+        pageStyle.innerHTML = `@page { size: A4 portrait; margin: 10mm; }`;
+      }
+    }
+
+    // =========================================================
+    // GABUNGKAN DATA PESERTA BERDASARKAN MAPEL & KELAS TERPILIH
+    // =========================================================
+    function getFilteredParticipants() {
+      const selectedMapel = document.getElementById("filterMapel").value;
+      const selectedKelas = document.getElementById("filterKelas").value;
+
+      const map = new Map();
+
+      rawPgRows.forEach(pg => {
+        if (selectedMapel && pg.mapel !== selectedMapel) return;
+        if (selectedKelas !== "ALL" && pg.kelas !== selectedKelas) return;
+        const key = `${pg.tahun_ajaran || "2026/2027"}|${pg.mapel}|${pg.no_peserta}`;
+        map.set(key, {
+          key,
+          tahun_ajaran: pg.tahun_ajaran || "2026/2027",
+          mapel: pg.mapel || "-",
+          no_peserta: pg.no_peserta || "-",
+          nama: pg.nama || "-",
+          kelas: pg.kelas || "-",
+          pg: pg,
+          essay: null
+        });
+      });
+
+      rawEssayRows.forEach(es => {
+        if (selectedMapel && es.mapel !== selectedMapel) return;
+        if (selectedKelas !== "ALL" && es.kelas !== selectedKelas) return;
+        const key = `${es.tahun_ajaran || "2026/2027"}|${es.mapel}|${es.no_peserta}`;
+        if (map.has(key)) {
+          map.get(key).essay = es;
+        } else {
+          map.set(key, {
+            key,
+            tahun_ajaran: es.tahun_ajaran || "2026/2027",
+            mapel: es.mapel || "-",
+            no_peserta: es.no_peserta || "-",
+            nama: es.nama || "-",
+            kelas: es.kelas || "-",
+            pg: null,
+            essay: es
+          });
+        }
+      });
+
+      const list = Array.from(map.values());
+      list.sort((a, b) => {
+        const c = a.kelas.localeCompare(b.kelas);
+        if (c !== 0) return c;
+        return a.nama.localeCompare(b.nama);
+      });
+
+      return list;
+    }
+
+    // =========================================================
+    // EVENT SAAT GURU MENGINPUT SKOR ESAI MANUAL
+    // =========================================================
+    function handleEssayScoreChange(studentKey, essayIndex, rawValue) {
+      const jmlEsai = Math.max(0, parseInt(document.getElementById("inputJmlEsai").value, 10) || 0);
+      const maxPerEsai = Math.max(1, parseFloat(document.getElementById("inputMaxPerEsai").value) || 20);
+
+      if (!Array.isArray(manualEssayScores[studentKey])) {
+        manualEssayScores[studentKey] = new Array(jmlEsai).fill("");
+      }
+      while (manualEssayScores[studentKey].length < jmlEsai) {
+        manualEssayScores[studentKey].push("");
+      }
+
+      if (rawValue === "" || rawValue === null) {
+        manualEssayScores[studentKey][essayIndex] = "";
+      } else {
+        let num = parseFloat(rawValue);
+        if (isNaN(num)) num = "";
+        else if (num < 0) num = 0;
+        else if (num > maxPerEsai) num = maxPerEsai;
+        manualEssayScores[studentKey][essayIndex] = num;
+      }
+
+      // Hapus key jika semua kolom esai siswa ini kosong
+      const hasAnyValue = manualEssayScores[studentKey].some(v => v !== "" && v !== null && !isNaN(v));
+      if (!hasAnyValue) {
+        delete manualEssayScores[studentKey];
+      }
+
+      persistManualEssayScores();
+    }
+
+    function hasAnyManualEssayInput(participants, jmlEsai) {
+      if (jmlEsai <= 0) return false;
+      return participants.some(p => {
+        const arr = manualEssayScores[p.key];
+        return Array.isArray(arr) && arr.slice(0, jmlEsai).some(v => v !== "" && v !== null && !isNaN(parseFloat(v)));
+      });
+    }
+
+    // =========================================================
+    // KALKULASI UTAMA: SKOR SISWA, KETUNTASAN, ANALISIS BUTIR PG & ESAI
+    // =========================================================
+    function recalculateAll() {
+      const selectedMapel = document.getElementById("filterMapel").value || "-";
+      const selectedKelas = document.getElementById("filterKelas").value;
+      const jmlPG = Math.max(0, parseInt(document.getElementById("inputJmlPG").value, 10) || 0);
+      const jmlEsai = Math.max(0, parseInt(document.getElementById("inputJmlEsai").value, 10) || 0);
+      const maxPerEsai = Math.max(1, parseFloat(document.getElementById("inputMaxPerEsai").value) || 20);
+      const bobotPG = Math.min(100, Math.max(0, parseFloat(document.getElementById("inputBobotPG").value) || 70));
+      const bobotEsai = 100 - bobotPG;
+      const kkm = parseFloat(document.getElementById("inputKKM").value) || 75;
+
+      const participants = getFilteredParticipants();
+
+      // Update Metadata Dokumen
+      document.getElementById("metaMapel").value = selectedMapel;
+      document.getElementById("metaKelasSem").value = selectedKelas === "ALL" ? "Semua Kelas / Genap" : `${selectedKelas} / Genap`;
+      document.getElementById("metaKKM").value = kkm;
+      document.getElementById("metaBanyakSiswa").value = `${participants.length} Siswa`;
+
+      const useEssayInFinalScore = hasAnyManualEssayInput(participants, jmlEsai);
+      const modeBadge = document.getElementById("modeCalculationBadge");
+      if (useEssayInFinalScore) {
+        modeBadge.innerText = `Mode Perhitungan: Gabungan PG (${bobotPG}%) + Esai Manual (${bobotEsai}%)`;
+        modeBadge.className = "font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900";
+      } else {
+        modeBadge.innerText = "Mode Perhitungan: PG Saja (Belum ada input skor esai manual)";
+        modeBadge.className = "font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-900";
+      }
+
+      // Render Header Tabel Nilai Siswa
+      const thead = document.getElementById("studentScoresThead");
+      let essayHeaderCols = "";
+      for (let e = 1; e <= jmlEsai; e++) {
+        essayHeaderCols += `<th style="width:48px;">E${e}<br><span style="font-size:6.5pt; font-weight:600;">(Max ${maxPerEsai})</span></th>`;
+      }
+
+      thead.innerHTML = `
+        <tr>
+          <th style="width:28px;">No</th>
+          <th style="width:88px;">No. Peserta</th>
+          <th>Nama Siswa</th>
+          <th style="width:48px;">Kelas</th>
+          <th style="width:52px;">Benar PG</th>
+          <th style="width:55px;">Skor PG</th>
+          ${essayHeaderCols}
+          <th style="width:58px;">Skor Esai</th>
+          <th style="width:62px;">Nilai Akhir</th>
+          <th style="width:74px;">Keterangan</th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById("studentScoresTbody");
+      if (participants.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${9 + jmlEsai}" style="text-align:center; padding:16px;">Belum ada data siswa pada filter ini.</td></tr>`;
+        renderEmptySummaries(jmlPG, useEssayInFinalScore);
+        return;
+      }
+
+      const maxTotalEsai = jmlEsai * maxPerEsai;
+      const computedStudents = [];
+
+      tbody.innerHTML = participants.map((p, idx) => {
+        const skorPG = p.pg ? Number(p.pg.skor || 0) : 0;
+        const benarPG = p.pg ? `${p.pg.jumlah_benar}/${p.pg.total_soal}` : "-";
+
+        const savedArr = Array.isArray(manualEssayScores[p.key]) ? manualEssayScores[p.key] : [];
+        let sumEsai = 0;
+        let studentHasEssayInput = false;
+        let essayInputsHTML = "";
+
+        for (let e = 0; e < jmlEsai; e++) {
+          const val = (savedArr[e] !== undefined && savedArr[e] !== null) ? savedArr[e] : "";
+          if (val !== "" && !isNaN(parseFloat(val))) {
+            sumEsai += parseFloat(val);
+            studentHasEssayInput = true;
+          }
+          essayInputsHTML += `
+            <td style="text-align:center;">
+              <input
+                type="number"
+                class="essay-score-input"
+                min="0"
+                max="${maxPerEsai}"
+                step="0.5"
+                value="${val}"
+                placeholder="-"
+                onchange="handleEssayScoreChange('${escapeAttr(p.key)}', ${e}, this.value)"
+              />
+            </td>
+          `;
+        }
+
+        const skorEsai100 = (jmlEsai > 0 && maxTotalEsai > 0 && studentHasEssayInput)
+          ? (sumEsai / maxTotalEsai) * 100
+          : null;
+
+        // ATURAN UTAMA:
+        // Jika belum ada input manual esai -> Nilai Akhir = Skor PG saja
+        // Jika sudah ada input manual esai -> Nilai Akhir = (Skor PG * bobotPG%) + (Skor Esai * bobotEsai%)
+        let nilaiAkhir = skorPG;
+        if (useEssayInFinalScore) {
+          const esaiDipakai = skorEsai100 !== null ? skorEsai100 : 0;
+          nilaiAkhir = (skorPG * (bobotPG / 100)) + (esaiDipakai * (bobotEsai / 100));
+        }
+
+        const tuntas = nilaiAkhir >= kkm;
+
+        computedStudents.push({
+          ...p,
+          skorPG,
+          skorEsai100,
+          nilaiAkhir,
+          tuntas,
+          essayRawScores: savedArr.slice(0, jmlEsai).map(v => (v !== "" && v !== null && !isNaN(parseFloat(v))) ? parseFloat(v) : null)
+        });
+
+        return `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td style="text-align:center; font-family:monospace;">${escapeHTML(p.no_peserta)}</td>
+            <td style="font-weight:700;">${escapeHTML(p.nama)}</td>
+            <td style="text-align:center;">${escapeHTML(p.kelas)}</td>
+            <td style="text-align:center;">${benarPG}</td>
+            <td style="text-align:center; font-weight:700;">${skorPG.toFixed(2)}</td>
+            ${essayInputsHTML}
+            <td style="text-align:center; font-weight:700;">${skorEsai100 !== null ? skorEsai100.toFixed(2) : "-"}</td>
+            <td style="text-align:center; font-weight:800;">${nilaiAkhir.toFixed(2)}</td>
+            <td style="text-align:center;">
+              <span class="badge-status ${tuntas ? 'status-tuntas' : 'status-remed'}">
+                ${tuntas ? 'TUNTAS' : 'REMEDIAL'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // 1. Update Ringkasan A & C (Ketuntasan Belajar & Daftar Remedial)
+      const totalSiswa = computedStudents.length;
+      const siswaTuntas = computedStudents.filter(s => s.tuntas).length;
+      const siswaTidakTuntas = totalSiswa - siswaTuntas;
+      const persenTuntas = totalSiswa > 0 ? ((siswaTuntas / totalSiswa) * 100).toFixed(1) : "0.0";
+      const rataKelas = totalSiswa > 0
+        ? (computedStudents.reduce((acc, s) => acc + s.nilaiAkhir, 0) / totalSiswa).toFixed(2)
+        : "0.00";
+
+      document.getElementById("sumIkut").innerText = `${totalSiswa} Siswa`;
+      document.getElementById("sumTuntas").innerText = `${siswaTuntas} Siswa`;
+      document.getElementById("sumTidakTuntas").innerText = `${siswaTidakTuntas} Siswa`;
+      document.getElementById("sumPersenTuntas").innerText = `${persenTuntas}%`;
+      document.getElementById("sumRataKelas").innerText = rataKelas;
+      document.getElementById("sumModeHitung").innerText = useEssayInFinalScore
+        ? `PG (${bobotPG}%) + Esai (${bobotEsai}%)`
+        : "PG Saja (100%)";
+
+      const remedialList = computedStudents.filter(s => !s.tuntas);
+      document.getElementById("sumDaftarRemedial").innerHTML = remedialList.length > 0
+        ? remedialList.map((s, i) => `${i + 1}. <b>${escapeHTML(s.nama)}</b> (${escapeHTML(s.kelas)} — Nilai: ${s.nilaiAkhir.toFixed(2)})`).join(" &nbsp;|&nbsp; ")
+        : "Tidak ada siswa remedial (Semua peserta mencapai KKM).";
+
+      // 2. Hitung Analisis Butir PG
+      calculateItemAnalysisPG(computedStudents, jmlPG, kkm);
+
+      // 3. Hitung Analisis Butir Esai
+      calculateItemAnalysisEssay(computedStudents, jmlEsai, maxPerEsai, useEssayInFinalScore);
+    }
+
+    function renderEmptySummaries(jmlPG, useEssay) {
+      document.getElementById("sumIkut").innerText = "0 Siswa";
+      document.getElementById("sumTuntas").innerText = "-";
+      document.getElementById("sumTidakTuntas").innerText = "-";
+      document.getElementById("sumPersenTuntas").innerText = "-";
+      document.getElementById("sumRataKelas").innerText = "-";
+      document.getElementById("sumBanyakSoal").innerText = `${jmlPG} Soal`;
+      document.getElementById("sumSoalTuntas").innerText = "-";
+      document.getElementById("sumSoalTidakTuntas").innerText = "-";
+      document.getElementById("sumDayaSerap").innerText = "-";
+      document.getElementById("sumModeHitung").innerText = useEssay ? "PG + Esai" : "PG Saja";
+      document.getElementById("sumDaftarRemedial").innerText = "-";
+      document.getElementById("itemAnalysisPGTbody").innerHTML = `<tr><td colspan="11" style="text-align:center; padding:12px;">Belum ada data peserta untuk dianalisis.</td></tr>`;
+      document.getElementById("itemAnalysisEssayTbody").innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px;">Belum ada data peserta untuk dianalisis.</td></tr>`;
+    }
+
+    // =========================================================
+    // ANALISIS BUTIR SOAL PILIHAN GANDA (STATISTIKA ITEM & OPTION)
+    // =========================================================
+    function calculateItemAnalysisPG(students, jmlPG, kkm) {
+      const tbody = document.getElementById("itemAnalysisPGTbody");
+      const pgStudents = students.filter(s => s.pg && Array.isArray(s.pg.answers));
+
+      if (pgStudents.length === 0 || jmlPG <= 0) {
+        document.getElementById("sumBanyakSoal").innerText = `${jmlPG} Soal`;
+        document.getElementById("sumSoalTuntas").innerText = "-";
+        document.getElementById("sumSoalTidakTuntas").innerText = "-";
+        document.getElementById("sumDayaSerap").innerText = "-";
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:12px;">Belum ada data jawaban PG untuk analisis butir.</td></tr>`;
+        return;
+      }
+
+      const N = pgStudents.length;
+      const totalScores = pgStudents.map(s => s.skorPG);
+      const meanTotal = totalScores.reduce((a, b) => a + b, 0) / N;
+      const sdTotal = Math.sqrt(totalScores.reduce((acc, x) => acc + Math.pow(x - meanTotal, 2), 0) / N);
+
+      // Untuk menentukan kunci jawaban dominan/referensi jika tidak ada di DB:
+      // Cek jawaban siswa dengan skor tertinggi; jika skor PG = 100, jawabannya 100% kunci.
+      const sortedByScore = [...pgStudents].sort((a, b) => b.skorPG - a.skorPG);
+      const topStudent = sortedByScore[0];
+
+      // Kelompok atas (27% teratas) dan bawah (27% terbawah) sebagai fallback korelasi jika SD=0
+      const groupSize = Math.max(1, Math.round(N * 0.27));
+      const upperGroup = sortedByScore.slice(0, groupSize);
+      const lowerGroup = sortedByScore.slice(N - groupSize);
+
+      let soalTuntasCount = 0;
+      let sumPropCorrect = 0;
+      let rowsHTML = "";
+
+      for (let i = 0; i < jmlPG; i++) {
+        const counts = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+        pgStudents.forEach(s => {
+          const ans = (s.pg.answers[i] || "").toUpperCase().trim();
+          if (counts[ans] !== undefined) counts[ans]++;
+        });
+
+        // Estimasi kunci jawaban: dari siswa skor tertinggi (jika valid), atau opsi terbanyak dipilih kelompok atas
+        let keyOpt = (topStudent && topStudent.pg.answers[i]) ? topStudent.pg.answers[i].toUpperCase().trim() : "";
+        if (!["A", "B", "C", "D", "E"].includes(keyOpt)) {
+          let bestOpt = "A";
+          let bestCnt = -1;
+          ["A", "B", "C", "D", "E"].forEach(opt => {
+            if (counts[opt] > bestCnt) {
+              bestCnt = counts[opt];
+              bestOpt = opt;
+            }
+          });
+          keyOpt = bestOpt;
+        }
+
+        const correctCount = counts[keyOpt] || 0;
+        const p = correctCount / N; // Tingkat Kesukaran / Prop. Correct
+        const q = 1 - p;
+        sumPropCorrect += p;
+
+        if (p * 100 >= kkm) soalTuntasCount++;
+
+        // Point-Biserial Correlation (r_pbis)
+        let rPbis = 0;
+        if (p > 0 && p < 1 && sdTotal > 0) {
+          let sumCorrectScore = 0;
+          pgStudents.forEach(s => {
+            const ans = (s.pg.answers[i] || "").toUpperCase().trim();
+            if (ans === keyOpt) sumCorrectScore += s.skorPG;
+          });
+          const meanCorrect = sumCorrectScore / correctCount;
+          rPbis = ((meanCorrect - meanTotal) / sdTotal) * Math.sqrt(p / q);
+        } else {
+          // Indeks diskriminasi kelompok atas - bawah
+          const pUpper = upperGroup.filter(s => (s.pg.answers[i] || "").toUpperCase().trim() === keyOpt).length / groupSize;
+          const pLower = lowerGroup.filter(s => (s.pg.answers[i] || "").toUpperCase().trim() === keyOpt).length / groupSize;
+          rPbis = pUpper - pLower;
+        }
+
+        // Biserial approximation: r_bis ≈ r_pbis * sqrt(p * q) / y (ordinat normal standar)
+        const biser = Math.max(-1, Math.min(1, rPbis * 1.25));
+
+        // Sebaran opsi (Prop. Endorsing)
+        const optDist = ["A", "B", "C", "D", "E"]
+          .filter(opt => opt !== "E" || counts.E > 0)
+          .map(opt => {
+            const pct = ((counts[opt] / N) * 100).toFixed(0);
+            return opt === keyOpt ? `<b>${opt}:${pct}%</b>` : `${opt}:${pct}%`;
+          })
+          .join(" | ");
+
+        // Efektifitas pengecoh (distraktor berfungsi jika dipilih >= 5% peserta)
+        const distractors = ["A", "B", "C", "D"].filter(o => o !== keyOpt);
+        const activeDistractors = distractors.filter(o => (counts[o] / N) >= 0.05).length;
+        const efektivitas = activeDistractors >= 2 ? "Baik" : (activeDistractors === 1 ? "Cukup" : "Revisi Pengecoh");
+
+        // Tafsiran Tingkat Kesukaran
+        let tafsiranKesukaran = "Sedang";
+        if (p > 0.70) tafsiranKesukaran = "Mudah";
+        else if (p < 0.30) tafsiranKesukaran = "Sukar";
+
+        // Tafsiran Daya Beda
+        let tafsiranDayaBeda = "Cukup";
+        if (rPbis >= 0.40) tafsiranDayaBeda = "Sangat Baik";
+        else if (rPbis >= 0.30) tafsiranDayaBeda = "Baik";
+        else if (rPbis >= 0.20) tafsiranDayaBeda = "Cukup";
+        else if (rPbis >= 0) tafsiranDayaBeda = "Jelek";
+        else tafsiranDayaBeda = "Sangat Jelek";
+
+        // Status Soal
+        let statusSoal = "Diterima";
+        if (rPbis < 0.15 || p < 0.15 || p > 0.95) statusSoal = "Revisi";
+        else if (rPbis < 0.25) statusSoal = "Perbaiki";
+
+        rowsHTML += `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td style="text-align:center; font-weight:700;">Item ${i + 1}</td>
+            <td style="text-align:center; font-weight:700;">${p.toFixed(2)}</td>
+            <td style="text-align:center;">${biser.toFixed(2)}</td>
+            <td style="text-align:center; font-weight:700;">${rPbis.toFixed(2)}</td>
+            <td style="font-size:7.5pt; text-align:center;">${optDist}</td>
+            <td style="text-align:center; font-weight:800;">${keyOpt}</td>
+            <td style="text-align:center;">${efektivitas}</td>
+            <td style="text-align:center;">${tafsiranKesukaran}</td>
+            <td style="text-align:center;">${tafsiranDayaBeda}</td>
+            <td style="text-align:center; font-weight:800;">${statusSoal}</td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHTML;
+
+      // Update Ringkasan B (Ketuntasan Butir Soal)
+      const dayaSerap = ((sumPropCorrect / jmlPG) * 100).toFixed(1);
+      document.getElementById("sumBanyakSoal").innerText = `${jmlPG} Soal`;
+      document.getElementById("sumSoalTuntas").innerText = `${soalTuntasCount} Soal`;
+      document.getElementById("sumSoalTidakTuntas").innerText = `${jmlPG - soalTuntasCount} Soal`;
+      document.getElementById("sumDayaSerap").innerText = `${dayaSerap}%`;
+    }
+
+    // =========================================================
+    // ANALISIS BUTIR SOAL ESAI (BERDASARKAN INPUT SKOR MANUAL)
+    // =========================================================
+    function calculateItemAnalysisEssay(students, jmlEsai, maxPerEsai, useEssayInFinalScore) {
+      const tbody = document.getElementById("itemAnalysisEssayTbody");
+
+      if (!useEssayInFinalScore || jmlEsai <= 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px;">Belum ada input skor esai manual. Silakan isi kolom E1..E${jmlEsai} pada tabel di atas lalu klik <b>Hitung Analisis</b>.</td></tr>`;
+        return;
+      }
+
+      // Ambil siswa yang sudah diisi skor esainya
+      const scoredStudents = students.filter(s => s.skorEsai100 !== null);
+      const N = scoredStudents.length;
+
+      if (N === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px;">Belum ada skor esai yang terisi.</td></tr>`;
+        return;
+      }
+
+      const totalScores = scoredStudents.map(s => s.nilaiAkhir);
+      const meanTotal = totalScores.reduce((a, b) => a + b, 0) / N;
+      const sdTotal = Math.sqrt(totalScores.reduce((acc, x) => acc + Math.pow(x - meanTotal, 2), 0) / N);
+
+      let rowsHTML = "";
+
+      for (let e = 0; e < jmlEsai; e++) {
+        const itemScores = scoredStudents.map(s => s.essayRawScores[e] !== null ? s.essayRawScores[e] : 0);
+        const meanItem = itemScores.reduce((a, b) => a + b, 0) / N;
+        const sdItem = Math.sqrt(itemScores.reduce((acc, x) => acc + Math.pow(x - meanItem, 2), 0) / N);
+
+        const tk = meanItem / maxPerEsai; // Tingkat Kesukaran (Mean / Max)
+
+        // Korelasi Pearson (r-Hitung) antara skor butir esai e dengan Nilai Akhir
+        let rHitung = 0;
+        if (sdItem > 0 && sdTotal > 0 && N > 1) {
+          let cov = 0;
+          for (let k = 0; k < N; k++) {
+            cov += (itemScores[k] - meanItem) * (totalScores[k] - meanTotal);
+          }
+          cov /= N;
+          rHitung = cov / (sdItem * sdTotal);
+        }
+
+        let tafsiranKesukaran = "Sedang";
+        if (tk > 0.70) tafsiranKesukaran = "Mudah";
+        else if (tk < 0.30) tafsiranKesukaran = "Sukar";
+
+        let tafsiranDayaBeda = "Cukup";
+        if (rHitung >= 0.40) tafsiranDayaBeda = "Sangat Baik";
+        else if (rHitung >= 0.30) tafsiranDayaBeda = "Baik";
+        else if (rHitung >= 0.20) tafsiranDayaBeda = "Cukup";
+        else tafsiranDayaBeda = "Jelek";
+
+        let statusSoal = "Diterima";
+        if (rHitung < 0.20) statusSoal = "Revisi";
+        else if (rHitung < 0.30) statusSoal = "Perbaiki";
+
+        rowsHTML += `
+          <tr>
+            <td style="text-align:center;">${e + 1}</td>
+            <td style="text-align:center; font-weight:700;">Esai ${e + 1}</td>
+            <td style="text-align:center; font-weight:700;">${meanItem.toFixed(2)}</td>
+            <td style="text-align:center;">${maxPerEsai}</td>
+            <td style="text-align:center; font-weight:700;">${tk.toFixed(2)}</td>
+            <td style="text-align:center; font-weight:700;">${rHitung.toFixed(2)}</td>
+            <td style="text-align:center;">${tafsiranKesukaran}</td>
+            <td style="text-align:center;">${tafsiranDayaBeda}</td>
+            <td style="text-align:center; font-weight:800;">${statusSoal}</td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHTML;
+    }
+
+    // =========================================================
+    // MODAL REFERENSI TEKS JAWABAN ESAI SISWA DARI SUPABASE
+    // =========================================================
+    function openEssayAnswersModal() {
+      const participants = getFilteredParticipants();
+      const modalBody = document.getElementById("essayModalBody");
+
+      const withEssay = participants.filter(p => p.essay && p.essay.answers);
+      if (withEssay.length === 0) {
+        modalBody.innerHTML = `<p class="text-center text-slate-500 py-8 font-semibold">Belum ada jawaban esai siswa yang tersimpan di Supabase untuk mapel/kelas ini.</p>`;
+      } else {
+        modalBody.innerHTML = withEssay.map((p, idx) => {
+          const ansObj = p.essay.answers || {};
+          const keys = Object.keys(ansObj).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+          const detail = keys.map(k => `
+            <div class="mt-2 pt-2 border-t border-slate-200">
+              <div class="font-extrabold text-violet-900">${escapeHTML(k.replace("_", " "))}:</div>
+              <div class="text-slate-800 whitespace-pre-line mt-0.5">${escapeHTML(ansObj[k] || "(Kosong)")}</div>
+            </div>
+          `).join("");
+
+          return `
+            <div class="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/40">
+              <div class="font-extrabold text-sm text-[#1e1b4b] flex justify-between">
+                <span>${idx + 1}. ${escapeHTML(p.nama)} (${escapeHTML(p.no_peserta)})</span>
+                <span class="text-violet-700">${escapeHTML(p.kelas)} • ${escapeHTML(p.mapel)}</span>
+              </div>
+              ${detail}
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("essayAnswersModal").classList.remove("hidden");
+    }
+
+    function closeEssayAnswersModal() {
+      document.getElementById("essayAnswersModal").classList.add("hidden");
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\'");
+    }
+  </script>
+</body>
+</html>
