@@ -2209,23 +2209,26 @@ function buildJsonResponse(obj) {
 }
 
 function onSuratNomorInput(idx, el) {
-  const n = Number(idx);
-  if (![1, 2, 3, 4, 5].includes(n)) return;
-  appState['suratNomor' + n] = el.value;
-  resizeSuratInput(el);
-  saveLocalState();
-}
+      const n = Number(idx);
+      if (![1, 2, 3, 4, 5].includes(n)) return;
+      appState['suratNomor' + n] = el.value;
+      resizeSuratInput(el);
+      saveLocalState();
+    }
     /* =====================================================================
        SINKRON OPSI TAMPILKAN USER/PASS CBT
        ===================================================================== */
+    function syncCbtCheckboxes() {
+      const checked = Boolean(appState.showCbt);
+      ['chkShowCbtKartu', 'chkShowCbtKartuCustom', 'chkShowCbtSurat'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = checked;
+      });
+    }
+
     function onToggleCbtOption(checked) {
       appState.showCbt = Boolean(checked);
-      const chkKartu = document.getElementById('chkShowCbtKartu');
-      const chkCustom = document.getElementById('chkShowCbtKartuCustom');
-      const chkSurat = document.getElementById('chkShowCbtSurat');
-      if (chkKartu) chkKartu.checked = appState.showCbt;
-      if (chkCustom) chkCustom.checked = appState.showCbt;
-      if (chkSurat) chkSurat.checked = appState.showCbt;
+      syncCbtCheckboxes();
       saveLocalState();
       renderActiveTab();
     }
@@ -5552,8 +5555,9 @@ function onSuratNomorInput(idx, el) {
        MODUL 17: SURAT KETERANGAN / IJIN MENGIKUTI UJIAN
        ===================================================================== */
     function renderSuratIjin() {
+      syncCbtCheckboxes();
       const val = document.getElementById('selectSiswaSurat').value;
-      const showCbt = Boolean(document.getElementById('chkShowCbtSurat')?.checked || appState.showCbt);
+      const showCbt = Boolean(appState.showCbt);
       const s = appState.settings;
       const st = val === 'BLANK' ? null : appState.students.find(x => x.id === val);
 
@@ -5569,48 +5573,77 @@ function onSuratNomorInput(idx, el) {
       const w4 = Math.max((appState.suratNomor4 || '').trim().length, 3) + 1;
       const w5 = Math.max((appState.suratNomor5 || '').trim().length, 3) + 1;
 
+      const labelStyle = 'width:190px; padding:3px 6px 3px 0; text-align:left; vertical-align:top; font-weight:normal;';
+      const colonStyle = 'width:14px; padding:3px 4px; text-align:center; vertical-align:top;';
+      const valueStyle = 'padding:3px 0 3px 4px; text-align:left; vertical-align:top;';
+
       document.getElementById('preview-surat_ijin').innerHTML = `
-        <div class="a4-page" style="font-size:11pt; line-height:1.55;">
+        <div class="a4-page" style="font-size:11pt; line-height:1.55; text-align:left;">
           ${buildFullKopHTML()}
           <div style="text-align:center; margin:8px 0 14px 0;">
             <div style="font-size:12.5pt; font-weight:bold; text-decoration:underline;">SURAT KETERANGAN / IJIN MENGIKUTI UJIAN</div>
             <div style="font-size:10pt; margin-top:2px;">
               Nomor :
               <div style="display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:2px;">
-  <input type="text" class="surat-no-inp" value="${n1}" placeholder="141.02"
-    style="width:${w1}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
-    oninput="onSuratNomorInput(1, this)">
-  <span>/</span>
-  <input type="text" class="surat-no-inp" value="${n2}" placeholder="001"
-    style="width:${w2}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
-    oninput="onSuratNomorInput(2, this)">
-  <span>/</span>
-  <input type="text" class="surat-no-inp" value="${n3}" placeholder="PAN_US-NEDACITRA"
-    style="width:${w3}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
-    oninput="onSuratNomorInput(3, this)">
-  <span>/</span>
-  <input type="text" class="surat-no-inp" value="${n4}" placeholder="XI"
-    style="width:${w4}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
-    oninput="onSuratNomorInput(4, this)">
-  <span>/</span>
-  <input type="text" class="surat-no-inp" value="${n5}" placeholder="2026"
-    style="width:${w5}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
-    oninput="onSuratNomorInput(5, this)">
-</div>
+                <input type="text" class="surat-no-inp" value="${n1}" placeholder="141.02"
+                  style="width:${w1}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+                  oninput="onSuratNomorInput(1, this)">
+                <span>/</span>
+                <input type="text" class="surat-no-inp" value="${n2}" placeholder="001"
+                  style="width:${w2}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+                  oninput="onSuratNomorInput(2, this)">
+                <span>/</span>
+                <input type="text" class="surat-no-inp" value="${n3}" placeholder="PAN_US-NEDACITRA"
+                  style="width:${w3}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+                  oninput="onSuratNomorInput(3, this)">
+                <span>/</span>
+                <input type="text" class="surat-no-inp" value="${n4}" placeholder="XI"
+                  style="width:${w4}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+                  oninput="onSuratNomorInput(4, this)">
+                <span>/</span>
+                <input type="text" class="surat-no-inp" value="${n5}" placeholder="2026"
+                  style="width:${w5}ch; min-width:3ch; border:none; border-bottom:1px dotted #000; text-align:center; font:inherit; background:transparent; padding:0 2px; outline:none;"
+                  oninput="onSuratNomorInput(5, this)">
+              </div>
+            </div>
           </div>
 
           <p style="text-align:justify; margin-bottom:10px;">
             Yang bertanda tangan di bawah ini, Ketua Panitia Penyelenggara <strong>${escapeHtml(s.namaUjian)}</strong> ${escapeHtml(s.sekolah)} ${escapeHtml(s.tahunAjaran)}, menerangkan bahwa peserta ujian di bawah ini:
           </p>
 
-          <table style="width:100%; margin:8px 0 12px 18px; border-collapse:collapse;">
-            <tr><td style="width:185px; padding:3px 0;">Nama Peserta</td><td style="width:12px;">:</td><td><strong>${st ? escapeHtml(st.nama) : '........................................................................'}</strong></td></tr>
-            <tr><td style="padding:3px 0;">Nomor Peserta Ujian</td><td>:</td><td><strong>${st ? escapeHtml(st.noPeserta) : '........................................................................'}</strong></td></tr>
-            <tr><td style="padding:3px 0;">NISN</td><td>:</td><td>${st ? escapeHtml(st.nisn) : '........................................................................'}</td></tr>
-            <tr><td style="padding:3px 0;">Kelas / Rombel</td><td>:</td><td>${st ? escapeHtml(st.kelas) : '........................................................................'}</td></tr>
-            <tr><td style="padding:3px 0;">Ruang Ujian</td><td>:</td><td><strong>${st ? escapeHtml(st.ruang) : '........................................................................'}</strong></td></tr>
+          <table style="width:100%; margin:8px 0 12px 24px; border-collapse:collapse; text-align:left;">
+            <tr>
+              <td style="${labelStyle}">Nama Peserta</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}"><strong>${st ? escapeHtml(st.nama) : '........................................................................'}</strong></td>
+            </tr>
+            <tr>
+              <td style="${labelStyle}">Nomor Peserta Ujian</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}"><strong>${st ? escapeHtml(st.noPeserta) : '........................................................................'}</strong></td>
+            </tr>
+            <tr>
+              <td style="${labelStyle}">NISN</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}">${st ? escapeHtml(st.nisn) : '........................................................................'}</td>
+            </tr>
+            <tr>
+              <td style="${labelStyle}">Kelas / Rombel</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}">${st ? escapeHtml(st.kelas) : '........................................................................'}</td>
+            </tr>
+            <tr>
+              <td style="${labelStyle}">Ruang Ujian</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}"><strong>${st ? escapeHtml(st.ruang) : '........................................................................'}</strong></td>
+            </tr>
             ${showCbt ? `
-              <tr><td style="padding:3px 0;">Username / Password</td><td>:</td><td><strong>${st ? `${escapeHtml(st.username)} / ${escapeHtml(st.password)}` : '........................................................................'}</strong></td></tr>
+              <tr>
+                <td style="${labelStyle}">Username / Password</td>
+                <td style="${colonStyle}">:</td>
+                <td style="${valueStyle}"><strong>${st ? `${escapeHtml(st.username)} / ${escapeHtml(st.password)}` : '........................................................................'}</strong></td>
+              </tr>
             ` : ''}
           </table>
 
@@ -5618,11 +5651,27 @@ function onSuratNomorInput(idx, el) {
             Diberikan <strong>IJIN / REKOMENDASI</strong> untuk mengikuti ${escapeHtml(s.namaUjian)} pada:
           </p>
 
-          <table style="width:100%; margin:0 0 12px 18px; border-collapse:collapse;">
-            <tr><td style="width:185px; padding:3px 0;">Hari / Tanggal</td><td style="width:12px;">:</td><td>........................................................................</td></tr>
-            <tr><td style="padding:3px 0;">Mata Pelajaran</td><td>:</td><td>........................................................................</td></tr>
-            <tr><td style="padding:3px 0;">Jam Ke / Pukul</td><td>:</td><td>........................................................................</td></tr>
-            <tr><td style="padding:3px 0;">Alasan / Keperluan</td><td>:</td><td>[ &nbsp; ] Kartu Peserta Tertinggal &nbsp;&nbsp; [ &nbsp; ] Terlambat Hadir &nbsp;&nbsp; [ &nbsp; ] Ujian Susulan</td></tr>
+          <table style="width:100%; margin:0 0 12px 24px; border-collapse:collapse; text-align:left;">
+            <tr>
+              <td style="${labelStyle}">Hari / Tanggal</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}">........................................................................</td>
+            </tr>
+            <tr>
+              <td style="${labelStyle}">Mata Pelajaran</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}">........................................................................</td>
+            </tr>
+            <tr>
+              <td style="${labelStyle}">Jam Ke / Pukul</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}">........................................................................</td>
+            </tr>
+            <tr>
+              <td style="${labelStyle}">Alasan / Keperluan</td>
+              <td style="${colonStyle}">:</td>
+              <td style="${valueStyle}">[ &nbsp; ] Kartu Peserta Tertinggal &nbsp;&nbsp; [ &nbsp; ] Terlambat Hadir &nbsp;&nbsp; [ &nbsp; ] Ujian Susulan</td>
+            </tr>
           </table>
 
           <p style="text-align:justify; margin-bottom:18px;">
@@ -5645,6 +5694,8 @@ function onSuratNomorInput(idx, el) {
           </table>
         </div>
       `;
+
+      document.querySelectorAll('#preview-surat_ijin .surat-no-inp').forEach(inp => resizeSuratInput(inp));
     }
 
     /* =====================================================================
@@ -5915,7 +5966,9 @@ function onSuratNomorInput(idx, el) {
             const targetDay = (d.tanggal || d.label).trim();
             const matched = slots.filter(sl => (sl.hariTanggal || '').trim() === targetDay);
             if (mode === 'otomatis' && matched.length > 0) {
-              const info = matched.map(m => `${m.ruang} (${m.sesiJam})`).join('<br>');
+              const info = matched
+                .map(m => `${escapeHtml(m.ruang)} (${escapeHtml(m.sesiJam)})`)
+                .join('<br>');
               return `<td style="text-align:center; font-size:7.4pt; font-weight:bold;">&#10003;<br><span style="font-weight:normal; font-size:6.8pt;">${info}</span></td>`;
             }
             return `<td style="text-align:center;"></td>`;
@@ -6088,15 +6141,23 @@ function onSuratNomorInput(idx, el) {
       const hSel = document.getElementById('paketHariSelect');
       const jSel = document.getElementById('paketJamSelect');
 
-      if (rSel && rSel.options.length !== rooms.length) {
-        rSel.innerHTML = rooms.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-      }
-      if (hSel && hSel.options.length !== days.length) {
-        hSel.innerHTML = days.map((d, idx) => `<option value="${idx}">${escapeHtml(d.tanggal || d.label)}</option>`).join('');
-      }
-      if (jSel && jSel.options.length !== nonBreakRows.length) {
-        jSel.innerHTML = nonBreakRows.map((r, idx) => `<option value="${idx}">Jam ke-${escapeHtml(r.jam)} (${escapeHtml(r.pukul)})</option>`).join('');
-      }
+      const syncSelectOptions = (sel, items, getVal, getLabel) => {
+        if (!sel) return;
+        const prevVal = sel.value;
+        const nextVals = items.map(getVal);
+        const curVals = Array.from(sel.options).map(o => o.value);
+        const isSame = curVals.length === nextVals.length && curVals.every((v, idx) => v === nextVals[idx]);
+        if (!isSame) {
+          sel.innerHTML = items.map((it, idx) =>
+            `<option value="${escapeHtml(getVal(it, idx))}">${escapeHtml(getLabel(it, idx))}</option>`
+          ).join('');
+          if (nextVals.includes(prevVal)) sel.value = prevVal;
+        }
+      };
+
+      syncSelectOptions(rSel, rooms, r => r, r => r);
+      syncSelectOptions(hSel, days, (_, idx) => String(idx), d => d.tanggal || d.label);
+      syncSelectOptions(jSel, nonBreakRows, (_, idx) => String(idx), r => `Jam ke-${r.jam} (${r.pukul})`);
 
       const selectedRuang = rSel?.value || rooms[0] || 'RUANG 1';
       const selectedDay = days[parseInt(hSel?.value) || 0] || { key: 'senin', label: 'SENIN', tanggal: 'Senin, 23 November 2026' };
