@@ -947,40 +947,75 @@
       btnLogin.disabled = true;
       btnLogin.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Memuat paket soal ${PARAM_MAPEL}...`;
 
-      try {
-        const res = await fetch(`${SOAL_JSON_URL}?v=${Date.now()}`);
-        if (!res.ok) throw new Error(`File ${SOAL_JSON_URL} tidak ditemukan (HTTP ${res.status})`);
-        const data = await res.json();
+      const rawParam = (urlParams.get("mapel") || "IPA").trim().replace(/\s+/g, "_");
+      const candidateFiles = Array.from(new Set([
+        `soal/${encodeURIComponent(rawParam.toUpperCase())}.json`,
+        `soal/${encodeURIComponent(rawParam.toLowerCase())}.json`,
+        `soal/${encodeURIComponent(rawParam)}.json`,
+        `./soal/${encodeURIComponent(rawParam.toUpperCase())}.json`,
+        `./soal/${encodeURIComponent(rawParam.toLowerCase())}.json`,
+        `../soal/${encodeURIComponent(rawParam.toUpperCase())}.json`
+      ]));
 
-        if (data.meta) {
-          EXAM_META.tahunAjaran = data.meta.tahunAjaran || EXAM_META.tahunAjaran;
-          EXAM_META.mapel = (data.meta.mapel || PARAM_MAPEL).toUpperCase().trim();
-          if (typeof data.meta.showScoreToStudent === "boolean") {
-            SHOW_SCORE_TO_STUDENT = data.meta.showScoreToStudent;
+      let loadedData = null;
+      let matchedPath = SOAL_JSON_URL;
+      let lastError = null;
+
+      for (const path of candidateFiles) {
+        try {
+          const res = await fetch(`${path}?v=${Date.now()}`);
+          if (!res.ok) {
+            lastError = new Error(`HTTP ${res.status} pada ${path}`);
+            continue;
           }
-          if (data.meta.schedule) {
-            SCHEDULE_CONFIG = { ...SCHEDULE_CONFIG, ...data.meta.schedule };
+          const rawText = await res.text();
+          loadedData = JSON.parse(rawText);
+          matchedPath = path;
+          lastError = null;
+          break;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      try {
+        if (!loadedData) {
+          throw lastError || new Error(`File ${SOAL_JSON_URL} tidak ditemukan`);
+        }
+
+        if (loadedData.meta) {
+          EXAM_META.tahunAjaran = loadedData.meta.tahunAjaran || EXAM_META.tahunAjaran;
+          EXAM_META.mapel = (loadedData.meta.mapel || PARAM_MAPEL).toUpperCase().trim();
+          if (typeof loadedData.meta.showScoreToStudent === "boolean") {
+            SHOW_SCORE_TO_STUDENT = loadedData.meta.showScoreToStudent;
           }
-          const judulMapel = data.meta.judul || `ASAJ ${EXAM_META.mapel} KELAS 9 ${EXAM_META.tahunAjaran}`;
-          const iconClass = data.meta.icon || "fa-book-open";
+          if (loadedData.meta.schedule) {
+            SCHEDULE_CONFIG = { ...SCHEDULE_CONFIG, ...loadedData.meta.schedule };
+          }
+          const judulMapel = loadedData.meta.judul || `ASAJ ${EXAM_META.mapel} KELAS 9 ${EXAM_META.tahunAjaran}`;
+          const iconClass = loadedData.meta.icon || "fa-book-open";
           document.title = judulMapel;
           document.getElementById("exam-header-title").innerHTML = `<i class="fa-solid ${iconClass}"></i> ${judulMapel}`;
         } else {
           const fallbackTitle = `ASAJ ${EXAM_META.mapel} KELAS 9 ${EXAM_META.tahunAjaran}`;
           document.title = fallbackTitle;
-          document.getElementById("exam-header-title").innerHTML = `<i class="fa-solid fa-book-open"></i> ${fallbackTitle}`;
+          document.getElementById("exam-header-title").innerHTML = `<i class="fa-solid ${iconClass || 'fa-book-open'}"></i> ${fallbackTitle}`;
         }
 
-        rawQuestionsPG = Array.isArray(data.pg) ? data.pg : [];
-        rawQuestionsEssay = Array.isArray(data.essay) ? data.essay : [];
+        rawQuestionsPG = Array.isArray(loadedData.pg) ? loadedData.pg : [];
+        rawQuestionsEssay = Array.isArray(loadedData.essay) ? loadedData.essay : [];
         isSoalLoaded = true;
         btnLogin.disabled = false;
         btnLogin.innerHTML = originalHTML;
       } catch (err) {
-        console.error("Gagal memuat bank soal JSON:", err);
+        console.error("Gagal memuat bank soal JSON:", matchedPath, err);
         btnLogin.disabled = true;
         btnLogin.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Soal ${PARAM_MAPEL} Tidak Ditemukan`;
-        showInfoModal(`Paket soal "${SOAL_JSON_URL}" gagal dimuat. Pastikan file soal/${PARAM_MAPEL}.json tersedia di repositori.`);
+        const isFileProtocol = window.location.protocol === "file:";
+        const extraHint = isFileProtocol
+          ? "Anda membuka lewat file:// — jalankan lewat GitHub Pages atau Live Server agar fetch() JSON diizinkan."
+          : `Detail: ${err && err.message ? err.message : "Cek nama file (misal IPA.json) dan validitas format JSON."}`;
+        showInfoModal(`Paket soal "${SOAL_JSON_URL}" gagal dimuat. ${extraHint}`);
       }
     }
 
