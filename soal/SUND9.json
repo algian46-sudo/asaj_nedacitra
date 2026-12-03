@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "BAHASA_SUNDA",
+    "judul": "ASAJ BAHASA SUNDA KELAS 9 2026/2027",
+    "icon": "fa-feather-pointed",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Baca kalimah ieu di handap!\n\n\"Ulah poho mun indit ka sakola kudu mawa buku tulis jeung pulpen.\"\n\nKecap anu merenah pikeun ngalengkepan maksud kalimah di luhur nyaeta ...",
+      "img": "",
+      "options": [
+        "Ngajaga kasalametan di jalan",
+        "Nyiapkeun pakakas diajar",
+        "Ngabantosan kolot di imah",
+        "Meresihan lingkungan kelas"
+      ],
+      "key": "B"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Tuliskeun dua kalimah basa Sunda anu ngagunakeun tatakrama basa hormat ka batur kalawan merenah!",
+      "img": ""
+    }
+  ]
+}

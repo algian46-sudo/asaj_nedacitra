@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "INFORMATIKA",
+    "judul": "ASAJ INFORMATIKA KELAS 9 2026/2027",
+    "icon": "fa-laptop-code",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Dalam berpikir komputasional (computational thinking), proses memecah masalah besar dan kompleks menjadi bagian-bagian kecil yang lebih mudah dikelola disebut ...",
+      "img": "",
+      "options": [
+        "Dekomposisi",
+        "Abstraksi",
+        "Pengenalan pola",
+        "Algoritma"
+      ],
+      "key": "A"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Jelaskan langkah-langkah menyusun algoritma sederhana untuk memeriksa apakah suatu bilangan termasuk genap atau ganjil!",
+      "img": ""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "PAI",
+    "judul": "ASAJ PAI KELAS 9 2026/2027",
+    "icon": "fa-mosque",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Beriman kepada hari akhir mendorong seseorang untuk berperilaku hati-hati dalam setiap perbuatan karena meyakini bahwa ...",
+      "img": "",
+      "options": [
+        "Setiap amal akan mendapat balasan yang adil",
+        "Semua masalah dunia selesai tanpa usaha",
+        "Kejadian alam terjadi tanpa sebab tertentu",
+        "Kewajiban ibadah hanya berlaku di masa muda"
+      ],
+      "key": "A"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Jelaskan hubungan antara sikap jujur dan amanah dalam membangun kepercayaan di lingkungan sekolah maupun masyarakat!",
+      "img": ""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "PJOK",
+    "judul": "ASAJ PJOK KELAS 9 2026/2027",
+    "icon": "fa-person-running",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Komponen kebugaran jasmani yang berkaitan dengan kemampuan otot untuk melakukan kontraksi dalam waktu yang cukup lama tanpa mengalami kelelahan berarti disebut ...",
+      "img": "",
+      "options": [
+        "Daya tahan otot",
+        "Kecepatan reaksi",
+        "Kelincahan gerak",
+        "Keseimbangan statis"
+      ],
+      "key": "A"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Mengapa pemanasan (warming up) sangat penting dilakukan sebelum memulai latihan olahraga inti? Jelaskan alasannya!",
+      "img": ""
+    }
+  ]
+}

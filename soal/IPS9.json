@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "IPS",
+    "judul": "ASAJ IPS KELAS 9 2026/2027",
+    "icon": "fa-earth-asia",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Perdagangan antarnegara dapat mendorong terjadinya spesialisasi produksi. Faktor utama yang melatarbelakangi spesialisasi tersebut adalah ...",
+      "img": "",
+      "options": [
+        "Perbedaan sumber daya dan efisiensi produksi",
+        "Kesamaan iklim dan budaya masyarakat",
+        "Pembatasan jumlah penduduk tiap negara",
+        "Keseragaman mata uang seluruh dunia"
+      ],
+      "key": "A"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Jelaskan satu dampak positif dan satu dampak negatif globalisasi terhadap aktivitas ekonomi masyarakat lokal!",
+      "img": ""
+    }
+  ]
+}

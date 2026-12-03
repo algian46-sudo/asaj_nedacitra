@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "BAHASA_INDONESIA",
+    "judul": "ASAJ BAHASA INDONESIA KELAS 9 2026/2027",
+    "icon": "fa-book",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Bacalah kutipan teks berikut!\n\n\"Literasi digital tidak sekadar kemampuan mengoperasikan gawai, melainkan kecakapan menalar, memilah informasi, dan beretika di ruang digital.\"\n\nGagasan utama paragraf tersebut adalah ...",
+      "img": "",
+      "options": [
+        "Kemampuan mengoperasikan gawai di sekolah",
+        "Hakikat dan ruang lingkup literasi digital",
+        "Dampak negatif penggunaan media sosial",
+        "Cara membuat konten edukatif yang menarik"
+      ],
+      "key": "B"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Jelaskan perbedaan antara fakta dan opini dalam teks persuasi serta berikan masing-masing satu contoh kalimat yang relevan dengan kehidupan pelajar!",
+      "img": ""
+    }
+  ]
+}

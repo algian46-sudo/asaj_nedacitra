@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "PENDIDIKAN_PANCASILA",
+    "judul": "ASAJ PENDIDIKAN PANCASILA KELAS 9 2026/2027",
+    "icon": "fa-scale-balanced",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Musyawarah untuk mufakat dalam mengambil keputusan bersama mencerminkan pengamalan Pancasila terutama sila ke- ...",
+      "img": "",
+      "options": [
+        "Kedua",
+        "Ketiga",
+        "Keempat",
+        "Kelima"
+      ],
+      "key": "C"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Berikan dua contoh sikap menjaga persatuan dan kesatuan di tengah keberagaman lingkungan sekolah!",
+      "img": ""
+    }
+  ]
+}

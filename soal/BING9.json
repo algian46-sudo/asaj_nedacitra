@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "BAHASA_INGGRIS",
+    "judul": "ASAJ BAHASA INGGRIS KELAS 9 2026/2027",
+    "icon": "fa-language",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Read the sentence below:\n\n\"The students ______ the science project before the deadline yesterday.\"\n\nWhich verb form best completes the sentence?",
+      "img": "",
+      "options": [
+        "complete",
+        "completing",
+        "completed",
+        "have completed"
+      ],
+      "key": "C"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Write a short paragraph (3-4 sentences) in English describing a memorable school activity and why it was meaningful for you.",
+      "img": ""
+    }
+  ]
+}
