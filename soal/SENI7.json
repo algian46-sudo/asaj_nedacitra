@@ -1,0 +1,237 @@
+{
+  "bank_soal_tts": {
+    "kode_paket": "SENI-25-TTS-SATU-KATA",
+    "judul": "Bank Soal TTS Seni Rupa & Desain (25 Soal Satu Kata)",
+    "jenjang": "SMP",
+    "mata_pelajaran": "Seni Rupa & Desain",
+    "jumlah_soal": 25,
+    "aturan_jawaban": "SATU_KATA_TANPA_SPASI",
+    "soal": [
+      {
+        "no": 1,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Teknik menggambar objek sehingga tampak memiliki kedalaman ruang dan jarak jauh-dekat.",
+        "jawaban": "PERSPEKTIF",
+        "panjang_huruf": 10,
+        "petunjuk_tambahan": "Satu kata (10 huruf)"
+      },
+      {
+        "no": 2,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Istilah untuk titik lenyap tempat garis-garis sejajar perspektif bertemu di cakrawala.",
+        "jawaban": "LENYAP",
+        "panjang_huruf": 6,
+        "petunjuk_tambahan": "Satu kata (6 huruf)"
+      },
+      {
+        "no": 3,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Garis batas pandang mendatar antara langit dan permukaan bumi pada gambar perspektif.",
+        "jawaban": "CAKRAWALA",
+        "panjang_huruf": 9,
+        "petunjuk_tambahan": "Satu kata (9 huruf)"
+      },
+      {
+        "no": 4,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Teknik pembagian bidang gambar menjadi kotak-kotak berpola untuk membantu proporsi.",
+        "jawaban": "GRID",
+        "panjang_huruf": 4,
+        "petunjuk_tambahan": "Satu kata (4 huruf)"
+      },
+      {
+        "no": 5,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Kesebandingan ukuran antarbagian objek gambar agar tampak wajar dan seimbang.",
+        "jawaban": "PROPORSIONAL",
+        "panjang_huruf": 12,
+        "petunjuk_tambahan": "Satu kata (12 huruf)"
+      },
+      {
+        "no": 6,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Gambar penjelas yang berfungsi memperjelas isi cerita, teks, atau gagasan.",
+        "jawaban": "ILUSTRASI",
+        "panjang_huruf": 9,
+        "petunjuk_tambahan": "Satu kata (9 huruf)"
+      },
+      {
+        "no": 7,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Rancangan gambar awal secara garis besar dan ringan sebelum tahap penyelesaian.",
+        "jawaban": "SKETSA",
+        "panjang_huruf": 6,
+        "petunjuk_tambahan": "Satu kata (6 huruf)"
+      },
+      {
+        "no": 8,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Bahan pewarna lukis berpelarut minyak yang menghasilkan kilau dan lapisan tebal di kanvas.",
+        "jawaban": "MINYAK",
+        "panjang_huruf": 6,
+        "petunjuk_tambahan": "Satu kata (6 huruf)"
+      },
+      {
+        "no": 9,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Bahan pewarna lukis berpelarut air yang bersifat transparan dan cepat kering.",
+        "jawaban": "AKUAREL",
+        "panjang_huruf": 7,
+        "petunjuk_tambahan": "Satu kata (7 huruf)"
+      },
+      {
+        "no": 10,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Media kain rentang yang umum digunakan sebagai bidang lukis.",
+        "jawaban": "KANVAS",
+        "panjang_huruf": 6,
+        "petunjuk_tambahan": "Satu kata (6 huruf)"
+      },
+      {
+        "no": 11,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Papan tipis tempat mencampur dan menata pigmen warna sebelum diaplikasikan.",
+        "jawaban": "PALET",
+        "panjang_huruf": 5,
+        "petunjuk_tambahan": "Satu kata (5 huruf)"
+      },
+      {
+        "no": 12,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Media publikasi visual yang memadukan gambar dan teks singkat untuk menyampaikan pesan.",
+        "jawaban": "POSTER",
+        "panjang_huruf": 6,
+        "petunjuk_tambahan": "Satu kata (6 huruf)"
+      },
+      {
+        "no": 13,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Seni dan teknik menata huruf agar pesan visual mudah dibaca dan menarik.",
+        "jawaban": "TIPOGRAFI",
+        "panjang_huruf": 9,
+        "petunjuk_tambahan": "Satu kata (9 huruf)"
+      },
+      {
+        "no": 14,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Susunan atau tata letak unsur rupa dalam suatu karya seni atau desain.",
+        "jawaban": "KOMPOSISI",
+        "panjang_huruf": 9,
+        "petunjuk_tambahan": "Satu kata (9 huruf)"
+      },
+      {
+        "no": 15,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Bentuk hiasan berpola yang digambar berulang pada kriya, tekstil, atau arsitektur.",
+        "jawaban": "ORNAMEN",
+        "panjang_huruf": 7,
+        "petunjuk_tambahan": "Satu kata (7 huruf)"
+      },
+      {
+        "no": 16,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Satuan pola dasar atau bentuk pokok yang diulang dalam karya dekoratif.",
+        "jawaban": "MOTIF",
+        "panjang_huruf": 5,
+        "petunjuk_tambahan": "Satu kata (5 huruf)"
+      },
+      {
+        "no": 17,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Keseimbangan yang sisi kiri dan kanannya memiliki bentuk dan ukuran yang sama.",
+        "jawaban": "SIMETRIS",
+        "panjang_huruf": 8,
+        "petunjuk_tambahan": "Satu kata (8 huruf)"
+      },
+      {
+        "no": 18,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Keseimbangan yang sisi-sisinya berbeda bentuk namun tetap terasa seimbang secara visual.",
+        "jawaban": "ASIMETRIS",
+        "panjang_huruf": 9,
+        "petunjuk_tambahan": "Satu kata (9 huruf)"
+      },
+      {
+        "no": 19,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Model atau tampilan visual realistis untuk mempresentasikan desain produk atau poster.",
+        "jawaban": "MOCKUP",
+        "panjang_huruf": 6,
+        "petunjuk_tambahan": "Satu kata (6 huruf)"
+      },
+      {
+        "no": 20,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Perbedaan mencolok antarunsur rupa, seperti terang-gelap atau warna, untuk memberi penekanan.",
+        "jawaban": "KONTRAS",
+        "panjang_huruf": 7,
+        "petunjuk_tambahan": "Satu kata (7 huruf)"
+      },
+      {
+        "no": 21,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Teknik menggambar gelap-terang dan volume menggunakan goresan garis sejajar atau menyilang.",
+        "jawaban": "ARSIRAN",
+        "panjang_huruf": 7,
+        "petunjuk_tambahan": "Satu kata (7 huruf)"
+      },
+      {
+        "no": 22,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Teknik menggosokkan jari atau alat bantu untuk menghaluskan gradasi gelap-terang.",
+        "jawaban": "DUSSEL",
+        "panjang_huruf": 6,
+        "petunjuk_tambahan": "Satu kata (6 huruf)"
+      },
+      {
+        "no": 23,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Cat berbahan polimer sintetis yang larut air saat basah dan tahan air setelah kering.",
+        "jawaban": "AKRILIK",
+        "panjang_huruf": 7,
+        "petunjuk_tambahan": "Satu kata (7 huruf)"
+      },
+      {
+        "no": 24,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Peralihan halus dari satu tingkat nilai warna atau gelap-terang ke tingkat lainnya.",
+        "jawaban": "GRADASI",
+        "panjang_huruf": 7,
+        "petunjuk_tambahan": "Satu kata (7 huruf)"
+      },
+      {
+        "no": 25,
+        "mapel": "Seni Rupa & Desain",
+        "tipe": "tts",
+        "pertanyaan": "Cabang ilmu atau nilai yang berkaitan dengan keindahan serta cita rasa seni.",
+        "jawaban": "ESTETIKA",
+        "panjang_huruf": 8,
+        "petunjuk_tambahan": "Satu kata (8 huruf)"
+      }
+    ]
+  }
+}

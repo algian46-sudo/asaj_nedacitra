@@ -8,6 +8,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
@@ -569,6 +570,12 @@
         </button>
         <button onclick="window.print()" class="px-4 py-2.5 rounded-xl btn-grad-primary text-xs font-extrabold flex items-center gap-1.5">
           <i data-lucide="printer" class="w-4 h-4"></i> Cetak A4
+        </button>
+        <button onclick="exportCurrentViewToExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Ekspor Excel
+        </button>
+        <button onclick="exportCurrentViewToWord()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Ekspor Word
         </button>
         <button id="btnResetPG" onclick="handleResetToPGOnly()" title="Hapus semua input esai manual dan kembalikan perhitungan PG saja" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset PG
@@ -2691,6 +2698,176 @@
 
     function closeEssayAnswersModal() {
       document.getElementById("essayAnswersModal").classList.add("hidden");
+    }
+
+
+    // =========================================================
+    // EKSPOR EXCEL & WORD BERDASARKAN TAMPILAN AKTIF
+    // =========================================================
+    function getExportBaseName() {
+      const mapel = (document.getElementById("filterMapel")?.value || "Rekap")
+        .replace(/[\\/:*?"<>|]/g, "_").trim();
+      const kelas = (document.getElementById("filterKelas")?.value || "Semua-Kelas")
+        .replace(/[\\/:*?"<>|]/g, "_").trim();
+      const date = new Date().toISOString().slice(0, 10);
+      return `ASAJ_${mapel}_${kelas}_${date}`;
+    }
+
+    function cloneForExport(source) {
+      const clone = source.cloneNode(true);
+      clone.querySelectorAll(".no-print, .insert-slot-row, .manual-action-btn").forEach(el => el.remove());
+      clone.querySelectorAll("input, textarea, select").forEach(el => {
+        const value = el.tagName === "SELECT"
+          ? (el.selectedOptions[0]?.textContent || el.value)
+          : el.value;
+        const span = document.createElement("span");
+        span.textContent = value || "-";
+        span.setAttribute("style", el.getAttribute("style") || "");
+        el.replaceWith(span);
+      });
+      clone.querySelectorAll("button").forEach(el => {
+        const span = document.createElement("span");
+        span.textContent = el.innerText || "";
+        el.replaceWith(span);
+      });
+      return clone;
+    }
+
+    function exportCurrentViewToWord() {
+      const isLjs = currentViewMode === "ljs";
+      const source = document.getElementById(isLjs ? "ljsViewWrapper" : "analisisViewWrapper");
+      if (!source || !source.innerHTML.trim()) {
+        alert("Tidak ada tampilan yang dapat diekspor.");
+        return;
+      }
+
+      const content = cloneForExport(source);
+      const styleText = Array.from(document.querySelectorAll("style"))
+        .map(style => style.innerHTML).join("\n");
+      const title = isLjs ? "LEMBAR JAWABAN SISWA" : "ANALISIS HASIL SUMATIF";
+      const orientation = isLjs ? "portrait" : (document.getElementById("paperOrientation").value || "landscape");
+      const wordHtml = `<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>${title}</title>
+<style>
+${styleText}
+@page { size: A4 ${orientation}; margin: 8mm; }
+body { font-family: Arial, sans-serif; color:#000; background:#fff; margin:0; }
+.a4-sheet,.ljs-page { margin:0 auto; box-shadow:none; border-radius:0; }
+table { border-collapse:collapse; }
+.no-print { display:none !important; }
+input,textarea,select { border:0 !important; }
+</style></head><body>${content.innerHTML}</body></html>`;
+
+      const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${getExportBaseName()}_${isLjs ? "Lembar-Jawaban" : "Analisis"}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function exportCurrentViewToExcel() {
+      if (typeof XLSX === "undefined") {
+        alert("Pustaka Excel belum berhasil dimuat. Periksa koneksi internet, lalu coba kembali.");
+        return;
+      }
+
+      const isLjs = currentViewMode === "ljs";
+      const source = document.getElementById(isLjs ? "ljsPagesContainer" : "a4Sheet");
+      if (!source) {
+        alert("Tidak ada data yang dapat diekspor.");
+        return;
+      }
+
+      const workbook = XLSX.utils.book_new();
+      const usedNames = new Set();
+
+      function safeSheetName(name) {
+        let base = String(name || "Data").replace(/[^a-zA-Z0-9 _-]/g, " ").trim().slice(0, 25) || "Data";
+        let candidate = base, n = 2;
+        while (usedNames.has(candidate)) {
+          candidate = `${base.slice(0, 22)}_${n++}`;
+        }
+        usedNames.add(candidate);
+        return candidate;
+      }
+
+      function appendTableSheet(table, name) {
+        const copy = table.cloneNode(true);
+        copy.querySelectorAll("input,textarea,select").forEach(el => {
+          const span = document.createElement("span");
+          span.textContent = el.value || "-";
+          el.replaceWith(span);
+        });
+        copy.querySelectorAll(".manual-action-btn,.insert-slot-row").forEach(el => el.remove());
+        const ws = XLSX.utils.table_to_sheet(copy, { raw: true });
+        if (!ws["!ref"]) return;
+        ws["!cols"] = Array.from({length: XLSX.utils.decode_range(ws["!ref"]).e.c + 1}, () => ({ wch: 18 }));
+        XLSX.utils.book_append_sheet(workbook, ws, safeSheetName(name));
+      }
+
+      if (!isLjs) {
+        const meta = [
+          ["REKAP ANALISIS HASIL SUMATIF"],
+          ["Satuan Pendidikan", document.getElementById("metaSekolah").value],
+          ["Mata Pelajaran", document.getElementById("metaMapel").value],
+          ["Materi Pokok", document.getElementById("metaMateri").value],
+          ["Kelas / Semester", document.getElementById("metaKelasSem").value],
+          ["KKM", document.getElementById("metaKKM").value],
+          ["Tahun Ajaran", document.getElementById("metaTA").value],
+          ["Tanggal", document.getElementById("metaTanggal").value],
+          [""]
+        ];
+        const summary = XLSX.utils.aoa_to_sheet(meta);
+        XLSX.utils.book_append_sheet(workbook, summary, safeSheetName("Identitas"));
+        [
+          ["studentScoresTable", "Nilai Siswa"],
+          ["itemAnalysisPGTable", "Analisis PG"],
+          ["itemAnalysisEssayTable", "Analisis Esai"]
+        ].forEach(([id, name]) => {
+          const table = document.getElementById(id);
+          if (table) appendTableSheet(table, name);
+        });
+
+        const summaryTables = Array.from(document.querySelectorAll("#a4Sheet .summary-box table, #a4Sheet .remedial-box"));
+        summaryTables.forEach((el, index) => {
+          const table = el.tagName === "TABLE" ? el : (() => {
+            const t = document.createElement("table");
+            const heading = document.createElement("tr");
+            const th = document.createElement("th");
+            th.textContent = el.querySelector("h4")?.innerText || "Tindak Lanjut";
+            heading.appendChild(th); t.appendChild(heading);
+            const row = document.createElement("tr");
+            const td = document.createElement("td");
+            td.textContent = el.innerText.replace(el.querySelector("h4")?.innerText || "", "").trim();
+            row.appendChild(td); t.appendChild(row);
+            return t;
+          })();
+          appendTableSheet(table, `Ringkasan ${index + 1}`);
+        });
+      } else {
+        const pages = Array.from(source.querySelectorAll(".ljs-page"));
+        pages.forEach((page, index) => {
+          const title = page.querySelector(".kop-text")?.innerText?.replace(/\s+/g, " ").trim() || `Siswa ${index + 1}`;
+          const aoa = [[title], [page.innerText.replace(/\s+/g, " ").trim()]];
+          const ws = XLSX.utils.aoa_to_sheet(aoa);
+          ws["!cols"] = [{ wch: 35 }, { wch: 80 }];
+          XLSX.utils.book_append_sheet(workbook, ws, safeSheetName(`LJS ${index + 1}`));
+          page.querySelectorAll("table").forEach((table, tableIndex) => {
+            appendTableSheet(table, `S${index + 1} T${tableIndex + 1}`);
+          });
+        });
+      }
+
+      if (!workbook.SheetNames.length) {
+        alert("Belum ada tabel/data yang dapat diekspor.");
+        return;
+      }
+      XLSX.writeFile(workbook, `${getExportBaseName()}_${isLjs ? "Lembar-Jawaban" : "Analisis"}.xlsx`);
     }
 
     function escapeHTML(str) {
