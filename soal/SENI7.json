@@ -1,237 +1,363 @@
 {
-  "bank_soal_tts": {
-    "kode_paket": "SENI-25-TTS-SATU-KATA",
-    "judul": "Bank Soal TTS Seni Rupa & Desain (25 Soal Satu Kata)",
-    "jenjang": "SMP",
-    "mata_pelajaran": "Seni Rupa & Desain",
-    "jumlah_soal": 25,
-    "aturan_jawaban": "SATU_KATA_TANPA_SPASI",
-    "soal": [
-      {
-        "no": 1,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Teknik menggambar objek sehingga tampak memiliki kedalaman ruang dan jarak jauh-dekat.",
-        "jawaban": "PERSPEKTIF",
-        "panjang_huruf": 10,
-        "petunjuk_tambahan": "Satu kata (10 huruf)"
-      },
-      {
-        "no": 2,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Istilah untuk titik lenyap tempat garis-garis sejajar perspektif bertemu di cakrawala.",
-        "jawaban": "LENYAP",
-        "panjang_huruf": 6,
-        "petunjuk_tambahan": "Satu kata (6 huruf)"
-      },
-      {
-        "no": 3,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Garis batas pandang mendatar antara langit dan permukaan bumi pada gambar perspektif.",
-        "jawaban": "CAKRAWALA",
-        "panjang_huruf": 9,
-        "petunjuk_tambahan": "Satu kata (9 huruf)"
-      },
-      {
-        "no": 4,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Teknik pembagian bidang gambar menjadi kotak-kotak berpola untuk membantu proporsi.",
-        "jawaban": "GRID",
-        "panjang_huruf": 4,
-        "petunjuk_tambahan": "Satu kata (4 huruf)"
-      },
-      {
-        "no": 5,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Kesebandingan ukuran antarbagian objek gambar agar tampak wajar dan seimbang.",
-        "jawaban": "PROPORSIONAL",
-        "panjang_huruf": 12,
-        "petunjuk_tambahan": "Satu kata (12 huruf)"
-      },
-      {
-        "no": 6,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Gambar penjelas yang berfungsi memperjelas isi cerita, teks, atau gagasan.",
-        "jawaban": "ILUSTRASI",
-        "panjang_huruf": 9,
-        "petunjuk_tambahan": "Satu kata (9 huruf)"
-      },
-      {
-        "no": 7,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Rancangan gambar awal secara garis besar dan ringan sebelum tahap penyelesaian.",
-        "jawaban": "SKETSA",
-        "panjang_huruf": 6,
-        "petunjuk_tambahan": "Satu kata (6 huruf)"
-      },
-      {
-        "no": 8,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Bahan pewarna lukis berpelarut minyak yang menghasilkan kilau dan lapisan tebal di kanvas.",
-        "jawaban": "MINYAK",
-        "panjang_huruf": 6,
-        "petunjuk_tambahan": "Satu kata (6 huruf)"
-      },
-      {
-        "no": 9,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Bahan pewarna lukis berpelarut air yang bersifat transparan dan cepat kering.",
-        "jawaban": "AKUAREL",
-        "panjang_huruf": 7,
-        "petunjuk_tambahan": "Satu kata (7 huruf)"
-      },
-      {
-        "no": 10,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Media kain rentang yang umum digunakan sebagai bidang lukis.",
-        "jawaban": "KANVAS",
-        "panjang_huruf": 6,
-        "petunjuk_tambahan": "Satu kata (6 huruf)"
-      },
-      {
-        "no": 11,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Papan tipis tempat mencampur dan menata pigmen warna sebelum diaplikasikan.",
-        "jawaban": "PALET",
-        "panjang_huruf": 5,
-        "petunjuk_tambahan": "Satu kata (5 huruf)"
-      },
-      {
-        "no": 12,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Media publikasi visual yang memadukan gambar dan teks singkat untuk menyampaikan pesan.",
-        "jawaban": "POSTER",
-        "panjang_huruf": 6,
-        "petunjuk_tambahan": "Satu kata (6 huruf)"
-      },
-      {
-        "no": 13,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Seni dan teknik menata huruf agar pesan visual mudah dibaca dan menarik.",
-        "jawaban": "TIPOGRAFI",
-        "panjang_huruf": 9,
-        "petunjuk_tambahan": "Satu kata (9 huruf)"
-      },
-      {
-        "no": 14,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Susunan atau tata letak unsur rupa dalam suatu karya seni atau desain.",
-        "jawaban": "KOMPOSISI",
-        "panjang_huruf": 9,
-        "petunjuk_tambahan": "Satu kata (9 huruf)"
-      },
-      {
-        "no": 15,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Bentuk hiasan berpola yang digambar berulang pada kriya, tekstil, atau arsitektur.",
-        "jawaban": "ORNAMEN",
-        "panjang_huruf": 7,
-        "petunjuk_tambahan": "Satu kata (7 huruf)"
-      },
-      {
-        "no": 16,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Satuan pola dasar atau bentuk pokok yang diulang dalam karya dekoratif.",
-        "jawaban": "MOTIF",
-        "panjang_huruf": 5,
-        "petunjuk_tambahan": "Satu kata (5 huruf)"
-      },
-      {
-        "no": 17,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Keseimbangan yang sisi kiri dan kanannya memiliki bentuk dan ukuran yang sama.",
-        "jawaban": "SIMETRIS",
-        "panjang_huruf": 8,
-        "petunjuk_tambahan": "Satu kata (8 huruf)"
-      },
-      {
-        "no": 18,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Keseimbangan yang sisi-sisinya berbeda bentuk namun tetap terasa seimbang secara visual.",
-        "jawaban": "ASIMETRIS",
-        "panjang_huruf": 9,
-        "petunjuk_tambahan": "Satu kata (9 huruf)"
-      },
-      {
-        "no": 19,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Model atau tampilan visual realistis untuk mempresentasikan desain produk atau poster.",
-        "jawaban": "MOCKUP",
-        "panjang_huruf": 6,
-        "petunjuk_tambahan": "Satu kata (6 huruf)"
-      },
-      {
-        "no": 20,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Perbedaan mencolok antarunsur rupa, seperti terang-gelap atau warna, untuk memberi penekanan.",
-        "jawaban": "KONTRAS",
-        "panjang_huruf": 7,
-        "petunjuk_tambahan": "Satu kata (7 huruf)"
-      },
-      {
-        "no": 21,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Teknik menggambar gelap-terang dan volume menggunakan goresan garis sejajar atau menyilang.",
-        "jawaban": "ARSIRAN",
-        "panjang_huruf": 7,
-        "petunjuk_tambahan": "Satu kata (7 huruf)"
-      },
-      {
-        "no": 22,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Teknik menggosokkan jari atau alat bantu untuk menghaluskan gradasi gelap-terang.",
-        "jawaban": "DUSSEL",
-        "panjang_huruf": 6,
-        "petunjuk_tambahan": "Satu kata (6 huruf)"
-      },
-      {
-        "no": 23,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Cat berbahan polimer sintetis yang larut air saat basah dan tahan air setelah kering.",
-        "jawaban": "AKRILIK",
-        "panjang_huruf": 7,
-        "petunjuk_tambahan": "Satu kata (7 huruf)"
-      },
-      {
-        "no": 24,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Peralihan halus dari satu tingkat nilai warna atau gelap-terang ke tingkat lainnya.",
-        "jawaban": "GRADASI",
-        "panjang_huruf": 7,
-        "petunjuk_tambahan": "Satu kata (7 huruf)"
-      },
-      {
-        "no": 25,
-        "mapel": "Seni Rupa & Desain",
-        "tipe": "tts",
-        "pertanyaan": "Cabang ilmu atau nilai yang berkaitan dengan keindahan serta cita rasa seni.",
-        "jawaban": "ESTETIKA",
-        "panjang_huruf": 8,
-        "petunjuk_tambahan": "Satu kata (8 huruf)"
-      }
-    ]
-  }
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "SENI_RUPA",
+    "judul": "ASAJ SENI RUPA KELAS 9 2026/2027",
+    "icon": "fa-palette",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Unsur-unsur rupa dasar yang paling fundamental yang digunakan untuk membangun sebuah karya seni rupa adalah...",
+      "img": "",
+      "options": [
+        "Gaya, teknik, dan bahan",
+        "Aliran, konsep, dan media",
+        "Titik, garis, dan warna",
+        "Ruang, waktu, dan suara"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 2,
+      "q": "Pengaturan unsur seni rupa agar terlihat serasi dan memiliki daya tarik visual disebut dengan...",
+      "img": "",
+      "options": [
+        "Komposisi seni rupa",
+        "Ekspresi seni rupa",
+        "Distorsi seni rupa",
+        "Apresiasi seni rupa"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 3,
+      "q": "Frank Stella dan Bridget Riley merupakan tokoh seniman yang terkenal dengan gaya seni rupa...",
+      "img": "",
+      "options": [
+        "Realisme tradisional",
+        "Ekspresionisme abstrak",
+        "Surealisme modern",
+        "Abstrak geometris"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 4,
+      "q": "Seniman Indonesia yang aktif mengembangkan gaya abstrak geometris pada tahun 1950-an adalah...",
+      "img": "",
+      "options": [
+        "Raden Saleh dan Basuki",
+        "Mochtar Apin dan Sadali",
+        "Affandi dan S. Sudjojono",
+        "Dullah dan Hendra Gunawan"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 5,
+      "q": "Kegiatan membuat empat komposisi pola geometris yang berbeda tanpa menggunakan banyak warna disebut...",
+      "img": "",
+      "options": [
+        "Pola monokromatik",
+        "Pola polikromatik",
+        "Pola dekoratif",
+        "Pola representatif"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 6,
+      "q": "Teknik menggambar yang menggunakan garis-garis sejajar atau menyilang untuk menciptakan gelap terang disebut...",
+      "img": "",
+      "options": [
+        "Teknik dussel",
+        "Teknik pointilis",
+        "Teknik aquarel",
+        "Teknik arsir"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 7,
+      "q": "Bentuk-bentuk geometris dasar yang sering digunakan sebagai titik awal mendesain pola adalah...",
+      "img": "",
+      "options": [
+        "Bunga, daun, dan ranting",
+        "Gunung, laut, dan awan",
+        "Lingkaran, kotak, segitiga",
+        "Hewan, manusia, dan rumah"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 8,
+      "q": "Keseimbangan dalam sebuah karya seni rupa dapat dicapai melalui pengaturan unsur...",
+      "img": "",
+      "options": [
+        "Posisi dan ukuran objek",
+        "Harga bahan dan peralatan",
+        "Nama seniman dan judul",
+        "Lama waktu pengerjaan"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 9,
+      "q": "Apa tujuan utama peserta didik mengamati pola geometris pada benda-benda di sekitar mereka?",
+      "img": "",
+      "options": [
+        "Menghitung harga benda",
+        "Mencari inspirasi desain",
+        "Memperbaiki benda rusak",
+        "Mencatat pemilik benda"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 10,
+      "q": "Setelah mengamati benda di sekitar, berapa jumlah pola geometris yang sebaiknya digambar pada tahap awal sketsa?",
+      "img": "",
+      "options": [
+        "3 pola geometris",
+        "6 pola geometris",
+        "10 pola geometris",
+        "12 pola geometris"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 11,
+      "q": "Media yang paling tepat digunakan untuk membuat sketsa awal pola geometris agar mudah diperbaiki adalah...",
+      "img": "",
+      "options": [
+        "Cat minyak",
+        "Tinta bak",
+        "Spidol permanen",
+        "Pensil graphite"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 12,
+      "q": "Pada sub unit 2.3, sketsa pola geometris yang telah dipilih akan dikembangkan dan diberi...",
+      "img": "",
+      "options": [
+        "Warna yang menarik",
+        "Tulisan penjelasan",
+        "Bingkai yang mahal",
+        "Tanda tangan guru"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 13,
+      "q": "Bidang kertas yang disarankan untuk membuat 4 sketsa pola geometris pada satu halaman adalah ukuran...",
+      "img": "",
+      "options": [
+        "Kertas A2",
+        "Kertas A3",
+        "Kertas A4",
+        "Kertas A5"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 14,
+      "q": "Contoh benda di sekitar yang secara dominan memiliki pola geometris lingkaran adalah...",
+      "img": "",
+      "options": [
+        "Jam dinding dan koin",
+        "Buku tulis dan meja",
+        "Atap rumah dan tenda",
+        "Lemari dan pintu kayu"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 15,
+      "q": "Aplikasi pola geometris pada benda-benda keseharian bertujuan untuk meningkatkan nilai...",
+      "img": "",
+      "options": [
+        "Kekuatan fisik benda",
+        "Harga jual material",
+        "Estetika dan visual",
+        "Berat massa benda"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 16,
+      "q": "Manakah di bawah ini yang termasuk alat pewarna berbasis air (water-based)?",
+      "img": "",
+      "options": [
+        "Pensil warna",
+        "Krayon lilin",
+        "Spidol minyak",
+        "Cat poster"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 17,
+      "q": "Menggambar objek alam dan benda yang terdapat di sekitar sesuai dengan keadaan sebenarnya disebut...",
+      "img": "",
+      "options": [
+        "Menggambar khayalan",
+        "Menggambar alam benda",
+        "Menggambar karikatur",
+        "Menggambar ilustrasi"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 18,
+      "q": "Hubungan antara seni rupa dan matematika dalam materi alam benda terlihat pada penggunaan...",
+      "img": "",
+      "options": [
+        "Skala dan grid",
+        "Logika dan algoritma",
+        "Himpunan dan peluang",
+        "Statistik dan data"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 19,
+      "q": "Alat bantu yang berupa susunan garis horizontal dan vertikal untuk memindahkan gambar disebut...",
+      "img": "",
+      "options": [
+        "Penggaris busur",
+        "Metode grid",
+        "Jangka sorong",
+        "Pita pengukur"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 20,
+      "q": "Contoh benda yang memiliki bentuk dasar geometris silinder adalah...",
+      "img": "",
+      "options": [
+        "Kotak tisu dan kardus",
+        "Topi ulang tahun",
+        "Botol minum dan kaleng",
+        "Bola basket dan jeruk"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 21,
+      "q": "Dalam menggambar alam benda, apa kegunaan utama dari lampu senter pada kamera ponsel?",
+      "img": "",
+      "options": [
+        "Memahami gelap terang",
+        "Mengukur ukuran benda",
+        "Memotret hasil karya",
+        "Menerangi kertas gambar"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 22,
+      "q": "Langkah awal sebelum memindahkan sketsa ke media kertas yang lebih besar dengan bantuan grid adalah...",
+      "img": "",
+      "options": [
+        "Mewarnai seluruh kertas",
+        "Menghapus semua garis",
+        "Memberi label pada benda",
+        "Membuat atau meneruskan grid"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 23,
+      "q": "Untuk membuat gambar alam benda tampak memiliki massa dan volume, teknik yang digunakan adalah...",
+      "img": "",
+      "options": [
+        "Mempertebal garis tepi",
+        "Membuat gradasi warna",
+        "Menggunakan warna cerah",
+        "Menambah hiasan bunga"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 24,
+      "q": "Jika peserta didik menyusun empat benda di atas meja, berapa jumlah komposisi berbeda yang disarankan untuk dibuat sketsanya?",
+      "img": "",
+      "options": [
+        "2 komposisi",
+        "4 komposisi",
+        "6 komposisi",
+        "8 komposisi"
+      ],
+      "key": "b"
+    },
+    {
+      "id": 25,
+      "q": "Bentuk geometris yang memiliki alas lingkaran dan satu titik puncak adalah...",
+      "img": "",
+      "options": [
+        "Bentuk limas",
+        "Bentuk kerucut",
+        "Bentuk bola",
+        "Bentuk kotak"
+      ],
+      "key": "B"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Mengapa garis sketsa awal digambar secara tipis dan ringan sebelum menebalkan bentuk akhir?\nPilih jawaban benara berikut ini\n1. Agar mudah dihapus atau diperbaiki jika terjadi kesalahan proporsi dan posisi bentuk\n2. Agar warna cat langsung meresap pekat dan tidak bisa diubah lagi sejak awal",
+      "img": ""
+    },
+    {
+      "id": 2,
+      "q": "Bagaimana cara membuat objek benda terlihat jauh dan kecil pada gambar perspektif?",
+      "img": ""
+    },
+    {
+      "id": 3,
+      "q": "Apa fungsi utama penggunaan teknik grid saat menyalin atau memperbesar gambar?",
+      "img": ""
+    },
+    {
+      "id": 4,
+      "q": "Mengapa keseimbangan asimetris tetap dapat terlihat seimbang meskipun kiri dan kanannya tidak sama?",
+      "img": ""
+    },
+    {
+      "id": 5,
+      "q": "Apa perbedaan utama efek gelap-terang yang dihasilkan teknik arsiran dibanding teknik dussel?",
+      "img": ""
+    },
+    {
+      "id": 6,
+      "q": "Mengapa perpaduan teks dan gambar pada poster harus jelas dan mudah dibaca dari jarak tertentu?",
+      "img": ""
+    },
+    {
+      "id": 7,
+      "q": "Bagaimana peran motif dalam karya seni rupa ragam hias atau ornamen?",
+      "img": ""
+    },
+    {
+      "id": 8,
+      "q": "Mengapa pemilihan jenis huruf (tipografi) memengaruhi suasana sebuah karya desain?",
+      "img": ""
+    },
+    {
+      "id": 9,
+      "q": "Apa manfaat membuat mockup sebelum desain kemasan atau produk dicetak secara massal?",
+      "img": ""
+    },
+    {
+      "id": 10,
+      "q": "Bagaimana penerapan prinsip kontras membantu menonjolkan bagian terpenting dalam karya seni rupa?",
+      "img": ""
+    }
+  ]
 }
