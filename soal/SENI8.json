@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "SENI_RUPA",
+    "judul": "ASAJ SENI RUPA KELAS 9 2026/2027",
+    "icon": "fa-palette",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Seorang desainer membuat poster kampanye kebersihan lingkungan. Ia memilih menggunakan gambar tangan membuang sampah ke tempat sampah dengan teks ringkas. Alasan paling tepat mengapa kombinasi ini dinilai efektif adalah...",
+      "img": "",
+      "options": [
+        "Warna posternya sangat mencolok mata",
+        "Pesan tersurat diperkuat secara visual melalui tindakan nyata",
+        "Ukuran huruf teks dibuat sangat besar dan tebal",
+        "Gambar tidak memerlukan teks penjelas sama sekali"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 2,
+      "q": "Perhatikan ilustrasi visual poster pariwisata pantai:\nKritik yang paling tepat berdasarkan prinsip desain poster adalah...",
+      "img": "https://i.imgur.com/LHUpuzn.jpeg",
+      "options": [
+        "Poster sudah sempurna karena informasinya lengkap",
+        "Melanggar prinsip kesederhanaan",
+        "Pemilihan warna gambar pantai kurang kontras",
+        "Ukuran poster tidak sesuai dengan standar tempat umum"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 3,
+      "q": "Jika seorang siswa ingin membuat poster persuasi anti-korupsi dengan anggaran terbatas di sekolah, langkah kreatif pemecahan masalah yang paling tepat adalah...",
+      "img": "",
+      "options": [
+        "Membatalkan pembuatan poster sampai ada dana sponsor",
+        "Menggunakan perangkat lunak digital gratis",
+        "Membeli kanvas dan cat minyak impor yang mahal",
+        "Menulis teks saja tanpa gambar pendukung"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 4,
+      "q": "Apa perbedaan mendasar antara poster sebagai \"karya akhir\" dan poster sebagai \"karya desain\"?",
+      "img": "",
+      "options": [
+        "Karya akhir bersifat tunggal, sedangkan desain adalah model",
+        "Karya desain tidak memerlukan warna, sedangkan karya akhir harus berwarna",
+        "Karya akhir dibuat dengan komputer, sedangkan desain dengan tangan",
+        "Tidak ada perbedaan fungsi di antara keduanya"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 5,
+      "q": "Sebuah lukisan abstrak menggunakan simbol burung terbang untuk menyimbolkan kebebasan. Cara penyampaian pesan ini berbeda dengan poster karena...",
+      "img": "",
+      "options": [
+        "Lukisan menyampaikan pesan secara tersirat, sedangkan poster secara lugas tersurat",
+        "Lukisan tidak memiliki fungsi komunikasi sama sekali",
+        "Poster menggunakan simbol yang lebih rumit daripada lukisan",
+        "Lukisan selalu ditempel di tempat umum"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 6,
+      "q": "Dalam merancang poster promosi produk lokal, seorang siswa menempatkan gambar produk di pojok bawah dengan ukuran kecil dan teks ajakan di pojok atas yang hampir tak terlihat. Saran perbaikan tata letak (layout) yang paling tepat adalah...",
+      "img": "",
+      "options": [
+        "Menghilangkan gambar produk agar poster lebih bersih",
+        "Memperbesar ukuran visual produk dan teks agar proporsional",
+        "Mengganti warna latar belakang menjadi hitam total agar mudah menarik perhatian",
+        "Menambahkan lebih banyak teks penjelasan detail"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 7,
+      "q": "Mengapa poster dikategorikan sebagai media publikasi alih-alih seni murni?",
+      "img": "",
+      "options": [
+        "Karena tujuan utamanya menyampaikan pesan persuasif",
+        "Karena poster tidak memerlukan teknik menggambar yang baik",
+        "Karena poster selalu dicetak dalam jumlah jutaan eksemplar",
+        "Karena poster tidak memiliki nilai keindahan"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 8,
+      "q": "Seorang siswa membuat poster dengan memenuhi seluruh bidang kertas menggunakan teks padat tanpa ruang kosong (negative space).\nPrinsip desain apakah yang dilanggar?",
+      "img": "https://i.imgur.com/ZpJDjrG.jpeg",
+      "options": [
+        "Prinsip persuasif",
+        "Prinsip kesederhanaan dan kejelasan ruang",
+        "Prinsip penggunaan warna primer",
+        "Prinsip kesesuaian media"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 9,
+      "q": "Mengapa dalam tahapan pembuatan poster, tahap visualisasi (sketsa kasar) wajib dilakukan sebelum eksekusi akhir?",
+      "img": "",
+      "options": [
+        "Agar menghemat waktu, bahan, dan merencanakan dengan matang",
+        "Karena aturan sekolah mewajibkan pembuatan sketsa",
+        "Agar sketsa tidak perlu diwarnai nantinya",
+        "Supaya ukuran poster menjadi jauh lebih besar"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 10,
+      "q": "Evaluasi apa yang tepat jika Anda melihat poster bertuliskan \"Jaga Kebersihan Sekolah\" tetapi ilustrasi gambarnya berupa pemandangan gunung berapi tanpa kaitan dengan sampah atau kebersihan?",
+      "img": "",
+      "options": [
+        "Poster sangat bagus karena pemandangannya indah",
+        "Melanggar prinsip kesesuaian antara gambar dan teks",
+        "Gambar gunung sudah mewakili kebersihan alam tanpa perlu menggunakan teks",
+        "Tidak ada masalah asalkan warnanya menarik"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 11,
+      "q": "Manakah di bawah ini yang paling tepat mencerminkan fungsi utama dari poster niaga (komersial)?",
+      "img": "",
+      "options": [
+        "Mengajak masyarakat mematuhi hukum negara",
+        "Mempromosikan agar menarik minat beli konsumen",
+        "Menyampaikan pengumuman duka cita resmi",
+        "Memberikan data statistik penduduk"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 12,
+      "q": "Ketika merancang poster bertema kesehatan, pemilihan tipografi (huruf) harus memperhatikan kemudahan baca. Manakah jenis huruf yang paling dihindari?",
+      "img": "",
+      "options": [
+        "Huruf sans-serif yang bersih dan tegas",
+        "Huruf sambung yang rumit dan berliku",
+        "Huruf kapital berukuran sedang",
+        "Huruf standar yang proporsional"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 13,
+      "q": "Poster kegiatan pementasan seni tari sekolah memerlukan daya tarik visual yang kuat sekilas pandang. Unsur manakah yang harus diprioritaskan?",
+      "img": "",
+      "options": [
+        "Narasi sejarah panjang tentang asal-usul tari dipadu informasi waktu dan tempat yang jelas",
+        "Gambar ilustrasi penari yang ekspresif dipadu informasi waktu dan tempat yang jelas",
+        "Daftar nama seluruh panitia penyelenggara dipadu informasi waktu dan tempat yang jelas",
+        "Rumus matematika pendukung acara dipadu informasi waktu dan tempat yang jelas"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 14,
+      "q": "Bagaimana cara menguji apakah kalimat dalam sebuah poster sudah bersifat persuasif?",
+      "img": "",
+      "options": [
+        "Kalimat berisi definisi kamus yang kaku",
+        "Kalimat menggunakan bentuk perintah atau ajakan halus yang menggerakkan pembaca bertindak",
+        "Kalimat ditulis dalam bahasa asing yang sulit",
+        "Kalimat berupa pertanyaan retoris tanpa jawaban"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 15,
+      "q": "Dalam evaluasi karya poster digital, keunggulan utama penggunaan komputer dibanding manual adalah...",
+      "img": "",
+      "options": [
+        "Tidak memerlukan kreativitas sama sekali dan koreksi kesalahan secara cepat",
+        "Mempermudah proses revisi tata letak, warna, dan koreksi kesalahan secara cepat",
+        "Hasil cetak pasti selalu lebih murah dan koreksi kesalahan secara cepat",
+        "Menghilangkan kebutuhan akan prinsip desain dan koreksi kesalahan secara cepat"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 16,
+      "q": "Saat seorang siswa merancang ragam hias daerah di atas bidang beraturan (seperti segi enam), langkah awal prosedural yang harus dilakukan adalah...",
+      "img": "",
+      "options": [
+        "Langsung mewarnai tanpa membuat garis tepi bidang dengan ukuran proporsional dan garis bantu simetri",
+        "Membuat bentuk bidang beraturan dengan ukuran proporsional dan garis bantu simetri",
+        "Menempelkan kain tenun langsung di atas kertas dengan ukuran proporsional dan garis bantu simetri",
+        "Mencari motif luar negeri agar terlihat modern dengan ukuran proporsional dan garis bantu simetri"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 17,
+      "q": "Mengapa ragam hias Nusantara pada kain tradisional (seperti batik atau songket) dikategorikan sebagai seni kerajinan terapan?",
+      "img": "",
+      "options": [
+        "Karena hanya digambar di atas kertas gambar biasa",
+        "Karena diaplikasikan untuk memperindah benda fungsional sehari-hari",
+        "Karena tidak memiliki makna filosofis",
+        "Karena dibuat menggunakan mesin pabrik modern"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 18,
+      "q": "Jika seorang siswa ingin menggabungkan motif flora dan geometris dalam satu bidang lingkaran, komposisi penataan manakah yang menghasilkan kesan paling seimbang dan harmonis?",
+      "img": "",
+      "options": [
+        "Komposisi simetris berporos pusat (radial)",
+        "Penempatan acak tanpa aturan jarak",
+        "Menumpuk seluruh motif di satu titik tepi",
+        "Mengosongkan separuh bagian lingkaran"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 19,
+      "q": "Analisis makna filosofis pada motif \"Kawung\" dari Jawa menunjukkan bentuk bulatan mirip buah kolang-kaling.\nNilai luhur apa yang ingin disampaikan?",
+      "img": "https://i.imgur.com/AE3x5oy.png",
+      "options": [
+        "Kemarahan dan kekuatan militer, dan kesempurnaan",
+        "Keadilan, pengendalian diri, dan kesempurnaan",
+        "Semangat petualangan laut, dan kesempurnaan",
+        "Kekayaan material semata, dan kesempurnaan"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 20,
+      "q": "Ketika memodifikasi motif ragam hias tradisional ke dalam bentuk kontemporer (modern), prinsip penting apa yang tidak boleh dihilangkan?",
+      "img": "",
+      "options": [
+        "Keaslian warna aslinya secara mutlak",
+        "Esensi bentuk dasar dan nilai filosofis luhurnya",
+        "Ukuran bidang medianya",
+        "Jenis alat ukir kayunya"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 21,
+      "q": "Dalam kriteria penilaian produk ragam hias, aspek \"kesesuaian bentuk\" dinilai dari...",
+      "img": "",
+      "options": [
+        "Ketepatan struktur geometris bidang",
+        "Jumlah warna yang digunakan melebihi 10 warna",
+        "Harga alat dan bahan yang dipakai siswa",
+        "Kecepatan waktu pengerjaan tugas"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 22,
+      "q": "Ragam hias corak fauna pada ukiran tradisional sering kali mengalami deformasi (penggayaan bentuk). Tujuan utama deformasi tersebut adalah...",
+      "img": "",
+      "options": [
+        "Menyembunyikan bentuk asli hewan agar tidak dikenali",
+        "Menyederhanakan bentuk alam agar lebih estetis sebagai ornamen hias",
+        "Mempersulit proses pembuatan ukiran",
+        "Mengurangi nilai budaya motif tersebut"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 23,
+      "q": "Analisis perbandingan antara motif \"Parang\" (Yogyakarta) dan motif \"Mega Mendung\" (Cirebon) menunjukkan perbedaan sumber inspirasi alam. Mega Mendung terinspirasi dari bentuk...",
+      "img": "https://i.imgur.com/56pj7Jj.png",
+      "options": [
+        "Gelombang ombak lautan dalam",
+        "Awan pembawa hujan di langit",
+        "Sayap burung garuda",
+        "Batang pohon beringin"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 24,
+      "q": "Jika seorang siswa diminta mempresentasikan karya ragam hias daerah di depan kelas, urutan penyampaian informasi yang paling sistematis adalah...",
+      "img": "",
+      "options": [
+        "Menjelaskan harga cat → nama motif → ukuran kertas → makna filosofis yang terkandung",
+        "Menyebutkan nama motif → asal daerah → makna filosofis yang terkandung",
+        "Menceritakan kesulitan pribadi saat menggambar → makna filosofis yang terkandung",
+        "Membandingkan karya sendiri dengan karya pelukis maestro → makna filosofis yang terkandung"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 25,
+      "q": "Motif ukiran \"Gorga\" khas Batak umumnya didominasi oleh warna merah, hitam, dan putih. Pemilihan warna dasar ini memiliki fungsi simbolis untuk...",
+      "img": "",
+      "options": [
+        "Menolak bala dan menjaga keseimbangan kosmos",
+        "Menarik perhatian turis mancanegara semata",
+        "Menandakan usia benda ukiran tersebut",
+        "Menghemat penggunaan cat pewarna"
+      ],
+      "key": "A"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Rancanglah konsep poster kampanye \"Stop Bullying di Lingkungan Sekolah\" (slogan singkat, visual utama, dan alasan efektivitasnya).\nPilih jawaban benar berikut ini\n1. Slogan \"Bersama Lawan Bullying, Sekolah Aman & Nyaman\" dengan ilustrasi siswa saling merangkul dan mendukung teman sebaya agar empati serta kepedulian sosial tumbuh kuat\n2. Slogan panjang berupa pasal peraturan tata tertib sekolah tanpa gambar agar siswa membaca seluruh teks hukum secara rinci",
+      "img": ""
+    },
+    {
+      "id": 2,
+      "q": "Analisislah satu motif ragam hias tradisional Nusantara (daerah asal, bentuk visual dasar, dan makna filosofisnya).\nPilih jawaban benar berikut ini\n1. Motif Kawung dari Jawa dengan pola bulatan mirip buah kolang-kaling yang tersusun simetris, melambangkan keadilan, pengendalian diri, dan kesempurnaan hidup\n2. Motif Kawung berasal dari luar negeri dengan pola garis acak tanpa makna budaya dan tidak memiliki nilai filosofis bagi masyarakat",
+      "img": ""
+    },
+    {
+      "id": 3,
+      "q": "Evaluasilah pembuatan ilustrasi organ pernapasan manusia untuk mapel IPA (jenis ilustrasi, teknik kering/basah, dan keunggulannya dibanding teks saja).\nPilih jawaban benar berikut ini\n1. Ilustrasi anatomi/informatif dengan teknik kering (pensil warna/spidol) atau teknik basah yang rapi karena memperjelas letak dan hubungan antarbagian organ secara cepat dibanding teks panjang\n2. Ilustrasi abstrak tanpa bentuk organ yang jelas menggunakan tinta tumpah acak karena tidak memerlukan kejelasan struktur anatomi",
+      "img": ""
+    },
+    {
+      "id": 4,
+      "q": "Susunlah rencana visual lukisan \"Halaman Sekolah Saat Jam Istirahat\" (kepadatan gambar, perspektif ruang, anatomi figur, dan warna latar belakang).\nPilih jawaban benar berikut ini\n1. Kepadatan seimbang dengan ruang kosong, perspektif ruang jelas, proporsi figur siswa wajar, dan warna latar cerah-segar untuk menggambarkan suasana aktif di siang hari\n2. Menumpuk seluruh objek di satu sudut tanpa perspektif, menggambar figur tanpa proporsi, dan memakai warna gelap suram sepanjang bidang",
+      "img": ""
+    },
+    {
+      "id": 5,
+      "q": "Jelaskan langkah kerja Teknik Grid untuk memperbesar foto 4×4 cm menjadi 12×12 cm dan alasan keakuratannya.\nPilih jawaban benar berikut ini\n1. Buat grid berukuran sama (misalnya 1×1 cm) pada foto 4×4 cm lalu buat grid berskala (misalnya 3×3 cm) pada kertas 12×12 cm, salin isi tiap kotak secara bertahap agar proporsi tetap akurat\n2. Langsung menggambar bebas tanpa kotak acuan grid karena ukuran 12×12 cm tidak memerlukan perbandingan skala dari ukuran awal",
+      "img": ""
+    }
+  ]
+}
