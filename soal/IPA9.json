@@ -2,7 +2,7 @@
   "meta": {
     "tahunAjaran": "2026/2027",
     "mapel": "IPA",
-    "judul": "ASAJ IPA KELAS 9 2026/2027",
+    "judul": "REMEDIAL IPA KELAS 9 2026/2027",
     "icon": "fa-flask",
     "showScoreToStudent": true,
     "schedule": {
@@ -15,435 +15,351 @@
   "pg": [
     {
       "id": 1,
-      "q": "Seorang teknisi bengkel melakukan pengukuran komponen mesin dan mencatat hasilnya ke dalam tabel berikut untuk diserahkan kepada bagian kontrol kualitas standar internasional (SI):\n\nBerdasarkan hasil audit kesesuaian standar SI dan ketepatan fungsi alat ukur pada tabel di atas, baris data yang memenuhi standar tanpa memerlukan perbaikan adalah nomor …",
-      "img": "https://i.imgur.com/fUDwXzW.png",
+      "q": "Fungsi utama sistem saraf manusia adalah untuk …",
+      "img": "",
       "options": [
-        "1",
-        "2",
-        "3",
-        "4"
+        "mengedarkan oksigen dan nutrisi ke seluruh tubuh",
+        "mengatur pertumbuhan dan metabolisme tubuh melalui hormon",
+        "menerima, mengolah, dan menanggapi rangsangan dari lingkungan",
+        "melindungi organ vital tubuh dari benturan fisik"
       ],
       "key": "C"
     },
     {
       "id": 2,
-      "q": "Perhatikan tabel karakteristik susunan partikel empat jenis bahan berikut yang diamati pada suhu ruang:\n\nSebuah tabung gas elpiji mengalami kebocoran kecil di dapur sehingga baunya dengan cepat menyebar ke seluruh ruangan. Baris pada tabel di atas yang paling tepat menjelaskan mekanisme fisik penyebab penyebaran gas tersebut adalah …",
-      "img": "https://i.imgur.com/Ggwht88.png",
+      "q": "Perhatikan gambar struktur sel saraf berikut!\n\nBagian sel saraf yang berfungsi menerima rangsangan dan meneruskannya ke badan sel ditunjukkan oleh huruf …",
+      "img": "https://i.imgur.com/n3BD9MD.png",
       "options": [
-        "Baris a, karena partikel hanya bergetar kuat sehingga mendorong udara sekitar",
-        "Baris b, karena partikel dapat berpindah tempat dengan gaya tarik kurang kuat",
-        "Baris c, karena jarak partikel berjauhan namun tetap tersusun teratur",
-        "Baris d, karena partikel berjauhan, bergerak sangat bebas, dan gaya tariknya sangat lemah"
-      ],
-      "key": "D"
-    },
-    {
-      "id": 3,
-      "q": "Dalam suatu praktikum kalibrasi alat laboratorium, sebuah termometer berskala Celsius menunjukkan suhu larutan sebesar $50^\\circ\\text{C}$. Apabila larutan yang sama diukur menggunakan termometer berskala Reamur yang telah dikalibrasi dengan baik, angka yang akan ditunjukkan oleh termometer Reamur adalah …",
-      "img": "",
-      "options": [
-        "$100^\\circ\\text{R}$",
-        "$60^\\circ\\text{R}$",
-        "$40^\\circ\\text{R}$",
-        "$25^\\circ\\text{R}$"
-      ],
-      "key": "C"
-    },
-    {
-      "id": 4,
-      "q": "Perhatikan grafik perubahan wujud dan kenaikan suhu $300 \\text{ gram}$ es berikut ketika dipanaskan secara kontinu!\n\nDiketahui kalor jenis es $= 2.100 \\text{ J/(kg}^\\circ\\text{C)}$, kalor jenis air $= 4.200 \\text{ J/(kg}^\\circ\\text{C)}$, dan kalor lebur es $= 340.000 \\text{ J/kg}$. Jika pemanas hanya dioperasikan hingga seluruh es tepat mencair pada suhu $0^\\circ\\text{C}$ (akhir proses $Q_2$), total energi kalor yang terserap oleh sistem dari kondisi awal adalah …",
-      "img": "https://i.imgur.com/JELkOtN.png",
-      "options": [
-        "$31.500 \\text{ J}$",
-        "$105.150 \\text{ J}$",
-        "$114.600 \\text{ J}$",
-        "$133.500 \\text{ J}$"
-      ],
-      "key": "B"
-    },
-    {
-      "id": 5,
-      "q": "Perhatikan keempat aktivitas sehari-hari yang ditunjukkan pada gambar berikut!\n\nSeorang siswa menganalisis hubungan antara resultan gaya ($\\Sigma F$) dan keadaan gerak benda pada setiap peristiwa. Pasangan peristiwa yang secara langsung membuktikan prinsip kelembaman benda (Hukum I Newton, $\\Sigma F = 0$) adalah …",
-      "img": "https://i.imgur.com/9dECC0a.png",
-      "options": [
-        "(1) dan (2)",
-        "(1) dan (3)",
-        "(2) dan (4)",
-        "(3) dan (4)"
-      ],
-      "key": "C"
-    },
-    {
-      "id": 6,
-      "q": "Perhatikan empat jenis peralatan yang sering digunakan dalam kehidupan sehari-hari pada gambar berikut!\n\nSeorang siswa mengelompokkan peralatan tersebut berdasarkan letak titik tumpu, titik beban, dan titik kuasanya. Pasangan alat yang memiliki mekanisme kerja tuas sejenis (letak titik tumpu berada di antara beban dan kuasa) adalah …",
-      "img": "https://i.imgur.com/syJPVMS.png",
-      "options": [
-        "1 dan 2",
-        "2 dan 3",
-        "3 dan 4",
-        "1 dan 4"
+        "A (Dendrit)",
+        "B (Badan sel)",
+        "C (Akson)",
+        "A dan C"
       ],
       "key": "A"
     },
     {
-      "id": 7,
-      "q": "Sebuah dongkrak hidrolik sederhana digunakan untuk mengangkat beban di bengkel seperti tampak pada skema berikut:\n\nJika gaya tekan sebesar $F_1 = 25 \\text{ N}$ diberikan pada penghisap kecil berluas penampang $A_1 = 10 \\text{ cm}^2$, beban maksimum yang mampu diangkat pada penghisap besar dengan luas penampang $A_2 = 60 \\text{ cm}^2$ adalah …",
-      "img": "https://i.imgur.com/vCdlmoF.png",
+      "id": 3,
+      "q": "Urutan jalannya rangsangan pada gerak refleks yang benar adalah …",
+      "img": "",
       "options": [
-        "$24 \\text{ N}$",
-        "$150 \\text{ N}$",
-        "$250 \\text{ N}$",
-        "$600 \\text{ N}$"
+        "Reseptor → Neuron sensorik → Otak → Neuron motorik → Efektor",
+        "Reseptor → Neuron sensorik → Sumsum tulang belakang → Neuron motorik → Efektor",
+        "Efektor → Neuron motorik → Otak → Neuron sensorik → Reseptor",
+        "Reseptor → Neuron motorik → Sumsum tulang belakang → Neuron sensorik → Efektor"
       ],
       "key": "B"
     },
     {
-      "id": 8,
-      "q": "Perhatikan ilustrasi mobil balap yang sedang melaju di lintasan uji berikut!\n\nMobil bermassa $1.500 \\text{ kg}$ tersebut melaju konstan dengan kelajuan $144 \\text{ km/jam}$. Untuk merancang sistem pengereman yang aman, teknisi perlu menghitung besar energi kinetik mobil saat melaju pada kelajuan tersebut, yaitu sebesar …",
-      "img": "https://i.imgur.com/jJnRvr0.png",
+      "id": 4,
+      "q": "Kelenjar endokrin yang menghasilkan hormon insulin dan glukagon untuk mengatur kadar gula dalam darah adalah kelenjar …",
+      "img": "",
       "options": [
-        "$30 \\text{ kJ}$",
-        "$60 \\text{ kJ}$",
-        "$1.200 \\text{ kJ}$",
-        "$12.000 \\text{ kJ}$"
+        "adrenal",
+        "tiroid",
+        "paratiroid",
+        "pankreas"
       ],
-      "key": "C"
+      "key": "D"
+    },
+    {
+      "id": 5,
+      "q": "Penderita rabun jauh (miopi) ditolong dengan menggunakan kacamata berlensa cekung (minus). Cara kerja lensa tersebut adalah …",
+      "img": "",
+      "options": [
+        "mengumpulkan cahaya agar jatuh tepat di belakang retina",
+        "menyebarkan cahaya agar bayangan jatuh tepat di retina",
+        "menyebarkan cahaya agar bayangan jatuh tepat di depan retina",
+        "mengumpulkan cahaya agar jatuh tepat di depan retina"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 6,
+      "q": "Pada indera penglihatan (mata), sel yang berfungsi mendeteksi cahaya dan mengubahnya menjadi sinyal saraf terdapat pada bagian …",
+      "img": "",
+      "options": [
+        "kornea",
+        "iris",
+        "lensa",
+        "retina"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 7,
+      "q": "Seseorang mengalami gangguan pendengaran di mana ia kesulitan menangkap getaran suara dari luar karena saluran yang menghubungkan telinga luar dan telinga tengah tersumbat oleh kotoran. Bagian telinga yang terganggu adalah …",
+      "img": "",
+      "options": [
+        "gendang telinga (membran timpani)",
+        "tulang pendengaran (maleus, inkus, stapes)",
+        "saluran eustachius",
+        "saluran pendengaran luar"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 8,
+      "q": "Saat cuaca panas, tubuh kita berkeringat. Fungsi kulit berdasarkan gambaran tersebut adalah sebagai organ …",
+      "img": "",
+      "options": [
+        "perlindungan dari sinar UV",
+        "pengeluaran (ekskresi) zat sisa dan pengatur suhu tubuh",
+        "indera peraba",
+        "penyimpanan cadangan lemak"
+      ],
+      "key": "B"
     },
     {
       "id": 9,
-      "q": "Perhatikan grafik perambatan gelombang transversal pada seutas tali berikut!\n\nBerdasarkan hasil pembacaan besaran fisis pada grafik di atas, seorang siswa menyusun empat pernyataan berikut:\n1. Jumlah gelombang yang terbentuk sepanjang grafik adalah 4 gelombang.\n2. Panjang satu gelombang ($\\lambda$) adalah $4 \\text{ m}$.\n3. Amplitudo simpangan gelombang adalah $2 \\text{ m}$.\n4. Periode gelombang yang merambat adalah 4 sekon.\nKombinasi besaran gelombang yang teridentifikasi secara tepat sesuai grafik adalah …",
-      "img": "https://i.imgur.com/O8WzPpE.png",
+      "q": "Zat adiktif adalah zat-zat yang apabila dikonsumsi dapat menyebabkan …",
+      "img": "",
       "options": [
-        "1 dan 2",
-        "1 dan 3",
-        "2 dan 3",
-        "2 dan 4"
+        "penurunan berat badan secara drastis",
+        "ketagihan atau ketergantungan fisik dan psikologis",
+        "peningkatan daya tahan tubuh terhadap penyakit",
+        "perbaikan fungsi organ vital dalam tubuh"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 10,
+      "q": "Perhatikan gambar organ reproduksi laki-laki berikut!\n\nBagian yang berfungsi sebagai tempat produksi sperma dan hormon testosteron adalah …",
+      "img": "https://i.imgur.com/KTOlxsv.png",
+      "options": [
+        "Epididimis",
+        "Testis",
+        "Vas deferens",
+        "Penis"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 11,
+      "q": "Tempat terjadinya proses fertilisasi (pembuahan sel telur oleh sperma) pada organ reproduksi perempuan adalah bagian …",
+      "img": "",
+      "options": [
+        "Ovarium",
+        "Uterus (Rahim)",
+        "Tuba fallopi (oviduk)",
+        "Vagina"
       ],
       "key": "C"
     },
     {
-      "id": 10,
-      "q": "Seorang pembicara berbicara dengan volume suara yang sama di dua lokasi berbeda, yakni di dalam ruang kelas tertutup dan di lapangan terbuka. Hasil pengamatan menunjukkan suara di dalam kelas terdengar jauh lebih nyaring. Evaluasi yang paling tepat untuk menjelaskan fenomena akustik tersebut adalah …",
-      "img": "",
-      "options": [
-        "Suasana di lapangan selalu lebih bising sehingga meredam gelombang bunyi",
-        "Di dalam ruang kelas terdapat lebih banyak sumber bunyi tambahan",
-        "Dinding pantul di lapangan berada sangat jauh sehingga terjadi gema",
-        "Dinding kelas berada dekat dengan sumber bunyi sehingga bunyi pantul memperkuat bunyi asli"
-      ],
-      "key": "D"
-    },
-    {
-      "id": 11,
-      "q": "Dalam percobaan optika geometri, sebuah benda diletakkan tegak pada jarak $20 \\text{ cm}$ di depan cermin cekung yang memiliki jari-jari kelengkungan $30 \\text{ cm}$. Agar layar dapat menangkap bayangan nyata benda secara tajam, layar tersebut harus digeser pada jarak … dari cermin.",
-      "img": "",
-      "options": [
-        "$20 \\text{ cm}$",
-        "$30 \\text{ cm}$",
-        "$45 \\text{ cm}$",
-        "$60 \\text{ cm}$"
-      ],
-      "key": "D"
-    },
-    {
       "id": 12,
-      "q": "Dalam praktikum listrik statis, sebatang kaca netral digosokkan secara searah menggunakan kain sutera kering. Setelah penggosokan, batang kaca mampu menarik potongan-potongan kertas kecil karena bermuatan positif. Mekanisme mikroskopis perpindahan muatan yang menyebabkan peristiwa tersebut adalah …",
+      "q": "Homeostasis adalah mekanisme atau proses yang dilakukan makhluk hidup untuk …",
       "img": "",
       "options": [
-        "Proton berpindah dari batang kaca menuju kain sutera",
-        "Proton berpindah dari kain sutera menuju batang kaca",
-        "Elektron berpindah dari batang kaca menuju kain sutera",
-        "Elektron berpindah dari kain sutera menuju batang kaca"
+        "berkembang biak dan melestarikan keturunannya",
+        "menanggapi rangsangan dari lingkungan luar secara cepat",
+        "mempertahankan kondisi lingkungan internal tubuh yang stabil (seimbang)",
+        "mengubah energi kimia dari makanan menjadi energi gerak"
       ],
       "key": "C"
     },
     {
       "id": 13,
-      "q": "Perhatikan rangkaian listrik tertutup yang menggunakan sumber tegangan $E = 6 \\text{ V}$ dan dua hambatan identik susunan paralel berikut!\n\nJika hambatan dalam baterai diabaikan, besar kuat arus listrik total ($i$) yang keluar dari sumber tegangan untuk mengalir ke seluruh rangkaian adalah …",
-      "img": "https://i.imgur.com/Sic8r6J.png",
+      "q": "Contoh mekanisme homeostasis pada manusia adalah …",
+      "img": "",
       "options": [
-        "$0,5 \\text{ A}$",
-        "$1,0 \\text{ A}$",
-        "$1,5 \\text{ A}$",
-        "$2,0 \\text{ A}$"
+        "tangan menarik benda panas secara refleks",
+        "jantung berdetak lebih cepat saat berlari",
+        "pengaturan suhu tubuh saat kedinginan dengan menggigil",
+        "mata berkedip saat ada cahaya silau"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 14,
+      "q": "Perhatikan gambar posisi tiga balok identik di atas lantai berikut!\n\nUrutan balok yang memberikan tekanan pada lantai dari yang terbesar ke terkecil adalah …",
+      "img": "https://i.imgur.com/9HZM7Tu.png",
+      "options": [
+        "(1), (2), (3)",
+        "(3), (2), (1)",
+        "(1), (3), (2)",
+        "(2), (1), (3)"
       ],
       "key": "A"
     },
     {
-      "id": 14,
-      "q": "Sebuah rumah tangga menggunakan setrika listrik berdaya $350 \\text{ watt}$ secara terus-menerus selama $2 \\text{ jam}$ untuk menyetrika pakaian. Besar energi listrik yang terpakai dan tercatat pada meteran PLN selama kegiatan tersebut adalah …",
+      "id": 15,
+      "q": "Ujung paku dibuat runcing bertujuan untuk …",
       "img": "",
       "options": [
-        "$0,174 \\text{ kWh}$",
-        "$0,7 \\text{ kWh}$",
-        "$122,5 \\text{ kWh}$",
-        "$252 \\text{ kWh}$"
+        "memperkecil gaya tekan yang diberikan",
+        "memperbesar luas bidang tekan",
+        "memperbesar tekanan yang dihasilkan",
+        "memperbesar tekanan yang dihasilkan dengan memperkecil luas bidang tekan"
       ],
-      "key": "B"
-    },
-    {
-      "id": 15,
-      "q": "Perhatikan rangkaian elektromagnetik sederhana yang dilengkapi sebuah kompas di dekat ujung B batang besi AB berikut!\n\nKetika saklar (Sk) ditutup sehingga arus listrik mengalir pada kumparan, interaksi magnetik yang terjadi antara ujung batang besi B dan jarum kompas adalah …",
-      "img": "https://i.imgur.com/sQ2YrFk.png",
-      "options": [
-        "B menjadi kutub magnet U, sehingga kutub U kompas menyimpang mendekati B",
-        "B menjadi kutub magnet U, sehingga kutub S kompas menyimpang mendekati B",
-        "B menjadi kutub magnet S, sehingga kutub S kompas menyimpang mendekati B",
-        "B menjadi kutub magnet S, sehingga kutub U kompas menyimpang mendekati B"
-      ],
-      "key": "B"
+      "key": "D"
     },
     {
       "id": 16,
-      "q": "Perhatikan ilustrasi perangkat kumparan dan magnet dalam percobaan kemagnetan berikut!\n\nSeorang siswa merancang sebuah alat pengangkat paku berbasis elektromagnetik. Dari empat usulan modifikasi berikut, variabel yang TIDAK akan memengaruhi kuat medan magnet yang dihasilkan kumparan berarus adalah mengubah …",
-      "img": "https://i.imgur.com/opB6Rlf.png",
+      "q": "Faktor-faktor yang memengaruhi besarnya tekanan pada zat padat adalah …",
+      "img": "",
       "options": [
-        "besar kuat arus listrik yang dialirkan",
-        "jumlah lilitan kawat pada kumparan",
-        "besar diameter/ukuran fisik kumparan tanpa mengubah lilitan dan arus",
-        "penyisipan inti besi lunak ke dalam rongga kumparan"
+        "gaya tekan dan volume benda",
+        "massa jenis dan kedalaman",
+        "gaya tekan dan luas bidang tekan",
+        "volume dan luas bidang tekan"
       ],
       "key": "C"
     },
     {
       "id": 17,
-      "q": "Pada suatu malam purnama, pengamat astronomi melaporkan bahwa piringan Bulan perlahan-lahan meredup dan tampak kemerahan karena memasuki kerucut bayangan umbra Bumi. Konfigurasi posisi benda langit yang menyebabkan fenomena gerhana tersebut adalah …",
-      "img": "",
+      "q": "Perhatikan gambar posisi benda yang sama dalam empat wadah berisi zat cair berbeda berikut!\n\nWadah yang berisi zat cair dengan massa jenis paling besar adalah wadah …",
+      "img": "https://i.imgur.com/cgxQlvj.png",
       "options": [
-        "Matahari – Bumi – Bulan",
-        "Matahari – Bulan – Bumi",
-        "Bumi – Bulan – Matahari",
-        "Bulan – Matahari – Bumi"
+        "A",
+        "B",
+        "C",
+        "D"
       ],
-      "key": "A"
+      "key": "D"
     },
     {
       "id": 18,
-      "q": "Seorang petani menganalisis komposisi unsur hara pada karung pupuk urea yang memiliki rumus kimia $\\text{CO(NH}_2)_2$ sebelum diaplikasikan ke lahan pertanian. Unsur kimia berikut yang TIDAK terkandung di dalam molekul pupuk urea tersebut adalah …",
+      "q": "Kapal laut yang terbuat dari besi dapat terapung di permukaan air karena …",
       "img": "",
       "options": [
-        "karbon",
-        "sulfur",
-        "oksigen",
-        "hidrogen"
+        "massa jenis air lebih kecil daripada massa jenis kapal",
+        "gaya apung air lebih kecil daripada berat kapal",
+        "volume kapal sangat besar, sehingga gaya apung yang dihasilkan sebanding dengan berat kapal",
+        "lambung kapal terbuat dari besi yang ringan"
       ],
-      "key": "B"
+      "key": "C"
     },
     {
       "id": 19,
-      "q": "Dalam kegiatan uji sifat larutan di laboratorium, seorang siswa menguji cuka makan ($\\text{CH}_3\\text{COOH}$) menggunakan berbagai indikator dan alat uji elektrolit. Dari empat laporan hasil pengamatan siswa berikut, pernyataan yang KELIRU dan harus ditolak dalam laporan praktikum adalah …",
+      "q": "Naiknya air dari akar ke daun pada tumbuhan disebabkan oleh beberapa faktor, salah satunya adalah daya kapilaritas batang dan …",
       "img": "",
       "options": [
-        "Larutan memiliki cita rasa masam khas asam organik",
-        "Larutannya mampu menghantarkan arus listrik lemah",
-        "Jika kertas lakmus merah ditetesi cuka, warnanya berubah menjadi biru",
-        "Jika kertas lakmus biru ditetesi cuka, warnanya berubah menjadi merah"
+        "gaya gravitasi bumi",
+        "proses fotosintesis di daun",
+        "tekanan osmosis di akar dan daya isap daun (transpirasi)",
+        "proses respirasi sel"
       ],
       "key": "C"
     },
     {
       "id": 20,
-      "q": "Dalam industri pangan dan rumah tangga, garam dapur murni tersusun atas ikatan ionik antara kation natrium ($\\text{Na}^+$) dan anion klorida ($\\text{Cl}^-$) dengan nama kimia Natrium Klorida. Penulisan rumus kimia senyawa tersebut pada label kemasan yang benar adalah …",
+      "q": "Prinsip kerja tekanan darah pada pembuluh darah manusia erat kaitannya dengan tekanan zat cair (darah) yang dipompa oleh jantung. Tekanan ini bekerja berdasarkan prinsip …",
       "img": "",
       "options": [
-        "$\\text{H}_2\\text{O}$",
-        "$\\text{NH}_3$",
-        "$\\text{NaCl}$",
-        "$\\text{NH}_4\\text{Cl}$"
+        "Hukum Archimedes (gaya apung)",
+        "Hukum Pascal (penerusan tekanan dalam ruang tertutup)",
+        "Tekanan hidrostatis (akibat kedalaman dan massa jenis)",
+        "Tekanan osmotik"
       ],
-      "key": "C"
+      "key": "B"
     },
     {
       "id": 21,
-      "q": "Perhatikan catatan hasil empat percobaan perubahan materi berikut ini:\n1. Kayu dibakar hingga berubah menjadi arang hitam.\n2. Sayur bersantan dibiarkan semalaman hingga menjadi basi.\n3. Air laut diuapkan di tambak hingga terbentuk kristal garam.\n4. Batang logam dipanaskan pada suhu tinggi hingga membara.\nKelompok percobaan yang hanya mengalami perubahan fisika tanpa membentuk zat baru ditunjukkan oleh nomor …",
+      "q": "Sebuah benda menjadi bermuatan negatif setelah digosok dengan benda lain. Hal ini terjadi karena benda tersebut …",
       "img": "",
       "options": [
-        "1 dan 2",
-        "2 dan 3",
-        "3 dan 4",
-        "1 dan 3"
+        "kehilangan elektron",
+        "kehilangan proton",
+        "mendapatkan tambahan proton",
+        "mendapatkan tambahan elektron"
       ],
-      "key": "C"
+      "key": "D"
     },
     {
       "id": 22,
-      "q": "Tim pengawas keamanan pangan menemukan produsen tahu nakal yang mencampurkan bahan kimia nonpangan agar tahu bertekstur sangat kenyal, tidak mudah hancur, dan awet berhari-hari, meskipun berisiko merusak ginjal dan hati konsumen. Bahan aditif berbahaya yang disalahgunakan dalam kasus tersebut adalah …",
+      "q": "Dua buah muatan masing-masing $2 \\times 10^{-6}\\text{ C}$ dan $4 \\times 10^{-6}\\text{ C}$ terpisah sejauh $2\\text{ cm}$. Jika konstanta Coulomb $k = 9 \\times 10^{9}\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$, besar gaya Coulomb yang terjadi adalah …",
       "img": "",
       "options": [
-        "Dulsin",
-        "Boraks",
-        "Amarant",
-        "Rhodamin B"
+        "$180\\text{ N}$",
+        "$360\\text{ N}$",
+        "$18\\text{ N}$",
+        "$36\\text{ N}$"
       ],
-      "key": "B"
+      "key": "A"
     },
     {
       "id": 23,
-      "q": "Penyalahgunaan narkotika jenis ganja secara berlebihan (overdosis) mengganggu kerja sistem saraf pusat dan sistem peredaran darah penggunanya. Dampak fisiologis negatif yang muncul pada tubuh akibat kondisi tersebut adalah …",
+      "q": "Benda P menarik benda Q. Benda Q menolak benda R. Jika benda R bermuatan positif, maka jenis muatan benda P dan Q berturut-turut adalah …",
       "img": "",
       "options": [
-        "frekuensi pernapasan menjadi sangat teratur dan stabil",
-        "nafsu makan berkurang drastis disertai peningkatan fokus",
-        "denyut nadi menjadi tidak teratur disertai gangguan koordinasi",
-        "daya konsentrasi dan ketajaman memori meningkat tajam"
+        "P positif, Q positif",
+        "P negatif, Q positif",
+        "P positif, Q negatif",
+        "P negatif, Q negatif"
       ],
-      "key": "C"
+      "key": "B"
     },
     {
       "id": 24,
-      "q": "Perhatikan rangkaian tahapan respons daun tanaman putri malu (*Mimosa pudica*) pada gambar berikut!\n\nPerubahan posisi anak daun dari kondisi terbuka menjadi mengatup sesaat setelah disentuh jari membuktikan bahwa tumbuhan tersebut memiliki ciri kehidupan berupa …",
-      "img": "https://i.imgur.com/tKcXWhe.png",
+      "q": "Sebuah batang besi digosok satu arah menggunakan magnet permanen, dimulai dari ujung P menuju ujung Q. Kutub yang digunakan untuk menggosok adalah kutub Utara. Sifat kutub magnet yang terbentuk pada ujung P dan Q setelah penggosokan adalah …",
+      "img": "",
       "options": [
-        "tumbuh dan berkembang",
-        "berkembang biak secara vegetatif",
-        "memerlukan nutrisi untuk fotosintesis",
-        "peka terhadap rangsangan (iritabilitas)"
+        "P Kutub Utara, Q Kutub Selatan",
+        "P Kutub Selatan, Q Kutub Utara",
+        "P Kutub Utara, Q Kutub Utara",
+        "P Kutub Selatan, Q Kutub Selatan"
       ],
-      "key": "D"
+      "key": "A"
     },
     {
       "id": 25,
-      "q": "Seorang siswa mengamati ciri-ciri morfologi beberapa spesies tumbuhan di kebun sekolah dan mencatat data berikut:\n1. Sistem perakaran tunggang\n2. Struktur batang bercabang-cabang\n3. Pertulangan daun sejajar\n4. Bagian mahkota bunga berjumlah 3 atau kelipatannya\nCiri morfologi yang menjadi dasar pengelompokan tumbuhan ke dalam kelas Dikotil (biji berkeping dua) ditunjukkan oleh nomor …",
+      "q": "Bentuk dan arah garis gaya magnet pada sebuah kumparan berarus listrik (elektromagnet) yang benar adalah …",
       "img": "",
       "options": [
-        "1 dan 2",
-        "2 dan 3",
-        "3 dan 4",
-        "1 dan 4"
+        "garis gaya magnet berupa garis lurus memotong kumparan",
+        "garis gaya magnet keluar dari kutub selatan menuju kutub utara",
+        "garis gaya magnet berupa lingkaran konsentris di sekitar kawat lurus",
+        "garis gaya magnet keluar dari kutub utara menuju kutub selatan (membentuk pola medan magnet batang)"
       ],
-      "key": "A"
+      "key": "D"
     },
     {
       "id": 26,
-      "q": "Di dalam ekosistem hutan hujan tropis ditemukan populasi rumput, kelinci, serigala, dan harimau yang saling terhubung dalam jaring-jaring makanan. Pola interaksi antarmakhluk hidup yang mendominasi aliran energi dari rumput hingga ke harimau tersebut adalah …",
+      "q": "Berikut ini adalah pernyataan yang benar mengenai sifat-sifat magnet, kecuali …",
       "img": "",
       "options": [
-        "simbiosis",
-        "antibiosis",
-        "predasi",
-        "kompetisi"
+        "Magnet memiliki dua kutub, yaitu kutub utara dan kutub selatan.",
+        "Kutub senama (sejenis) magnet akan saling tarik-menarik.",
+        "Gaya magnet paling kuat terletak pada kedua kutubnya.",
+        "Bumi bersifat sebagai magnet raksasa."
       ],
-      "key": "C"
+      "key": "B"
     },
     {
       "id": 27,
-      "q": "Dalam program sekolah adiwiyata, siswa diminta merancang solusi pengelolaan limbah anorganik berdasarkan prinsip 3R (*Reduce, Reuse, Recycle*). Rancangan tindakan berikut yang paling tepat merepresentasikan penerapan prinsip *Reuse* (guna ulang) untuk menekan pencemaran lingkungan adalah …",
+      "q": "Di antara sumber energi berikut, yang paling aman dan ramah lingkungan untuk menghasilkan listrik adalah …",
       "img": "",
       "options": [
-        "menimbun sampah organik daun di dalam lubang biopori",
-        "memanfaatkan kaleng susu bekas secara langsung menjadi wadah alat tulis/pensil",
-        "menanami halaman sekolah dengan berbagai tanaman hias berbunga",
-        "memilah sampah plastik dan sampah organik ke tempat sampah terpisah"
+        "Pembangkit Listrik Tenaga Nuklir (PLTN)",
+        "Pembangkit Listrik Tenaga Uap (PLTU) batu bara",
+        "Pembangkit Listrik Tenaga Surya (PLTS)",
+        "Pembangkit Listrik Tenaga Diesel (PLTD)"
       ],
-      "key": "B"
+      "key": "C"
     },
     {
       "id": 28,
-      "q": "Perluasan kawasan Hutan Tanaman Industri (HTI) yang hanya menanam satu jenis pohon komersial (monokultur) mengubah fungsi ekosistem hutan alami secara drastis. Dampak ekologis jangka panjang yang paling merugikan dari alih fungsi lahan tersebut adalah …",
+      "q": "Seorang pemulia tanaman menyilangkan galur murni kacang berbiji bulat/licin dominan ($BB$) dengan galur murni kacang berbiji keriput resesif ($bb$). Apabila keturunan pertama ($F_1$) dibiarkan melakukan penyerbukan sendiri untuk menghasilkan keturunan kedua ($F_2$), persentase fenotipe yang akan muncul pada generasi $F_2$ adalah …",
       "img": "",
       "options": [
-        "menyebarnya pusat-pusat industri ke wilayah pedesaan",
-        "berkurangnya keanekaragaman hayati flora dan fauna asli",
-        "tersedianya pasokan bahan baku kayu secara berkelanjutan",
-        "terbukanya lapangan pekerjaan baru bagi penduduk lokal"
+        "100% kacang berbiji keriput",
+        "100% kacang berbiji licin",
+        "25% kacang berbiji keriput",
+        "50% kacang berbiji licin"
       ],
-      "key": "B"
+      "key": "C"
     },
     {
       "id": 29,
-      "q": "Perhatikan ilustrasi kebiasaan posisi duduk seorang pelajar saat membaca buku di meja belajar berikut!\n\nApabila kebiasaan duduk dengan punggung terlalu membungkuk ke depan tersebut berlangsung selama bertahun-tahun pada masa pertumbuhan, kelainan struktur tulang belakang yang akan dialami pelajar tersebut adalah …",
-      "img": "https://i.imgur.com/ZuSgbUN.png",
+      "q": "Dalam suatu simulasi ekologi, Ririn melepaskan 8 kupu-kupu bersayap oranye terang, 8 kumbang kelapa hitam, 8 belalang sembah hijau, dan 8 kepik merah berbintik ke dalam ekosistem padang rumput hijau yang dihuni burung pemangsa serangga. Populasi hewan yang diprediksi memiliki tingkat kelulusan seleksi alam tertinggi di habitat tersebut adalah …",
+      "img": "",
       "options": [
-        "artritis",
-        "kifosis",
-        "lordosis",
-        "skoliosis"
+        "kupu-kupu bersayap oranye",
+        "belalang sembah",
+        "kumbang kelapa",
+        "kepik"
       ],
       "key": "B"
-    },
-    {
-      "id": 30,
-      "q": "Dalam proses pencernaan kimiawi di usus halus, polipeptida hasil pencernaan lambung harus dipecah lebih lanjut menjadi asam amino agar dapat diserap oleh vili usus. Enzim yang disekresikan oleh pankreas untuk menjalankan fungsi katalitik tersebut adalah …",
-      "img": "",
-      "options": [
-        "amilase",
-        "pepsin",
-        "tripsin",
-        "lipase"
-      ],
-      "key": "C"
-    },
-    {
-      "id": 31,
-      "q": "Perhatikan empat tahapan mekanisme pernapasan pada manusia berikut:\n1. Otot antartulang rusuk berkontraksi sehingga rongga dada terangkat\n2. Volume rongga dada dan paru-paru membesar\n3. Tekanan udara di dalam paru-paru meningkat lebih tinggi dari udara luar\n4. Udara dari atmosfer mengalir masuk ke dalam paru-paru\nUrutan tahapan yang tepat pada fase inspirasi pernapasan dada ditunjukkan oleh kombinasi nomor …",
-      "img": "",
-      "options": [
-        "1, 2, 3",
-        "1, 2, 4",
-        "2, 3, 4",
-        "3, 4, 1"
-      ],
-      "key": "B"
-    },
-    {
-      "id": 32,
-      "q": "Perhatikan daftar lima jenis gangguan pada sistem peredaran darah manusia berikut:\n1. Anemia\n2. Varises\n3. Leukemia\n4. Jantung koroner\n5. Hemofilia\nKelompok gangguan kesehatan yang disebabkan oleh kelainan komponen maupun sel-sel darah (bukan kelainan pembuluh darah atau otot jantung) adalah …",
-      "img": "",
-      "options": [
-        "1, 2, 3",
-        "1, 3, 5",
-        "2, 4, 5",
-        "3, 4, 5"
-      ],
-      "key": "B"
-    },
-    {
-      "id": 33,
-      "q": "Pada tubulus kontortus distal nefron ginjal terjadi tahap augmentasi berupa penambahan zat-zat sisa metabolisme seperti ion hidrogen, kalium, dan kreatinin yang tidak lagi diperlukan tubuh. Produk akhir yang terbentuk setelah melewati tahap tersebut adalah …",
-      "img": "",
-      "options": [
-        "filtrat tubulus",
-        "filtrat glomerulus",
-        "urine sekunder",
-        "urine sesungguhnya"
-      ],
-      "key": "D"
-    },
-    {
-      "id": 34,
-      "q": "Seorang siswa mengeluh tidak dapat membaca tulisan di papan tulis dari bangku belakang dengan jelas tanpa bantuan lensa cekung (negatif). Diagram jalannya berkas sinar cahaya yang tepat untuk menggambarkan kelainan refraksi mata siswa tersebut adalah …",
-      "img": "https://i.imgur.com/AThPZBF.png",
-      "options": [
-        "Gambar A",
-        "Gambar B",
-        "Gambar C",
-        "Gambar D"
-      ],
-      "key": "A"
-    },
-    {
-      "id": 35,
-      "q": "Perhatikan model struktur anatomi melintang daun dikotil berikut!\n\nBagian jaringan daun yang memiliki kepadatan organel kloroplas tertinggi sehingga berperan sebagai lokasi utama berlangsungnya reaksi fotosintesis ditunjukkan oleh nomor …",
-      "img": "https://i.imgur.com/tWDd0Gr.png",
-      "options": [
-        "1 dan 2",
-        "1 dan 3",
-        "2 dan 3",
-        "3 dan 4"
-      ],
-      "key": "C"
-    },
-    {
-      "id": 36,
-      "q": "Tumbuhan merespons perubahan faktor lingkungan melalui berbagai mekanisme gerak tropisme maupun nasti. Analisis pernyataan berikut mengenai hubungan arah rangsang dan respons gerak tumbuhan yang paling tepat adalah …",
-      "img": "",
-      "options": [
-        "sulur tumbuhan markisa melilit penopang akibat rangsang cahaya matahari",
-        "ujung batang tumbuhan bergerak tumbuh menjauhi datangnya cahaya matahari",
-        "ujung akar utama tumbuh memanjang berlawanan dengan arah pusat bumi",
-        "anak daun pohon turi mengatup secara serentak menjelang malam hari"
-      ],
-      "key": "D"
     },
     {
       "id": 37,
@@ -456,69 +372,7 @@
         "setiap bagian daun tetap menghasilkan amilum meskipun tanpa cahaya"
       ],
       "key": "C"
-    },
-    {
-      "id": 38,
-      "q": "Dalam suatu simulasi ekologi, Ririn melepaskan 8 kupu-kupu bersayap oranye terang, 8 kumbang kelapa hitam, 8 belalang sembah hijau, dan 8 kepik merah berbintik ke dalam ekosistem padang rumput hijau yang dihuni burung pemangsa serangga. Populasi hewan yang diprediksi memiliki tingkat kelulusan seleksi alam tertinggi di habitat tersebut adalah …",
-      "img": "",
-      "options": [
-        "kupu-kupu bersayap oranye",
-        "belalang sembah",
-        "kumbang kelapa",
-        "kepik"
-      ],
-      "key": "B"
-    },
-    {
-      "id": 39,
-      "q": "Seorang pemulia tanaman menyilangkan galur murni kacang berbiji bulat/licin dominan ($BB$) dengan galur murni kacang berbiji keriput resesif ($bb$). Apabila keturunan pertama ($F_1$) dibiarkan melakukan penyerbukan sendiri untuk menghasilkan keturunan kedua ($F_2$), persentase fenotipe yang akan muncul pada generasi $F_2$ adalah …",
-      "img": "",
-      "options": [
-        "100% kacang berbiji keriput",
-        "100% kacang berbiji licin",
-        "25% kacang berbiji keriput",
-        "50% kacang berbiji licin"
-      ],
-      "key": "C"
-    },
-    {
-      "id": 40,
-      "q": "Dalam upaya mengatasi krisis pangan dan malnutrisi protein di masa depan, para ahli bioteknologi menyeleksi mikroorganisme bersel satu yang dapat dibudidayakan secara massal dalam bioreaktor sebagai sumber Protein Sel Tunggal (PST):\n1. *Spirulina*\n2. *Escherichia coli*\n3. *Saccharomyces cerevisiae*\nKombinasi mikroorganisme yang tepat untuk dikembangkan sebagai bahan pangan sumber Protein Sel Tunggal yang aman dikonsumsi manusia adalah …",
-      "img": "",
-      "options": [
-        "1 dan 2",
-        "1 dan 3",
-        "2 dan 3",
-        "1, 2, dan 3"
-      ],
-      "key": "B"
     }
   ],
-  "essay": [
-    {
-      "id": 1,
-      "q": "(Soal 1)\nSeorang petani menanam dua kelompok bibit cabai dengan varietas dan usia yang seragam di dua lokasi berbeda:\n- Lahan A: Mendapat penyinaran matahari penuh, saluran irigasi lancar, dan dipupuk secara berimbang sesuai dosis.\n- Lahan B: Berada di bawah naungan pohon rindang yang lebat, kondisi tanah kering berpasir, dan tidak pernah diberi pupuk tambahan.\nSetelah 4 minggu, tanaman di Lahan A tumbuh kokoh, berdaun hijau lebat, dan mulai berbunga, sedangkan tanaman di Lahan B tampak kerdil, berdaun pucat kekuningan, dan layu. Analisislah tiga faktor eksternal yang menyebabkan perbedaan pertumbuhan tersebut beserta mekanisme pengaruh masing-masing faktor terhadap fisiologi tumbuhan!",
-      "img": ""
-    },
-    {
-      "id": 2,
-      "q": "(Soal 2)\nPada masa pubertas, peningkatan aktivitas kelenjar keringat dan kelenjar minyak membuat area organ reproduksi remaja menjadi lebih lembap sehingga rentan terhadap infeksi jamur (*Candidiasis*) maupun bakteri penyebab gangguan kesehatan reproduksi. Evaluasilah kebiasaan sehari-hari yang berisiko memicu masalah tersebut, lalu rumuskan tiga langkah preventif yang tepat beserta alasan medisnya untuk menjaga kesehatan sistem reproduksi!",
-      "img": ""
-    },
-    {
-      "id": 3,
-      "q": "(Soal 3)\nHasil uji kesuburan tanah pada dua petak kebun menunjukkan bahwa Petak X yang memiliki populasi cacing tanah (*Lumbricus terrestris*) melimpah memiliki struktur tanah yang gembur, kemampuan menyerap air hujan tinggi, dan tanaman tumbuh subur tanpa banyak pupuk tambahan. Sebaliknya, Petak Y yang miskin cacing tanah memiliki tanah yang padat, keras, dan mudah tergenang air. Analisislah tiga peran ekologis dan biologis cacing tanah dalam mempertahankan serta meningkatkan kesuburan tanah pada Petak X!",
-      "img": ""
-    },
-    {
-      "id": 4,
-      "q": "(Soal 4)\nKetergantungan pada bahan bakar fosil serta meningkatnya volume limbah rumah tangga maupun pertanian memicu krisis energi dan pemanasan global. Sebagai bagian dari upaya transisi menuju pembangunan berkelanjutan (*sustainable development*), rancanglah rekomendasi penerapan dua contoh teknologi ramah lingkungan yang dapat diterapkan di lingkungan masyarakat beserta manfaat spesifiknya bagi kelestarian lingkungan!",
-      "img": ""
-    },
-    {
-      "id": 5,
-      "q": "(Soal 5)\nDemi mengejar target panen yang tinggi dalam waktu singkat, sekelompok petani menggunakan pupuk anorganik (kimia) seperti urea dan NPK secara terus-menerus melebihi dosis anjuran tanpa diimbangi bahan organik. Evaluasilah kebijakan pemupukan tersebut dengan menjelaskan dua dampak negatif jangka panjang yang ditimbulkan bagi keseimbangan ekosistem tanah maupun perairan di sekitar lahan pertanian!",
-      "img": ""
-    }
-  ]
+  "essay": []
 }
