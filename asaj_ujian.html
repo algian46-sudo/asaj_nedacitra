@@ -314,6 +314,29 @@
       color: var(--accent-pink);
     }
 
+    .btn-warning-outline {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      color: #b45309;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .btn-warning-outline:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
     .btn-disabled {
       background: rgba(203, 213, 225, 0.55) !important;
       color: #64748b !important;
@@ -519,7 +542,7 @@
       border: 2px solid #ffffff;
       border-radius: 24px;
       padding: 28px 24px;
-      max-width: 420px;
+      max-width: 440px;
       width: 100%;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.3);
@@ -528,6 +551,7 @@
 
     .modal-icon-danger { font-size: 3.2rem; color: #ef4444; margin-bottom: 12px; }
     .modal-icon-warning { font-size: 3.2rem; color: #ec4899; margin-bottom: 12px; }
+    .modal-icon-amber { font-size: 3.2rem; color: #f59e0b; margin-bottom: 12px; }
 
     .modal-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
     .modal-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; }
@@ -600,6 +624,35 @@
       background: rgba(236, 72, 153, 0.08);
       border-radius: 14px;
     }
+
+    .checkbox-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(139, 92, 246, 0.3);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .checkbox-pill input {
+      width: 16px;
+      height: 16px;
+      accent-color: #8b5cf6;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -661,6 +714,13 @@
       <button class="btn-primary" id="btn-login" onclick="handleLogin()">
         Masuk <i class="fa-solid fa-right-to-bracket"></i>
       </button>
+
+      <!-- Tombol Admin/Pengawas untuk Reset Status Siswa dari Halaman Login -->
+      <div style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(139, 92, 246, 0.25);">
+        <button class="btn-warning-outline" onclick="openReopenExamModal(null)">
+          <i class="fa-solid fa-rotate-left"></i> Pengawas / Admin: Buka Ulang Ujian Siswa
+        </button>
+      </div>
     </div>
 
     <!-- 1B. HALAMAN KONFIRMASI DATA SISWA (SESUAI / BATAL) -->
@@ -733,7 +793,12 @@
         </button>
       </div>
 
-      <button class="btn-secondary" style="margin-top: 16px;" onclick="logoutAndExitFullscreen()">
+      <!-- Tombol Reset Status Siswa oleh Pengawas langsung dari Menu Ujian jika status terkunci -->
+      <button id="btn-menu-reopen" class="btn-warning-outline hidden" style="margin-top: 12px;" onclick="openReopenExamModal(currentStudent)">
+        <i class="fa-solid fa-unlock-keyhole"></i> Minta Pengawas Buka Ulang Ujian (Reset Status)
+      </button>
+
+      <button class="btn-secondary" style="margin-top: 12px;" onclick="logoutAndExitFullscreen()">
         <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar / Ganti Akun
       </button>
     </div>
@@ -842,6 +907,51 @@
         <button class="btn-secondary" onclick="closeAdminUnlockModal()">Tutup</button>
         <button class="btn-primary" style="background: linear-gradient(135deg, #ef4444, #8b5cf6);" onclick="verifyAdminUnlockPassword()">
           <i class="fa-solid fa-unlock"></i> Buka Akses
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BUKA ULANG UJIAN / RESET STATUS SISWA (FITUR BARU) -->
+  <div id="reopen-exam-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <i class="fa-solid fa-rotate-left modal-icon-amber"></i>
+      <h3>Buka Ulang Ujian Siswa</h3>
+      <p style="margin-bottom: 14px; font-size: 0.85rem;">
+        Fitur ini mereset status pengerjaan hari ini (PG / Esai) di browser dan database Supabase sehingga siswa dapat mengerjakan ulang.
+      </p>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label for="reopen-student-select">Pilih Peserta Ujian</label>
+        <select id="reopen-student-select">
+          <option value="">-- Memuat daftar siswa --</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label style="text-align: center;">Bagian yang Akan Direset:</label>
+        <div class="checkbox-group">
+          <label class="checkbox-pill">
+            <input type="checkbox" id="chk-reopen-pg" checked> Pilihan Ganda (PG)
+          </label>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="chk-reopen-essay" checked> Soal Esai
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label for="input-reopen-admin-pass">Password Admin / Pengawas</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-key input-icon"></i>
+          <input type="password" id="input-reopen-admin-pass" placeholder="Masukkan Password Admin" onkeypress="if(event.key==='Enter') executeReopenExam()">
+        </div>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-secondary" onclick="closeReopenExamModal()">Batal</button>
+        <button id="btn-execute-reopen" class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #ec4899);" onclick="executeReopenExam()">
+          <i class="fa-solid fa-unlock"></i> Reset & Buka Ulang
         </button>
       </div>
     </div>
@@ -1077,6 +1187,11 @@
       localStorage.setItem(getLocalCompletedKey(studentName, mode), "1");
     }
 
+    function clearLocalCompletedToday(studentName, mode) {
+      if (!studentName) return;
+      localStorage.removeItem(getLocalCompletedKey(studentName, mode));
+    }
+
     function isLocalCompletedToday(studentName, mode) {
       if (!studentName) return false;
       return localStorage.getItem(getLocalCompletedKey(studentName, mode)) === "1";
@@ -1116,6 +1231,28 @@
       }
     }
 
+    async function deleteSubmissionRecordInSupabase(tableName, studentName) {
+      if (!isSupabaseConfigured() || !studentName) return true;
+      try {
+        const params = new URLSearchParams({
+          tahun_ajaran: `eq.${EXAM_META.tahunAjaran}`,
+          mapel: `eq.${EXAM_META.mapel}`,
+          nama: `ilike.${studentName.trim()}`
+        });
+
+        const url = `${SUPABASE_URL}/rest/v1/${tableName}?${params.toString()}`;
+        const res = await fetch(url, {
+          method: "DELETE",
+          headers: getSupabaseHeaders({ "Prefer": "return=minimal" })
+        });
+
+        return res.ok;
+      } catch (err) {
+        console.error(`Gagal menghapus record ${tableName} di Supabase:`, err);
+        return false;
+      }
+    }
+
     async function refreshMenuSectionAvailability() {
       if (!currentStudent) return;
       const nama = currentStudent.nama;
@@ -1133,6 +1270,7 @@
       const btnPG = document.getElementById("btn-menu-pg");
       const btnEsai = document.getElementById("btn-menu-esai");
       const infoBox = document.getElementById("completed-today-info");
+      const btnMenuReopen = document.getElementById("btn-menu-reopen");
 
       if (pgDone) {
         btnPG.classList.add("btn-disabled");
@@ -1164,10 +1302,97 @@
 
       if (doneLabels.length > 0) {
         infoBox.classList.remove("hidden");
-        infoBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> Bagian yang sudah dikerjakan hari ini oleh <b>${nama}</b> (${EXAM_META.mapel}): <b>${doneLabels.join(" & ")}</b>. Bagian tersebut tidak dapat dikerjakan ulang pada hari yang sama.`;
+        infoBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> Bagian yang sudah dikerjakan hari ini oleh <b>${nama}</b> (${EXAM_META.mapel}): <b>${doneLabels.join(" & ")}</b>. Bagian tersebut tidak dapat dikerjakan ulang pada hari yang sama kecuali dibuka ulang oleh pengawas.`;
+        btnMenuReopen.classList.remove("hidden");
       } else {
         infoBox.classList.add("hidden");
         infoBox.innerHTML = "";
+        btnMenuReopen.classList.add("hidden");
+      }
+    }
+
+    // ==========================================
+    // FITUR BARU: BUKA ULANG UJIAN / RESET STATUS SISWA
+    // ==========================================
+    function openReopenExamModal(preselectedStudent) {
+      const selectEl = document.getElementById("reopen-student-select");
+      selectEl.innerHTML = '<option value="">-- Pilih Nama Peserta Ujian --</option>';
+
+      const sortedStudents = [...studentListCSV].sort((a, b) => a.nama.localeCompare(b.nama));
+      sortedStudents.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.nama;
+        opt.textContent = `${s.nama} (${s.kelas} • ${s.no_peserta})`;
+        if (preselectedStudent && preselectedStudent.nama === s.nama) {
+          opt.selected = true;
+        }
+        selectEl.appendChild(opt);
+      });
+
+      document.getElementById("chk-reopen-pg").checked = true;
+      document.getElementById("chk-reopen-essay").checked = rawQuestionsEssay.length > 0;
+      document.getElementById("input-reopen-admin-pass").value = "";
+      document.getElementById("reopen-exam-modal").classList.remove("hidden");
+    }
+
+    function closeReopenExamModal() {
+      document.getElementById("reopen-exam-modal").classList.add("hidden");
+    }
+
+    async function executeReopenExam() {
+      const selectedName = document.getElementById("reopen-student-select").value.trim();
+      const resetPG = document.getElementById("chk-reopen-pg").checked;
+      const resetEssay = document.getElementById("chk-reopen-essay").checked;
+      const adminPass = document.getElementById("input-reopen-admin-pass").value.trim();
+
+      if (!selectedName) {
+        showInfoModal("Silakan pilih nama siswa terlebih dahulu!");
+        return;
+      }
+
+      if (!resetPG && !resetEssay) {
+        showInfoModal("Pilih minimal satu bagian ujian (PG atau Esai) yang ingin dibuka ulang!");
+        return;
+      }
+
+      if (adminPass !== ADMIN_UNLOCK_PASSWORD) {
+        showInfoModal("Password Admin / Pengawas salah! Status siswa tidak diubah.");
+        return;
+      }
+
+      const btnExec = document.getElementById("btn-execute-reopen");
+      const origHTML = btnExec.innerHTML;
+      btnExec.disabled = true;
+      btnExec.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mereset status...';
+
+      let pgDeletedOk = true;
+      let essayDeletedOk = true;
+      const resetLabels = [];
+
+      if (resetPG) {
+        clearLocalCompletedToday(selectedName, 'pg');
+        pgDeletedOk = await deleteSubmissionRecordInSupabase('pg_submissions', selectedName);
+        resetLabels.push("Pilihan Ganda (PG)");
+      }
+
+      if (resetEssay) {
+        clearLocalCompletedToday(selectedName, 'essay');
+        essayDeletedOk = await deleteSubmissionRecordInSupabase('essay_submissions', selectedName);
+        resetLabels.push("Soal Esai");
+      }
+
+      btnExec.disabled = false;
+      btnExec.innerHTML = origHTML;
+      closeReopenExamModal();
+
+      if (currentStudent && currentStudent.nama.toLowerCase() === selectedName.toLowerCase()) {
+        await refreshMenuSectionAvailability();
+      }
+
+      if (!pgDeletedOk || !essayDeletedOk) {
+        showInfoModal(`Status lokal untuk ${selectedName} (${resetLabels.join(" & ")}) sudah direset, namun penghapusan riwayat di Supabase mengalami kendala (pastikan policy DELETE aktif di Supabase atau hapus baris lama secara manual).`);
+      } else {
+        showInfoModal(`Berhasil! Akses ujian ${EXAM_META.mapel} (${resetLabels.join(" & ")}) untuk peserta "${selectedName}" telah dibuka ulang dan siap dikerjakan kembali.`);
       }
     }
 
