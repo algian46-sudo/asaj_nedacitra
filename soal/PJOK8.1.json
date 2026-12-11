@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "PJOK",
+    "judul": "REMEDIAL_PJOK_KELAS 8.1",
+    "icon": "fa-person-running",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Pada gerakan meroda (cartwheel) dalam aktivitas senam lantai, arah gerakan tubuh yang benar saat melakukan putaran adalah",
+      "img": "",
+      "options": [
+        "Ke depan dengan tumpuan tengkuk",
+        "Ke belakang dengan tumpuan punggung",
+        "Ke samping dengan tumpuan kedua tangan bergantian",
+        "Ke depan dengan melentingkan pinggang"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 2,
+      "q": "Kesalahan yang sering terjadi saat melakukan gerakan guling lenting (neckspring) sehingga tubuh gagal terangkat ke atas adalah",
+      "img": "",
+      "options": [
+        "Kedua tangan menolak kuat pada matras",
+        "Lecutan kedua kaki kurang kuat dan terlambat",
+        "Pandangan mata mengarah ke pusar",
+        "Mendarat menggunakan kedua ujung kaki"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 3,
+      "q": "Urutan bagian tubuh yang menyentuh matras terlebih dahulu setelah kedua telapak tangan bertumpu pada gerakan guling depan (forward roll) adalah",
+      "img": "",
+      "options": [
+        "Ubun-ubun kepala",
+        "Tengkuk (leher bagian belakang)",
+        "Punggung bagian bawah",
+        "Pinggang dan panggul"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 4,
+      "q": "Posisi kedua kaki pada tahap akhir gerakan tungkai renang gaya dada (breaststroke) setelah melakukan lecutan ke belakang adalah",
+      "img": "",
+      "options": [
+        "Terbuka lebar membentuk huruf V",
+        "Ditekuk ke arah perut secara bergantian",
+        "Dirapatkan dan diluruskan ke belakang",
+        "Digerakkan naik turun secara bergantian"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 5,
+      "q": "Pengambilan napas pada renang gaya dada dilakukan pada saat",
+      "img": "",
+      "options": [
+        "Kedua tangan didorong lurus ke depan",
+        "Kedua tangan ditarik ke samping dan kepala terangkat",
+        "Kepala berada di dalam air saat meluncur",
+        "Kedua kaki ditarik mendekati pinggul"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 6,
+      "q": "Gerakan koordinasi antara lengan dan tungkai pada renang gaya dada yang tepat adalah",
+      "img": "",
+      "options": [
+        "Lengan mendayung bersamaan dengan kaki menendang",
+        "Lengan menarik ke samping saat kaki lurus di belakang",
+        "Lengan lurus ke depan saat kaki menendang ke belakang",
+        "Lengan dan kaki bergerak bergantian kiri dan kanan"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 7,
+      "q": "Tujuan utama menjaga posisi tubuh tetap sejajar dengan permukaan air (streamline) saat berenang gaya dada adalah",
+      "img": "",
+      "options": [
+        "Mempermudah melihat dasar kolam",
+        "Menambah beban kerja otot perut",
+        "Memperkecil hambatan air saat meluncur",
+        "Memperlambat laju renang agar tidak cepat lelah"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 8,
+      "q": "Kemampuan seseorang untuk melakukan aktivitas fisik dalam jangka waktu yang relatif lama tanpa mengalami kelelahan yang berarti disebut",
+      "img": "",
+      "options": [
+        "Kekuatan (strength)",
+        "Daya tahan (endurance)",
+        "Kelentukan (flexibility)",
+        "Kecepatan (speed)"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 9,
+      "q": "Bentuk latihan yang paling tepat untuk meningkatkan daya tahan jantung dan paru-paru (kardiorespirasi) adalah",
+      "img": "",
+      "options": [
+        "Push-up dan sit-up",
+        "Lari cepat (sprint) 50 meter",
+        "Lari jarak jauh (jogging) dan bersepeda",
+        "Mencium lutut dalam posisi duduk"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 10,
+      "q": "Latihan squat jump dan back-up secara berturut-turut bertujuan untuk melatih kekuatan otot",
+      "img": "",
+      "options": [
+        "Lengan dan bahu",
+        "Perut dan dada",
+        "Tungkai dan punggung",
+        "Leher dan pergelangan tangan"
+      ],
+      "key": "C"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Jelaskan secara urut tahapan pelaksanaan gerakan meroda (cartwheel) dalam aktivitas senam lantai dari sikap awal hingga sikap akhir!",
+      "img": ""
+    },
+    {
+      "id": 2,
+      "q": "Mengapa posisi dagu harus selalu ditempelkan ke dada saat melakukan gerakan guling depan (forward roll)? Jelaskan dari segi teknik dan keselamatan!",
+      "img": ""
+    },
+    {
+      "id": 3,
+      "q": "Uraikan 3 (tiga) fase utama gerakan tungkai (kaki) pada renang gaya dada secara runtut!",
+      "img": ""
+    },
+    {
+      "id": 4,
+      "q": "Jelaskan cara melakukan teknik pengambilan napas dan pembuangan napas yang benar pada renang gaya dada agar perenang tidak mudah tersedak air!",
+      "img": ""
+    },
+    {
+      "id": 5,
+      "q": "Sebutkan 4 (empat) komponen kebugaran jasmani yang berkaitan dengan kesehatan beserta masing-masing 1 (satu) contoh bentuk latihannya!",
+      "img": ""
+    }
+  ]
+}

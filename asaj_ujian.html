@@ -999,7 +999,7 @@
         } else {
           const fallbackTitle = `ASAJ ${EXAM_META.mapel} KELAS 9 ${EXAM_META.tahunAjaran}`;
           document.title = fallbackTitle;
-          document.getElementById("exam-header-title").innerHTML = `<i class="fa-solid ${iconClass || 'fa-book-open'}"></i> ${fallbackTitle}`;
+          document.getElementById("exam-header-title").innerHTML = `<i class="fa-solid fa-book-open"></i> ${fallbackTitle}`;
         }
 
         rawQuestionsPG = Array.isArray(loadedData.pg) ? loadedData.pg : [];
@@ -1077,6 +1077,11 @@
       localStorage.setItem(getLocalCompletedKey(studentName, mode), "1");
     }
 
+    function clearLocalCompletedToday(studentName, mode) {
+      if (!studentName) return;
+      localStorage.removeItem(getLocalCompletedKey(studentName, mode));
+    }
+
     function isLocalCompletedToday(studentName, mode) {
       if (!studentName) return false;
       return localStorage.getItem(getLocalCompletedKey(studentName, mode)) === "1";
@@ -1089,7 +1094,7 @@
         const params = new URLSearchParams({
           select: "id,created_at,updated_at",
           tahun_ajaran: `eq.${EXAM_META.tahunAjaran}`,
-          mapel: `eq.${EXAM_META.mapel}`,
+          mapel: `ilike.${EXAM_META.mapel}`,
           nama: `ilike.${studentName.trim()}`
         });
 
@@ -1120,13 +1125,31 @@
       if (!currentStudent) return;
       const nama = currentStudent.nama;
 
-      const pgDone = isLocalCompletedToday(nama, 'pg') || await hasSubmittedTodayInSupabase('pg_submissions', nama);
-      const essayDone = rawQuestionsEssay.length === 0
-        ? false
-        : (isLocalCompletedToday(nama, 'essay') || await hasSubmittedTodayInSupabase('essay_submissions', nama));
+      let pgDone = false;
+      if (isSupabaseConfigured()) {
+        pgDone = await hasSubmittedTodayInSupabase('pg_submissions', nama);
+        if (!pgDone) {
+          clearLocalCompletedToday(nama, 'pg');
+        } else {
+          markLocalCompletedToday(nama, 'pg');
+        }
+      } else {
+        pgDone = isLocalCompletedToday(nama, 'pg');
+      }
 
-      if (pgDone) markLocalCompletedToday(nama, 'pg');
-      if (essayDone) markLocalCompletedToday(nama, 'essay');
+      let essayDone = false;
+      if (rawQuestionsEssay.length > 0) {
+        if (isSupabaseConfigured()) {
+          essayDone = await hasSubmittedTodayInSupabase('essay_submissions', nama);
+          if (!essayDone) {
+            clearLocalCompletedToday(nama, 'essay');
+          } else {
+            markLocalCompletedToday(nama, 'essay');
+          }
+        } else {
+          essayDone = isLocalCompletedToday(nama, 'essay');
+        }
+      }
 
       todayCompletedSections = { pg: pgDone, essay: essayDone };
 
@@ -1324,7 +1347,7 @@
         const params = new URLSearchParams({
           select: "id",
           tahun_ajaran: `eq.${EXAM_META.tahunAjaran}`,
-          mapel: `eq.${EXAM_META.mapel}`,
+          mapel: `ilike.${EXAM_META.mapel}`,
           nama: `ilike.${studentName.trim()}`
         });
 
@@ -1564,8 +1587,13 @@
       if (!currentStudent) return;
 
       const tableName = mode === 'pg' ? 'pg_submissions' : 'essay_submissions';
-      const alreadyDone = isLocalCompletedToday(currentStudent.nama, mode) ||
-                          await hasSubmittedTodayInSupabase(tableName, currentStudent.nama);
+      const alreadyDone = isSupabaseConfigured()
+        ? await hasSubmittedTodayInSupabase(tableName, currentStudent.nama)
+        : isLocalCompletedToday(currentStudent.nama, mode);
+
+      if (!alreadyDone && isSupabaseConfigured()) {
+        clearLocalCompletedToday(currentStudent.nama, mode);
+      }
 
       if (alreadyDone) {
         markLocalCompletedToday(currentStudent.nama, mode);
@@ -1734,7 +1762,6 @@
       }
 
       if (currentMode === 'pg') {
-        // 1. KIRIM PILIHAN GANDA + SKOR KE SUPABASE ("pg_submissions")
         document.getElementById("result-title").innerText = "Pilihan Ganda Selesai!";
         document.getElementById("score-display").innerText = "Sedang mengirim hasil PG ke database...";
         document.getElementById("result-subtitle").innerText = `Mapel: ${EXAM_META.mapel} • Peserta: ${nama} (${kelas})`;
@@ -1804,7 +1831,6 @@
         });
 
       } else {
-        // 2. KIRIM HASIL ESAI KE SUPABASE ("essay_submissions")
         document.getElementById("result-title").innerText = "Esai Berhasil Dikirim!";
         document.getElementById("score-display").innerText = "Mengirim jawaban esai ke database...";
         document.getElementById("result-subtitle").innerText = `Mapel: ${EXAM_META.mapel} • Peserta: ${nama} (${kelas})`;

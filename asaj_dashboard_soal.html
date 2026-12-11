@@ -167,6 +167,14 @@
           <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
           <span>Lihat Hasil ASAJ</span>
         </button>
+        <button 
+          id="tabBtnReset" 
+          onclick="switchTab('reset')" 
+          class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-[#475569] hover:text-[#1e1b4b] hover:bg-white/60"
+        >
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-600"></i>
+          <span>Reset Siswa</span>
+        </button>
       </div>
 
       <!-- Search & Refresh -->
@@ -415,6 +423,126 @@
 
     </section>
 
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: RESET STATUS PENGERJAAN SISWA (PENGAWAS / ADMIN)            -->
+    <!-- ===================================================================== -->
+    <section id="viewReset" class="hidden">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-900 border border-amber-400/50 mb-3">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-700"></i>
+            Panel Pengawas & Admin • Tanpa Perlu HP Siswa
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1e1b4b]">Buka Ulang / Reset Status Ujian Siswa</h2>
+          <p class="text-sm text-[#475569] font-medium mt-1 max-w-2xl">
+            Gunakan menu ini jika ada siswa yang meminta izin mengerjakan ulang ujian hari ini. Pilih mata pelajaran, pilih nama siswa, lalu masukkan <b>Password Admin/Pengawas</b> untuk menghapus riwayat pengerjaan di database Supabase.
+          </p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-amber-950 text-xs font-bold shrink-0">
+          Menghapus data di <code class="font-extrabold">pg_submissions</code> &amp; <code class="font-extrabold">essay_submissions</code>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Form Reset (Kiri) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 border-amber-300/80 h-fit">
+          <h3 class="text-lg font-extrabold text-[#1e1b4b] mb-4 flex items-center gap-2">
+            <i data-lucide="user-cog" class="w-5 h-5 text-amber-600"></i>
+            <span>Form Reset Akses Siswa</span>
+          </h3>
+
+          <div class="space-y-4">
+            <div>
+              <label for="resetSelectMapel" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
+                1. Mata Pelajaran
+              </label>
+              <select id="resetSelectMapel" onchange="onResetFilterChange()" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
+                <option value="">-- Memuat daftar mapel --</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="resetSelectKelas" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
+                2. Filter Kelas (Opsional)
+              </label>
+              <select id="resetSelectKelas" onchange="populateResetStudentDropdown()" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
+                <option value="ALL">Semua Kelas</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="resetSelectStudent" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
+                3. Nama Peserta Ujian
+              </label>
+              <select id="resetSelectStudent" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
+                <option value="">-- Pilih Nama Siswa --</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
+                4. Bagian yang Direset
+              </span>
+              <div class="grid grid-cols-2 gap-2.5">
+                <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-xs font-bold text-[#1e1b4b] cursor-pointer">
+                  <input type="checkbox" id="resetChkPG" checked class="w-4 h-4 accent-violet-600 rounded">
+                  <span>Pilihan Ganda</span>
+                </label>
+                <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-xs font-bold text-[#1e1b4b] cursor-pointer">
+                  <input type="checkbox" id="resetChkEssay" checked class="w-4 h-4 accent-violet-600 rounded">
+                  <span>Soal Esai</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="resetAdminPassword" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
+                5. Password Admin / Pengawas
+              </label>
+              <input type="password" id="resetAdminPassword" placeholder="Masukkan password pengawas" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
+            </div>
+
+            <div id="resetFeedbackBox" class="hidden p-3.5 rounded-2xl text-xs font-bold border"></div>
+
+            <button id="btnSubmitResetSiswa" onclick="submitResetSiswa()" class="w-full py-3 rounded-2xl btn-grad-primary text-sm font-extrabold flex items-center justify-center gap-2">
+              <i data-lucide="unlock" class="w-4 h-4"></i>
+              <span>Reset &amp; Buka Akses Siswa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Riwayat Submit Hari Ini (Kanan) -->
+        <div class="lg:col-span-7 glass-card rounded-3xl overflow-hidden border-indigo-200/80 flex flex-col">
+          <div class="p-5 bg-white/60 border-b border-indigo-200/60 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#1e1b4b]">Riwayat Submit Terdaftar (PG &amp; Esai)</h3>
+              <p id="resetHistorySubtitle" class="text-xs text-[#475569] font-medium">Klik "Pilih" pada baris siswa untuk mengisi form reset otomatis.</p>
+            </div>
+            <span id="resetHistoryCount" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-500/15 text-indigo-900 border border-indigo-300/70">0 Data</span>
+          </div>
+
+          <div class="overflow-x-auto max-h-[480px] overflow-y-auto bg-white/45">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-white/90 text-xs uppercase text-[#1e1b4b] font-extrabold sticky top-0 backdrop-blur-md border-b border-indigo-200/80">
+                <tr>
+                  <th class="py-3 px-3.5">Nama Siswa</th>
+                  <th class="py-3 px-3.5">Kelas</th>
+                  <th class="py-3 px-3.5">Mapel</th>
+                  <th class="py-3 px-3.5">Status</th>
+                  <th class="py-3 px-3.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="resetSubmissionsTableBody" class="divide-y divide-indigo-950/10 text-xs sm:text-sm">
+                <tr>
+                  <td colspan="5" class="py-8 text-center text-[#475569] font-medium">Memuat data submission...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -477,37 +605,51 @@
       currentTab = tabName;
       const viewSoal = document.getElementById("viewSoal");
       const viewHasil = document.getElementById("viewHasil");
+      const viewReset = document.getElementById("viewReset");
       const btnSoal = document.getElementById("tabBtnSoal");
       const btnHasil = document.getElementById("tabBtnHasil");
+      const btnReset = document.getElementById("tabBtnReset");
       const searchInput = document.getElementById("searchInput");
+
+      const inactiveBtnClass = "flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-[#475569] hover:text-[#1e1b4b] hover:bg-white/60";
+      const activeBtnClass = "flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all btn-grad-primary";
+
+      viewSoal.classList.add("hidden");
+      viewHasil.classList.add("hidden");
+      viewReset.classList.add("hidden");
+      btnSoal.className = inactiveBtnClass;
+      btnHasil.className = inactiveBtnClass;
+      btnReset.className = inactiveBtnClass;
 
       if (tabName === 'soal') {
         viewSoal.classList.remove("hidden");
-        viewHasil.classList.add("hidden");
-        
-        btnSoal.className = "flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all btn-grad-primary";
-        btnHasil.className = "flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-[#475569] hover:text-[#1e1b4b] hover:bg-white/60";
+        btnSoal.className = activeBtnClass;
         searchInput.placeholder = "Cari mata pelajaran...";
-      } else {
-        viewSoal.classList.add("hidden");
+      } else if (tabName === 'hasil') {
         viewHasil.classList.remove("hidden");
-        
-        btnHasil.className = "flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all btn-grad-primary";
-        btnSoal.className = "flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-[#475569] hover:text-[#1e1b4b] hover:bg-white/60";
+        btnHasil.className = activeBtnClass;
         searchInput.placeholder = "Cari nama siswa...";
 
         if (!hasilLoaded) {
           fetchAllCsvData();
         }
+      } else if (tabName === 'reset') {
+        viewReset.classList.remove("hidden");
+        btnReset.className = activeBtnClass;
+        searchInput.placeholder = "Cari nama siswa di riwayat...";
+        loadResetPanelData();
       }
       searchInput.value = "";
+      lucide.createIcons();
     }
 
     function refreshCurrentView() {
       if (currentTab === 'soal') {
         fetchData();
-      } else {
+      } else if (currentTab === 'hasil') {
         fetchAllCsvData();
+      } else if (currentTab === 'reset') {
+        loadResetPanelData(true);
       }
     }
 
@@ -518,8 +660,10 @@
           item.mapel.toLowerCase().includes(keyword)
         );
         renderCards(filtered);
-      } else if (selectedKelas) {
+      } else if (currentTab === 'hasil' && selectedKelas) {
         renderStudentTables(selectedKelas, selectedFilterMapel, keyword);
+      } else if (currentTab === 'reset') {
+        renderResetSubmissionsTable(keyword);
       }
     });
 
@@ -972,6 +1116,445 @@
       detailEl.classList.remove("hidden");
       lucide.createIcons();
     }
+
+    // =========================================================================
+    // LOGIKA 3: PANEL RESET STATUS UJIAN SISWA OLEH PENGAWAS / ADMIN
+    // =========================================================================
+    const RESET_ADMIN_PASSWORD = "nedacitra@8";
+    const STUDENT_ROSTER_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiBoscZiWFFoeyHvODjEf9JftdQYk0AyJe4Wie5n16n_Ms_T39B__iIPJkuS6obx6ubZdtUNLCcJ4T/pub?gid=850603046&single=true&output=csv";
+
+    let rosterStudentsCache = [];
+    let rawPgSubmissionsCache = [];
+    let rawEssaySubmissionsCache = [];
+    let combinedResetRows = [];
+    let resetPanelInitialized = false;
+
+    function parseSimpleCSV(csvText) {
+      const rows = [];
+      let row = [];
+      let val = "";
+      let inQuotes = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+        if (ch === '"') {
+          if (inQuotes && next === '"') { val += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === ',' && !inQuotes) {
+          row.push(val.trim()); val = "";
+        } else if ((ch === '\r' || ch === '\n') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(val.trim());
+          if (row.some(c => c !== "")) rows.push(row);
+          row = []; val = "";
+        } else {
+          val += ch;
+        }
+      }
+      if (val !== "" || row.length > 0) {
+        row.push(val.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loadRosterStudentsIfNeeded() {
+      if (rosterStudentsCache.length > 0) return rosterStudentsCache;
+      try {
+        const res = await fetch(STUDENT_ROSTER_CSV_URL);
+        if (!res.ok) return [];
+        const text = await res.text();
+        const rows = parseSimpleCSV(text);
+        if (rows.length < 2) return [];
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        const idxNama = headers.indexOf("nama") !== -1 ? headers.indexOf("nama") : 3;
+        const idxKelas = headers.indexOf("kelas") !== -1 ? headers.indexOf("kelas") : 4;
+        const idxNo = headers.indexOf("no_peserta") !== -1 ? headers.indexOf("no_peserta") : 1;
+
+        const list = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const nama = (r[idxNama] || "").trim();
+          const kelas = (r[idxKelas] || "").trim().toUpperCase();
+          const noPeserta = (r[idxNo] || "").trim();
+          if (nama) {
+            list.push({ nama, kelas, no_peserta: noPeserta });
+          }
+        }
+        rosterStudentsCache = list;
+        return list;
+      } catch (err) {
+        console.warn("Gagal memuat daftar siswa CSV:", err);
+        return [];
+      }
+    }
+
+    function populateMapelAndClassOptions() {
+      const mapelSelect = document.getElementById("resetSelectMapel");
+      const kelasSelect = document.getElementById("resetSelectKelas");
+      const prevMapel = mapelSelect.value;
+
+      const mapelSet = new Set();
+      (allMapelData || []).forEach(m => {
+        if (m && m.mapel) mapelSet.add(String(m.mapel).trim().toUpperCase());
+      });
+      rawPgSubmissionsCache.forEach(r => {
+        if (r && r.mapel) mapelSet.add(String(r.mapel).trim().toUpperCase());
+      });
+      rawEssaySubmissionsCache.forEach(r => {
+        if (r && r.mapel) mapelSet.add(String(r.mapel).trim().toUpperCase());
+      });
+
+      const sortedMapels = Array.from(mapelSet).sort();
+      mapelSelect.innerHTML = '<option value="">-- Pilih Mata Pelajaran --</option>';
+      sortedMapels.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        if (prevMapel && prevMapel === m) opt.selected = true;
+        mapelSelect.appendChild(opt);
+      });
+
+      const kelasSet = new Set();
+      rosterStudentsCache.forEach(s => { if (s.kelas) kelasSet.add(s.kelas); });
+      combinedResetRows.forEach(r => { if (r.kelas) kelasSet.add(r.kelas); });
+
+      const sortedKelas = Array.from(kelasSet).sort((a, b) =>
+        a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+      );
+      kelasSelect.innerHTML = '<option value="ALL">Semua Kelas</option>';
+      sortedKelas.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = k;
+        kelasSelect.appendChild(opt);
+      });
+
+      populateResetStudentDropdown();
+    }
+
+    function populateResetStudentDropdown() {
+      const selectedKelas = document.getElementById("resetSelectKelas").value;
+      const studentSelect = document.getElementById("resetSelectStudent");
+      const prevStudent = studentSelect.value;
+
+      const mapByName = new Map();
+      rosterStudentsCache.forEach(s => {
+        if (!selectedKelas || selectedKelas === "ALL" || s.kelas === selectedKelas) {
+          mapByName.set(s.nama.toLowerCase(), s);
+        }
+      });
+      combinedResetRows.forEach(r => {
+        if (!selectedKelas || selectedKelas === "ALL" || r.kelas === selectedKelas) {
+          if (!mapByName.has(r.nama.toLowerCase())) {
+            mapByName.set(r.nama.toLowerCase(), { nama: r.nama, kelas: r.kelas });
+          }
+        }
+      });
+
+      const list = Array.from(mapByName.values()).sort((a, b) => a.nama.localeCompare(b.nama));
+      studentSelect.innerHTML = '<option value="">-- Pilih Nama Siswa --</option>';
+      list.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.nama;
+        opt.textContent = s.kelas ? `${s.nama} (${s.kelas})` : s.nama;
+        if (prevStudent && prevStudent.toLowerCase() === s.nama.toLowerCase()) {
+          opt.selected = true;
+        }
+        studentSelect.appendChild(opt);
+      });
+    }
+
+    function onResetFilterChange() {
+      populateResetStudentDropdown();
+    }
+
+    async function loadResetPanelData(forceRefresh = false) {
+      const refreshIcon = document.getElementById("refreshIcon");
+      if (refreshIcon) refreshIcon.classList.add("animate-spin");
+
+      try {
+        if (forceRefresh || !resetPanelInitialized) {
+          await loadRosterStudentsIfNeeded();
+        }
+
+        const [pgRes, essayRes] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/pg_submissions?select=*`, { headers: getSupabaseHeaders() }),
+          fetch(`${SUPABASE_URL}/rest/v1/essay_submissions?select=*`, { headers: getSupabaseHeaders() })
+        ]);
+
+        rawPgSubmissionsCache = pgRes.ok ? await pgRes.json() : [];
+        rawEssaySubmissionsCache = essayRes.ok ? await essayRes.json() : [];
+
+        const entryMap = new Map();
+
+        (Array.isArray(rawPgSubmissionsCache) ? rawPgSubmissionsCache : []).forEach(pg => {
+          const nama = String(pg.nama || "").trim();
+          const kelas = String(pg.kelas || "").trim().toUpperCase();
+          const mapel = String(pg.mapel || "").trim().toUpperCase();
+          const tahunAjaran = String(pg.tahun_ajaran || "2026/2027").trim();
+          if (!nama || !mapel) return;
+
+          const key = `${tahunAjaran}|${mapel}|${nama.toLowerCase()}`;
+          if (!entryMap.has(key)) {
+            entryMap.set(key, {
+              tahun_ajaran: tahunAjaran,
+              mapel,
+              nama,
+              kelas,
+              hasPG: true,
+              hasEssay: false,
+              skorPG: pg.skor
+            });
+          } else {
+            const cur = entryMap.get(key);
+            cur.hasPG = true;
+            cur.skorPG = pg.skor;
+            if (!cur.kelas && kelas) cur.kelas = kelas;
+          }
+        });
+
+        (Array.isArray(rawEssaySubmissionsCache) ? rawEssaySubmissionsCache : []).forEach(es => {
+          const nama = String(es.nama || "").trim();
+          const kelas = String(es.kelas || "").trim().toUpperCase();
+          const mapel = String(es.mapel || "").trim().toUpperCase();
+          const tahunAjaran = String(es.tahun_ajaran || "2026/2027").trim();
+          if (!nama || !mapel) return;
+
+          const key = `${tahunAjaran}|${mapel}|${nama.toLowerCase()}`;
+          if (!entryMap.has(key)) {
+            entryMap.set(key, {
+              tahun_ajaran: tahunAjaran,
+              mapel,
+              nama,
+              kelas,
+              hasPG: false,
+              hasEssay: true,
+              skorPG: null
+            });
+          } else {
+            const cur = entryMap.get(key);
+            cur.hasEssay = true;
+            if (!cur.kelas && kelas) cur.kelas = kelas;
+          }
+        });
+
+        combinedResetRows = Array.from(entryMap.values()).sort((a, b) =>
+          a.kelas.localeCompare(b.kelas) || a.nama.localeCompare(b.nama) || a.mapel.localeCompare(b.mapel)
+        );
+
+        populateMapelAndClassOptions();
+        renderResetSubmissionsTable(document.getElementById("searchInput").value.toLowerCase().trim());
+        resetPanelInitialized = true;
+      } catch (err) {
+        console.error("Gagal memuat panel reset:", err);
+        showResetFeedback(`Gagal memuat data submission: ${err.message}`, "error");
+      } finally {
+        if (refreshIcon) refreshIcon.classList.remove("animate-spin");
+      }
+    }
+
+    function renderResetSubmissionsTable(keyword = "") {
+      const tbody = document.getElementById("resetSubmissionsTableBody");
+      const countBadge = document.getElementById("resetHistoryCount");
+      const selectedMapel = document.getElementById("resetSelectMapel").value;
+
+      let rows = [...combinedResetRows];
+      if (selectedMapel) {
+        rows = rows.filter(r => r.mapel === selectedMapel);
+      }
+      if (keyword) {
+        rows = rows.filter(r =>
+          r.nama.toLowerCase().includes(keyword) ||
+          r.kelas.toLowerCase().includes(keyword) ||
+          r.mapel.toLowerCase().includes(keyword)
+        );
+      }
+
+      countBadge.textContent = `${rows.length} Data`;
+      tbody.innerHTML = "";
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-[#475569] font-medium">Tidak ada riwayat submit yang cocok.</td></tr>`;
+        return;
+      }
+
+      rows.forEach(item => {
+        const badges = [];
+        if (item.hasPG) {
+          badges.push(`<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-900 border border-emerald-400/60 text-[11px] font-bold">PG${item.skorPG !== undefined && item.skorPG !== null ? ` (${item.skorPG})` : ""}</span>`);
+        }
+        if (item.hasEssay) {
+          badges.push(`<span class="px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-900 border border-violet-400/60 text-[11px] font-bold">Esai</span>`);
+        }
+
+        const safeName = item.nama.replace(/'/g, "\'");
+        const safeMapel = item.mapel.replace(/'/g, "\'");
+        const safeKelas = item.kelas.replace(/'/g, "\'");
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-white/75 transition">
+            <td class="py-3 px-3.5 font-bold text-[#1e1b4b]">${item.nama}</td>
+            <td class="py-3 px-3.5 font-semibold text-[#475569]">${item.kelas || "-"}</td>
+            <td class="py-3 px-3.5 font-bold text-violet-800">${item.mapel}</td>
+            <td class="py-3 px-3.5"><div class="flex flex-wrap gap-1">${badges.join(" ")}</div></td>
+            <td class="py-3 px-3.5 text-right">
+              <button onclick="prefillResetForm('${safeName}', '${safeMapel}', '${safeKelas}')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 border border-amber-400/70 text-xs font-extrabold transition">
+                Pilih
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function prefillResetForm(nama, mapel, kelas) {
+      const mapelSelect = document.getElementById("resetSelectMapel");
+      const kelasSelect = document.getElementById("resetSelectKelas");
+      const studentSelect = document.getElementById("resetSelectStudent");
+
+      if (mapel) {
+        const exists = Array.from(mapelSelect.options).some(o => o.value === mapel);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = mapel;
+          opt.textContent = mapel;
+          mapelSelect.appendChild(opt);
+        }
+        mapelSelect.value = mapel;
+      }
+
+      if (kelas) {
+        const hasKelas = Array.from(kelasSelect.options).some(o => o.value === kelas);
+        kelasSelect.value = hasKelas ? kelas : "ALL";
+      } else {
+        kelasSelect.value = "ALL";
+      }
+
+      populateResetStudentDropdown();
+      const hasStudent = Array.from(studentSelect.options).some(o => o.value.toLowerCase() === nama.toLowerCase());
+      if (!hasStudent) {
+        const opt = document.createElement("option");
+        opt.value = nama;
+        opt.textContent = kelas ? `${nama} (${kelas})` : nama;
+        studentSelect.appendChild(opt);
+      }
+      studentSelect.value = nama;
+
+      hideResetFeedback();
+      document.getElementById("resetAdminPassword").focus();
+    }
+
+    function showResetFeedback(message, type = "info") {
+      const box = document.getElementById("resetFeedbackBox");
+      box.classList.remove("hidden", "bg-emerald-500/15", "text-emerald-950", "border-emerald-400/60", "bg-rose-500/15", "text-rose-950", "border-rose-400/60", "bg-amber-500/15", "text-amber-950", "border-amber-400/60");
+      if (type === "success") {
+        box.classList.add("bg-emerald-500/15", "text-emerald-950", "border-emerald-400/60");
+      } else if (type === "error") {
+        box.classList.add("bg-rose-500/15", "text-rose-950", "border-rose-400/60");
+      } else {
+        box.classList.add("bg-amber-500/15", "text-amber-950", "border-amber-400/60");
+      }
+      box.textContent = message;
+    }
+
+    function hideResetFeedback() {
+      const box = document.getElementById("resetFeedbackBox");
+      box.classList.add("hidden");
+      box.textContent = "";
+    }
+
+    async function deleteStudentSubmissionInSupabase(tableName, mapel, studentName) {
+      const params = new URLSearchParams({
+        mapel: `eq.${mapel.trim().toUpperCase()}`,
+        nama: `ilike.${studentName.trim()}`
+      });
+      const url = `${SUPABASE_URL}/rest/v1/${tableName}?${params.toString()}`;
+      const res = await fetch(url, {
+        method: "DELETE",
+        headers: {
+          ...getSupabaseHeaders(),
+          "Prefer": "return=minimal"
+        }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`${tableName} (${res.status}): ${errText || "Gagal menghapus"}`);
+      }
+    }
+
+    async function submitResetSiswa() {
+      const mapel = document.getElementById("resetSelectMapel").value.trim().toUpperCase();
+      const studentName = document.getElementById("resetSelectStudent").value.trim();
+      const resetPG = document.getElementById("resetChkPG").checked;
+      const resetEssay = document.getElementById("resetChkEssay").checked;
+      const adminPass = document.getElementById("resetAdminPassword").value.trim();
+
+      if (!mapel) {
+        showResetFeedback("Silakan pilih mata pelajaran terlebih dahulu.", "error");
+        return;
+      }
+      if (!studentName) {
+        showResetFeedback("Silakan pilih nama siswa yang akan direset.", "error");
+        return;
+      }
+      if (!resetPG && !resetEssay) {
+        showResetFeedback("Centang minimal satu bagian (Pilihan Ganda atau Soal Esai).", "error");
+        return;
+      }
+      if (adminPass !== RESET_ADMIN_PASSWORD) {
+        showResetFeedback("Password Admin / Pengawas salah.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnSubmitResetSiswa");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> <span>Mereset status...</span>`;
+      hideResetFeedback();
+
+      try {
+        const tasks = [];
+        const parts = [];
+        if (resetPG) {
+          tasks.push(deleteStudentSubmissionInSupabase("pg_submissions", mapel, studentName));
+          parts.push("Pilihan Ganda");
+        }
+        if (resetEssay) {
+          tasks.push(deleteStudentSubmissionInSupabase("essay_submissions", mapel, studentName));
+          parts.push("Soal Esai");
+        }
+
+        await Promise.all(tasks);
+
+        // Bersihkan juga key lokal jika browser yang sama pernah dipakai
+        const wibDateStr = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
+        }).format(new Date());
+        ["pg", "essay"].forEach(mode => {
+          const prefix = `asaj_done_${wibDateStr}_`;
+          const suffix = `_${mode}_${studentName.toLowerCase()}`;
+          Object.keys(localStorage).forEach(k => {
+            if (k.startsWith(prefix) && k.endsWith(suffix) && k.includes(`_${mapel}_`)) {
+              localStorage.removeItem(k);
+            }
+          });
+        });
+
+        hasilLoaded = false;
+        document.getElementById("resetAdminPassword").value = "";
+        showResetFeedback(`Berhasil mereset ${parts.join(" & ")} mapel ${mapel} untuk "${studentName}". Siswa kini dapat mengerjakan ulang.`, "success");
+        await loadResetPanelData(false);
+      } catch (err) {
+        console.error("Gagal reset status siswa:", err);
+        showResetFeedback(`Gagal mereset di Supabase: ${err.message}. Pastikan policy DELETE sudah aktif di Supabase.`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        lucide.createIcons();
+      }
+    }
+
   </script>
 </body>
 </html>
