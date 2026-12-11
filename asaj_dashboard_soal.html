@@ -40,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Animated Blobs */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
@@ -149,9 +148,10 @@
         </div>
       </div>
 
-      <!-- Navigasi Tab Utama (Portal Soal vs Lihat Hasil) -->
+      <!-- Navigasi Tab Utama -->
       <div class="flex items-center bg-white/80 p-1.5 rounded-2xl border border-indigo-200/80 w-full md:w-auto justify-center shadow-inner">
         <button 
+          type="button"
           id="tabBtnSoal" 
           onclick="switchTab('soal')" 
           class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all btn-grad-primary"
@@ -160,6 +160,7 @@
           <span>Portal Soal</span>
         </button>
         <button 
+          type="button"
           id="tabBtnHasil" 
           onclick="switchTab('hasil')" 
           class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-[#475569] hover:text-[#1e1b4b] hover:bg-white/60"
@@ -168,6 +169,7 @@
           <span>Lihat Hasil ASAJ</span>
         </button>
         <button 
+          type="button"
           id="tabBtnReset" 
           onclick="switchTab('reset')" 
           class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-[#475569] hover:text-[#1e1b4b] hover:bg-white/60"
@@ -189,6 +191,7 @@
           />
         </div>
         <button 
+          type="button"
           onclick="refreshCurrentView()" 
           title="Muat Ulang Data"
           class="p-2.5 rounded-2xl bg-white/90 hover:bg-white border border-indigo-200/90 text-violet-700 transition active:scale-95 shadow-sm shrink-0"
@@ -202,9 +205,7 @@
   <!-- Main Content -->
   <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 relative z-10">
     
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: PORTAL SOAL (DARI SHEET link_soal)                           -->
-    <!-- ===================================================================== -->
+    <!-- VIEW 1: PORTAL SOAL -->
     <section id="viewSoal">
       <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
         <div class="relative z-10">
@@ -213,7 +214,7 @@
             Dashboard ASAJ • Aktif & Terkoneksi
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1e1b4b]">Pilih Mata Pelajaran ASAJ</h2>
-          <p class="text-sm text-[#475569] font-medium mt-1 max-w-xl">Klik kartu mata pelajaran yang berstatus <span class="text-emerald-700 font-bold">Aktif</span> untuk memunculkan pilihan kelas. Soal akan terbuka langsung pada halaman ini.</p>
+          <p class="text-sm text-[#475569] font-medium mt-1 max-w-xl">Klik kartu mata pelajaran yang berstatus <span class="text-emerald-700 font-bold">Aktif</span> untuk memunculkan pilihan kelas.</p>
         </div>
         <div class="flex flex-wrap gap-3 text-xs relative z-10">
           <div class="px-4 py-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-900 flex items-center gap-2 font-bold">
@@ -239,11 +240,11 @@
         </div>
         <h3 class="text-xl font-bold text-[#1e1b4b]">Gagal Memuat Data</h3>
         <p id="errorMessage" class="text-sm text-[#475569] mt-2 mb-6">Pastikan URL Web App sudah benar dan memiliki akses publik.</p>
-        <button onclick="fetchData()" class="px-6 py-2.5 rounded-2xl btn-grad-primary text-sm font-bold">Coba Lagi</button>
+        <button type="button" onclick="fetchData()" class="px-6 py-2.5 rounded-2xl btn-grad-primary text-sm font-bold">Coba Lagi</button>
       </div>
 
       <!-- Grid Kartu Mapel -->
-      <div id="mapelGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="mapelGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
       <!-- Empty Search State -->
       <div id="emptyState" class="hidden text-center py-16">
@@ -254,12 +255,8 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: LIHAT HASIL UJIAN (DARI SHEET link_hasil)                    -->
-    <!-- ===================================================================== -->
+    <!-- VIEW 2: LIHAT HASIL UJIAN -->
     <section id="viewHasil" class="hidden">
-      
-      <!-- Banner Hasil -->
       <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
         <div class="relative z-10">
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-900 border border-amber-400/50 mb-3">
@@ -267,40 +264,30 @@
             Rekapitulasi Nilai & Ketuntasan ASAJ (KKM)
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1e1b4b]">Hasil Evaluasi ASAJ Siswa</h2>
-          <p class="text-sm text-[#475569] font-medium mt-1">Pilih kelas terlebih dahulu, lalu pilih mata pelajaran berstatus <span class="text-emerald-700 font-bold">Aktif</span> untuk melihat daftar siswa <span class="text-emerald-700 font-bold">Tuntas</span> dan <span class="text-rose-700 font-bold">Perlu Remedial</span>.</p>
+          <p class="text-sm text-[#475569] font-medium mt-1">Pilih kelas terlebih dahulu, lalu pilih mata pelajaran untuk melihat daftar siswa <span class="text-emerald-700 font-bold">Tuntas</span> dan <span class="text-rose-700 font-bold">Perlu Remedial</span>.</p>
         </div>
 
-        <!-- Info KKM per Jenjang -->
         <div class="flex flex-wrap gap-2.5 text-xs relative z-10">
-          <div class="px-3.5 py-2 rounded-2xl bg-sky-500/15 border border-sky-400/50 text-sky-950 font-bold">
-            Kelas 7 &bull; KKM 70
-          </div>
-          <div class="px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-amber-950 font-bold">
-            Kelas 8 &bull; KKM 75
-          </div>
-          <div class="px-3.5 py-2 rounded-2xl bg-pink-500/15 border border-pink-400/50 text-pink-950 font-bold">
-            Kelas 9 &bull; KKM 78
-          </div>
+          <div class="px-3.5 py-2 rounded-2xl bg-sky-500/15 border border-sky-400/50 text-sky-950 font-bold">Kelas 7 &bull; KKM 70</div>
+          <div class="px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-amber-950 font-bold">Kelas 8 &bull; KKM 75</div>
+          <div class="px-3.5 py-2 rounded-2xl bg-pink-500/15 border border-pink-400/50 text-pink-950 font-bold">Kelas 9 &bull; KKM 78</div>
         </div>
       </div>
 
-      <!-- Loading State Hasil CSV -->
       <div id="hasilLoading" class="glass-card rounded-3xl p-10 text-center">
         <div class="w-12 h-12 border-4 border-violet-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-        <p id="hasilLoadingTitle" class="text-base font-bold text-[#1e1b4b]">Mengambil Daftar Link CSV dari Sheet link_hasil...</p>
-        <p id="hasilLoadingDesc" class="text-xs text-[#475569] mt-1">Memeriksa status Aktif dan Tidak Aktif per mapel.</p>
+        <p id="hasilLoadingTitle" class="text-base font-bold text-[#1e1b4b]">Mengambil Data Hasil ASAJ...</p>
+        <p id="hasilLoadingDesc" class="text-xs text-[#475569] mt-1">Memuat rekap nilai siswa.</p>
       </div>
 
-      <!-- Error / Empty State Hasil CSV -->
       <div id="hasilEmptyOrError" class="hidden glass-card rounded-3xl p-8 text-center max-w-lg mx-auto">
         <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-800 border border-amber-400/50 flex items-center justify-center mx-auto mb-4">
           <i data-lucide="info" class="w-7 h-7"></i>
         </div>
         <h3 id="hasilEmptyTitle" class="text-lg font-bold text-[#1e1b4b]">Hasil ASAJ Tidak Ditampilkan</h3>
-        <p id="hasilEmptyDesc" class="text-xs text-[#475569] mt-2">Tidak ada link CSV yang berstatus Aktif pada sheet link_hasil.</p>
+        <p id="hasilEmptyDesc" class="text-xs text-[#475569] mt-2">Belum ada data nilai yang tersedia.</p>
       </div>
 
-      <!-- Container Pilihan Kelas -->
       <div id="hasilClassSelector" class="hidden mb-6">
         <div class="flex items-center justify-between mb-3.5">
           <h3 class="text-base sm:text-lg font-extrabold text-[#1e1b4b] flex items-center gap-2">
@@ -309,11 +296,9 @@
           </h3>
           <span id="totalKelasBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-white/85 text-[#475569] border border-indigo-200/80">0 Kelas</span>
         </div>
-        
         <div id="hasilKelasButtons" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5"></div>
       </div>
 
-      <!-- Container Filter Mata Pelajaran -->
       <div id="hasilMapelSelector" class="hidden mb-8 glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm sm:text-base font-extrabold text-[#1e1b4b] flex items-center gap-2">
@@ -324,10 +309,7 @@
         <div id="hasilMapelButtons" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Container Hasil Per Kelas (Terpisah Tuntas vs Remedial) -->
       <div id="hasilDetailContainer" class="hidden space-y-6">
-        
-        <!-- Header Kelas & Mapel Terpilih + Statistik -->
         <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-violet-300/80">
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-2xl btn-grad-primary flex items-center justify-center font-black text-xl shrink-0">
@@ -355,10 +337,7 @@
           </div>
         </div>
 
-        <!-- Dua Kolom Terpisah: Tuntas & Remedial -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          
-          <!-- KOLOM 1: SISWA TUNTAS -->
           <div class="glass-card rounded-3xl overflow-hidden border-emerald-400/60 flex flex-col">
             <div class="p-5 bg-emerald-500/15 border-b border-emerald-400/40 flex items-center justify-between">
               <div class="flex items-center gap-3">
@@ -372,7 +351,6 @@
               </div>
               <span id="badgeTuntas" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600/15 text-emerald-900 border border-emerald-500/40">0 Siswa</span>
             </div>
-            
             <div class="overflow-x-auto max-h-[480px] overflow-y-auto bg-white/45">
               <table class="w-full text-left border-collapse">
                 <thead class="bg-white/90 text-xs uppercase text-emerald-950 font-extrabold sticky top-0 backdrop-blur-md border-b border-emerald-200/80">
@@ -388,7 +366,6 @@
             </div>
           </div>
 
-          <!-- KOLOM 2: SISWA REMEDIAL -->
           <div class="glass-card rounded-3xl overflow-hidden border-rose-400/60 flex flex-col">
             <div class="p-5 bg-rose-500/15 border-b border-rose-400/40 flex items-center justify-between">
               <div class="flex items-center gap-3">
@@ -402,7 +379,6 @@
               </div>
               <span id="badgeRemedial" class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-600/15 text-rose-900 border border-rose-500/40">0 Siswa</span>
             </div>
-            
             <div class="overflow-x-auto max-h-[480px] overflow-y-auto bg-white/45">
               <table class="w-full text-left border-collapse">
                 <thead class="bg-white/90 text-xs uppercase text-rose-950 font-extrabold sticky top-0 backdrop-blur-md border-b border-rose-200/80">
@@ -417,25 +393,21 @@
               </table>
             </div>
           </div>
-
         </div>
       </div>
-
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 3: RESET STATUS PENGERJAAN SISWA (PENGAWAS / ADMIN)            -->
-    <!-- ===================================================================== -->
+    <!-- VIEW 3: RESET STATUS PENGERJAAN SISWA -->
     <section id="viewReset" class="hidden">
       <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
         <div class="relative z-10">
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-900 border border-amber-400/50 mb-3">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-700"></i>
-            Panel Pengawas & Admin • Tanpa Perlu HP Siswa
+            Panel Pengawas & Admin
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1e1b4b]">Buka Ulang / Reset Status Ujian Siswa</h2>
           <p class="text-sm text-[#475569] font-medium mt-1 max-w-2xl">
-            Gunakan menu ini jika ada siswa yang meminta izin mengerjakan ulang ujian hari ini. Pilih mata pelajaran, pilih nama siswa, lalu masukkan <b>Password Admin/Pengawas</b> untuk menghapus riwayat pengerjaan di database Supabase.
+            Pilih mata pelajaran, pilih nama siswa, lalu masukkan <b>Password Admin/Pengawas</b> untuk mereset status pengerjaan.
           </p>
         </div>
         <div class="px-4 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-amber-950 text-xs font-bold shrink-0">
@@ -444,7 +416,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Form Reset (Kiri) -->
         <div class="lg:col-span-5 glass-card rounded-3xl p-6 border-amber-300/80 h-fit">
           <h3 class="text-lg font-extrabold text-[#1e1b4b] mb-4 flex items-center gap-2">
             <i data-lucide="user-cog" class="w-5 h-5 text-amber-600"></i>
@@ -453,36 +424,28 @@
 
           <div class="space-y-4">
             <div>
-              <label for="resetSelectMapel" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
-                1. Mata Pelajaran
-              </label>
+              <label for="resetSelectMapel" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">1. Mata Pelajaran</label>
               <select id="resetSelectMapel" onchange="onResetFilterChange()" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
                 <option value="">-- Memuat daftar mapel --</option>
               </select>
             </div>
 
             <div>
-              <label for="resetSelectKelas" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
-                2. Filter Kelas (Opsional)
-              </label>
+              <label for="resetSelectKelas" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">2. Filter Kelas (Opsional)</label>
               <select id="resetSelectKelas" onchange="populateResetStudentDropdown()" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
                 <option value="ALL">Semua Kelas</option>
               </select>
             </div>
 
             <div>
-              <label for="resetSelectStudent" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
-                3. Nama Peserta Ujian
-              </label>
+              <label for="resetSelectStudent" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">3. Nama Peserta Ujian</label>
               <select id="resetSelectStudent" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
                 <option value="">-- Pilih Nama Siswa --</option>
               </select>
             </div>
 
             <div>
-              <span class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
-                4. Bagian yang Direset
-              </span>
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">4. Bagian yang Direset</span>
               <div class="grid grid-cols-2 gap-2.5">
                 <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-xs font-bold text-[#1e1b4b] cursor-pointer">
                   <input type="checkbox" id="resetChkPG" checked class="w-4 h-4 accent-violet-600 rounded">
@@ -496,22 +459,19 @@
             </div>
 
             <div>
-              <label for="resetAdminPassword" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">
-                5. Password Admin / Pengawas
-              </label>
+              <label for="resetAdminPassword" class="block text-xs font-extrabold uppercase tracking-wider text-[#475569] mb-1.5">5. Password Admin / Pengawas</label>
               <input type="password" id="resetAdminPassword" placeholder="Masukkan password pengawas" class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-indigo-200 text-sm font-bold text-[#1e1b4b] focus:outline-none focus:border-violet-500">
             </div>
 
             <div id="resetFeedbackBox" class="hidden p-3.5 rounded-2xl text-xs font-bold border"></div>
 
-            <button id="btnSubmitResetSiswa" onclick="submitResetSiswa()" class="w-full py-3 rounded-2xl btn-grad-primary text-sm font-extrabold flex items-center justify-center gap-2">
+            <button type="button" id="btnSubmitResetSiswa" onclick="submitResetSiswa()" class="w-full py-3 rounded-2xl btn-grad-primary text-sm font-extrabold flex items-center justify-center gap-2">
               <i data-lucide="unlock" class="w-4 h-4"></i>
               <span>Reset &amp; Buka Akses Siswa</span>
             </button>
           </div>
         </div>
 
-        <!-- Daftar Riwayat Submit Hari Ini (Kanan) -->
         <div class="lg:col-span-7 glass-card rounded-3xl overflow-hidden border-indigo-200/80 flex flex-col">
           <div class="p-5 bg-white/60 border-b border-indigo-200/60 flex items-center justify-between gap-3">
             <div>
@@ -542,7 +502,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- Footer -->
@@ -550,11 +509,10 @@
     <p>&copy; 2026 Portal ASAJ • Dikembangkan oleh <span class="text-[#1e1b4b] font-bold underline decoration-pink-500 decoration-2 underline-offset-4">Algian Manggara, S.Agr</span></p>
   </footer>
 
-  <!-- Modal Popup Pemilihan Kelas (Untuk Portal Soal) -->
+  <!-- Modal Popup Pemilihan Kelas -->
   <div id="kelasModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1e1b4b]/50 backdrop-blur-md">
     <div class="bg-white/95 backdrop-blur-xl border-2 border-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl modal-enter relative text-[#1e1b4b]">
-      
-      <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-2xl bg-indigo-50 hover:bg-pink-50 border border-indigo-200/70 flex items-center justify-center text-[#1e1b4b] hover:text-pink-600 transition active:scale-95">
+      <button type="button" onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-2xl bg-indigo-50 hover:bg-pink-50 border border-indigo-200/70 flex items-center justify-center text-[#1e1b4b] hover:text-pink-600 transition active:scale-95">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
@@ -569,13 +527,13 @@
       </div>
 
       <p class="text-xs text-[#475569] font-medium mb-5 bg-indigo-50/80 p-3.5 rounded-2xl border border-indigo-200/60">
-        Klik tombol kelas di bawah ini. Halaman soal ASAJ akan langsung terbuka pada tab ini.
+        Klik tombol kelas di bawah ini untuk membuka halaman soal pada tab baru.
       </p>
 
       <div id="modalKelasList" class="grid grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1"></div>
 
       <div class="mt-6 pt-4 border-t border-indigo-100 flex justify-end">
-        <button onclick="closeModal()" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#1e1b4b] transition">
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#1e1b4b] transition">
           Tutup
         </button>
       </div>
@@ -583,9 +541,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. SATU URL WEB APP (/exec) UNTUK 2 SHEET ("link_soal" & "link_hasil")
-    // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbylw8KKl44G_3I6ABurorbB9CUksdqLSWaHG4uNCac_GQWo5Rpfp72MNRVE7Q3aT5Lq/exec";
 
     let currentTab = 'soal';
@@ -621,15 +576,17 @@
       btnHasil.className = inactiveBtnClass;
       btnReset.className = inactiveBtnClass;
 
+      searchInput.value = "";
+
       if (tabName === 'soal') {
         viewSoal.classList.remove("hidden");
         btnSoal.className = activeBtnClass;
         searchInput.placeholder = "Cari mata pelajaran...";
+        renderCards(allMapelData);
       } else if (tabName === 'hasil') {
         viewHasil.classList.remove("hidden");
         btnHasil.className = activeBtnClass;
         searchInput.placeholder = "Cari nama siswa...";
-
         if (!hasilLoaded) {
           fetchAllCsvData();
         }
@@ -639,7 +596,6 @@
         searchInput.placeholder = "Cari nama siswa di riwayat...";
         loadResetPanelData();
       }
-      searchInput.value = "";
       lucide.createIcons();
     }
 
@@ -656,8 +612,8 @@
     document.getElementById("searchInput").addEventListener("input", (e) => {
       const keyword = e.target.value.toLowerCase().trim();
       if (currentTab === 'soal') {
-        const filtered = allMapelData.filter(item => 
-          item.mapel.toLowerCase().includes(keyword)
+        const filtered = allMapelData.filter(item =>
+          String(item.mapel || "").toLowerCase().includes(keyword)
         );
         renderCards(filtered);
       } else if (currentTab === 'hasil' && selectedKelas) {
@@ -667,9 +623,67 @@
       }
     });
 
-    // =========================================================================
-    // LOGIKA 1: FETCH & RENDER PORTAL SOAL (?type=soal -> sheet "link_soal")
-    // =========================================================================
+    function normalizeActiveStatus(val) {
+      if (val === true) return true;
+      if (typeof val === "number") return val === 1;
+      const s = String(val ?? "").trim().toLowerCase();
+      return ["aktif", "active", "true", "ya", "yes", "1", "buka", "open"].includes(s);
+    }
+
+    function normalizeUrl(rawUrl) {
+      const u = String(rawUrl || "").trim();
+      if (!u || u === "#") return "";
+      if (/^https?:\/\//i.test(u)) return u;
+      if (u.includes(".")) return "https://" + u;
+      return u;
+    }
+
+    function normalizeSoalPayload(rawData) {
+      if (!Array.isArray(rawData) || rawData.length === 0) return [];
+
+      if (rawData[0] && Array.isArray(rawData[0].daftarKelas)) {
+        return rawData.map(item => {
+          const daftarKelas = (item.daftarKelas || []).map(k => {
+            const cleanLink = normalizeUrl(k.link);
+            const aktif = normalizeActiveStatus(k.aktif ?? k.status) && Boolean(cleanLink);
+            return {
+              kelas: String(k.kelas ?? "-").trim(),
+              aktif,
+              link: aktif ? cleanLink : ""
+            };
+          });
+          return {
+            mapel: String(item.mapel ?? "").trim(),
+            daftarKelas,
+            hasActiveClass: daftarKelas.some(k => k.aktif)
+          };
+        }).filter(m => m.mapel);
+      }
+
+      const grouped = new Map();
+      rawData.forEach(row => {
+        const mapel = String(row.Mapel ?? row.mapel ?? "").trim();
+        const kelas = String(row.Kelas ?? row.kelas ?? "-").trim();
+        const cleanLink = normalizeUrl(row.Link ?? row.link);
+        const aktif = normalizeActiveStatus(row.Status ?? row.status ?? row.aktif) && Boolean(cleanLink);
+
+        if (!mapel) return;
+        const key = mapel.toUpperCase();
+        if (!grouped.has(key)) {
+          grouped.set(key, { mapel, daftarKelas: [], hasActiveClass: false });
+        }
+        const entry = grouped.get(key);
+        entry.daftarKelas.push({
+          kelas,
+          aktif,
+          link: aktif ? cleanLink : ""
+        });
+        if (aktif) entry.hasActiveClass = true;
+      });
+
+      return Array.from(grouped.values());
+    }
+
     async function fetchData() {
       const loadingEl = document.getElementById("loadingState");
       const gridEl = document.getElementById("mapelGrid");
@@ -684,17 +698,21 @@
       refreshIcon.classList.add("animate-spin");
 
       try {
-        const response = await fetch(`${API_URL}?type=soal`);
+        const response = await fetch(`${API_URL}?type=soal`, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} saat memuat data dari Apps Script.`);
+        }
         const result = await response.json();
 
-        if (result.status !== "success") {
+        if (result.status && result.status !== "success") {
           throw new Error(result.message || "Terjadi kesalahan pada server Apps Script.");
         }
 
-        allMapelData = result.data || [];
+        const sourceData = Array.isArray(result) ? result : (result.data || []);
+        allMapelData = normalizeSoalPayload(sourceData);
+
         loadingEl.classList.add("hidden");
         renderCards(allMapelData);
-
       } catch (err) {
         loadingEl.classList.add("hidden");
         errorEl.classList.remove("hidden");
@@ -709,7 +727,7 @@
       const emptyEl = document.getElementById("emptyState");
       gridEl.innerHTML = "";
 
-      if (dataList.length === 0) {
+      if (!Array.isArray(dataList) || dataList.length === 0) {
         gridEl.classList.add("hidden");
         emptyEl.classList.remove("hidden");
         return;
@@ -718,13 +736,14 @@
       emptyEl.classList.add("hidden");
       gridEl.classList.remove("hidden");
 
-      dataList.forEach((item) => {
-        const isActive = item.hasActiveClass;
-        const activeCount = item.daftarKelas.filter(k => k.aktif).length;
-        const totalCount = item.daftarKelas.length;
+      dataList.forEach(item => {
+        const daftar = Array.isArray(item.daftarKelas) ? item.daftarKelas : [];
+        const activeCount = daftar.filter(k => k.aktif && k.link).length;
+        const totalCount = daftar.length;
+        const isActive = activeCount > 0;
 
         const card = document.createElement("div");
-        
+
         if (isActive) {
           card.className = "glass-card glass-card-active rounded-3xl p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between group relative overflow-hidden";
           card.onclick = () => openModal(item);
@@ -785,17 +804,28 @@
       titleEl.textContent = mapelObj.mapel;
       listEl.innerHTML = "";
 
-      mapelObj.daftarKelas.forEach(k => {
-        if (k.aktif && k.link) {
+      const daftar = Array.isArray(mapelObj.daftarKelas) ? mapelObj.daftarKelas : [];
+
+      if (daftar.length === 0) {
+        listEl.innerHTML = `<p class="col-span-2 text-xs text-[#475569] text-center py-4">Belum ada data kelas untuk mapel ini.</p>`;
+      }
+
+      daftar.forEach(k => {
+        const cleanLink = normalizeUrl(k.link);
+        const canOpen = Boolean(k.aktif && cleanLink);
+
+        if (canOpen) {
           const btn = document.createElement("button");
-          btn.onclick = () => {
-            window.location.href = k.link;
+          btn.type = "button";
+          btn.onclick = (ev) => {
+            ev.stopPropagation();
+            window.open(cleanLink, "_blank", "noopener,noreferrer");
           };
           btn.className = "flex items-center justify-between px-4 py-3.5 rounded-2xl bg-indigo-50/90 hover:btn-grad-primary border border-indigo-200 hover:border-transparent text-[#1e1b4b] hover:text-white font-bold text-sm transition shadow-sm group text-left";
           btn.innerHTML = `
             <span>${k.kelas}</span>
             <div class="w-6 h-6 rounded-xl bg-white/80 group-hover:bg-white/20 flex items-center justify-center">
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-violet-700 group-hover:text-white"></i>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-violet-700 group-hover:text-white"></i>
             </div>
           `;
           listEl.appendChild(btn);
@@ -826,7 +856,7 @@
     });
 
     // =========================================================================
-    // LOGIKA 2: FETCH & RENDER HASIL (HANYA DARI SUPABASE: pg_submissions & essay_submissions)
+    // LOGIKA 2: FETCH & RENDER HASIL (SUPABASE)
     // =========================================================================
     const SUPABASE_URL = "https://dlzmdjidgmenrweuohzd.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsem1kamlkZ21lbnJ3ZXVvaHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjEyMjIsImV4cCI6MjExMTczNzIyMn0.lNDJzShdUPYwJ2l_eWXX1vmYjzAu7ICMOW0tArJtxH8";
@@ -856,7 +886,7 @@
       detailEl.classList.add("hidden");
       refreshIcon.classList.add("animate-spin");
 
-      loadingTitle.textContent = "Mengambil Data Hasil ASAJ dari Supabase...";
+      loadingTitle.textContent = "Mengambil Data Hasil ASAJ...";
       loadingDesc.textContent = "Membaca tabel pg_submissions dan essay_submissions.";
 
       try {
@@ -880,7 +910,6 @@
         });
 
         const parsedRecords = [];
-
         (Array.isArray(pgList) ? pgList : []).forEach((pg, idx) => {
           const nama = String(pg.nama || "").trim();
           const kelas = String(pg.kelas || "").trim().toUpperCase();
@@ -896,24 +925,22 @@
             ? parseFloat(matchedEssay.skor_esai)
             : null;
 
-          // Gabungkan 70% PG + 30% Esai bila skor esai tersedia; jika belum, gunakan skor PG
           const skorFinal = skorEsai !== null ? ((skorPG * 0.7) + (skorEsai * 0.3)) : skorPG;
 
           parsedRecords.push({
             no: pg.no_peserta || (idx + 1),
-            nama: nama,
-            kelas: kelas,
+            nama,
+            kelas,
             skor: Number(skorFinal.toFixed(2)),
-            mapel: mapel,
-            sumber: "Supabase"
+            mapel
           });
         });
 
         if (parsedRecords.length === 0) {
           loadingEl.classList.add("hidden");
           emptyOrErrorEl.classList.remove("hidden");
-          document.getElementById("hasilEmptyTitle").textContent = "Belum Ada Data Hasil di Supabase";
-          document.getElementById("hasilEmptyDesc").textContent = "Tabel pg_submissions / essay_submissions belum memiliki data atau kebijakan RLS belum mengizinkan baca anon.";
+          document.getElementById("hasilEmptyTitle").textContent = "Belum Ada Data Hasil";
+          document.getElementById("hasilEmptyDesc").textContent = "Belum ada data nilai pada database.";
           hasilLoaded = true;
           return;
         }
@@ -921,11 +948,9 @@
         allHasilData = parsedRecords;
         hasilLoaded = true;
         renderClassButtons();
-
       } catch (err) {
-        console.error("Gagal memuat hasil dari Supabase:", err);
         emptyOrErrorEl.classList.remove("hidden");
-        document.getElementById("hasilEmptyTitle").textContent = "Gagal Memuat Hasil ASAJ dari Supabase";
+        document.getElementById("hasilEmptyTitle").textContent = "Gagal Memuat Hasil ASAJ";
         document.getElementById("hasilEmptyDesc").textContent = err.message;
       } finally {
         loadingEl.classList.add("hidden");
@@ -933,14 +958,11 @@
       }
     }
 
-            function getKKMByKelas(kelasStr) {
-      const clean = kelasStr.toUpperCase().trim();
-      if (clean.startsWith("7") || clean.startsWith("VII-") || clean.startsWith("VII ")) return 70;
-      if (clean.startsWith("8") || clean.startsWith("VIII-") || clean.startsWith("VIII ")) return 75;
-      if (clean.startsWith("9") || clean.startsWith("IX-") || clean.startsWith("IX ")) return 78;
-      if (clean.includes("7")) return 70;
-      if (clean.includes("8")) return 75;
-      if (clean.includes("9")) return 78;
+    function getKKMByKelas(kelasStr) {
+      const clean = String(kelasStr || "").toUpperCase().trim();
+      if (clean.startsWith("7") || clean.startsWith("VII-") || clean.startsWith("VII ") || clean.includes("7")) return 70;
+      if (clean.startsWith("8") || clean.startsWith("VIII-") || clean.startsWith("VIII ") || clean.includes("8")) return 75;
+      if (clean.startsWith("9") || clean.startsWith("IX-") || clean.startsWith("IX ") || clean.includes("9")) return 78;
       return 75;
     }
 
@@ -949,7 +971,7 @@
       const btnContainer = document.getElementById("hasilKelasButtons");
       const badgeEl = document.getElementById("totalKelasBadge");
 
-      const uniqueClasses = [...new Set(allHasilData.map(d => d.kelas))].sort((a, b) => 
+      const uniqueClasses = [...new Set(allHasilData.map(d => d.kelas))].sort((a, b) =>
         a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
       );
 
@@ -957,7 +979,7 @@
       btnContainer.innerHTML = "";
 
       if (uniqueClasses.length === 0) {
-        btnContainer.innerHTML = `<p class="col-span-full text-sm text-[#475569] font-medium">Belum ada data nilai siswa pada CSV yang berstatus Aktif.</p>`;
+        btnContainer.innerHTML = `<p class="col-span-full text-sm text-[#475569] font-medium">Belum ada data nilai siswa.</p>`;
         selectorEl.classList.remove("hidden");
         return;
       }
@@ -969,8 +991,9 @@
         if (kkm === 78) accentColor = "from-pink-500/15 to-purple-500/15 border-pink-400/60 text-purple-950 hover:from-pink-500 hover:to-purple-600 hover:text-white";
 
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.onclick = () => selectHasilKelas(kelasName, btn);
-        btn.className = `kelas-filter-btn px-2.5 py-2.5 rounded-2xl bg-gradient-to-br ${accentColor} bg-white/75 backdrop-blur-md border font-extrabold text-sm transition-all shadow-sm active:scale-95 flex flex-col items-center justify-center gap-0.5 group`;
+        btn.className = `kelas-filter-btn px-2.5 py-2.5 rounded-2xl bg-gradient-to-br ${accentColor} bg-white/75 backdrop-blur-md border font-extrabold text-sm transition-all shadow-sm active:scale-95 flex flex-col items-center justify-center gap-0.5`;
         btn.innerHTML = `
           <span>${kelasName}</span>
           <span class="text-[10px] font-bold opacity-80">KKM ${kkm}</span>
@@ -993,7 +1016,6 @@
       }
 
       renderMapelFilterButtons(kelasName);
-
       const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
       renderStudentTables(kelasName, "ALL", keyword);
     }
@@ -1009,13 +1031,15 @@
       mapelButtonsEl.innerHTML = "";
 
       const allBtn = document.createElement("button");
+      allBtn.type = "button";
       allBtn.onclick = () => selectHasilMapel("ALL", allBtn);
       allBtn.className = "mapel-filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition btn-grad-primary ring-2 ring-violet-300";
-      allBtn.textContent = `Semua Mapel Aktif (${uniqueMapels.length})`;
+      allBtn.textContent = `Semua Mapel (${uniqueMapels.length})`;
       mapelButtonsEl.appendChild(allBtn);
 
       uniqueMapels.forEach(mapelName => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.onclick = () => selectHasilMapel(mapelName, btn);
         btn.className = "mapel-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white/85 hover:bg-white text-[#1e1b4b] border border-indigo-200/80";
         btn.textContent = mapelName;
@@ -1044,11 +1068,9 @@
       const kkm = getKKMByKelas(kelasName);
 
       let filteredData = allHasilData.filter(d => d.kelas === kelasName);
-
       if (mapelFilter !== "ALL") {
         filteredData = filteredData.filter(d => d.mapel === mapelFilter);
       }
-      
       if (searchKeyword) {
         filteredData = filteredData.filter(d => d.nama.toLowerCase().includes(searchKeyword));
       }
@@ -1062,7 +1084,7 @@
         .sort((a, b) => a.mapel.localeCompare(b.mapel) || b.skor - a.skor || a.nama.localeCompare(b.nama));
 
       document.getElementById("selectedKelasTitle").textContent = `Kelas ${kelasName}`;
-      document.getElementById("selectedMapelBadge").textContent = mapelFilter === "ALL" ? "Semua Mapel Aktif" : mapelFilter;
+      document.getElementById("selectedMapelBadge").textContent = mapelFilter === "ALL" ? "Semua Mapel" : mapelFilter;
       document.getElementById("selectedKelasKKM").textContent = `KKM: ${kkm}`;
       document.getElementById("selectedKelasSummary").textContent = `Total ${filteredData.length} data hasil ASAJ ditampilkan`;
 
@@ -1081,12 +1103,8 @@
             <tr class="hover:bg-white/75 transition">
               <td class="py-3 px-3.5 text-xs text-[#475569] font-bold">${idx + 1}</td>
               <td class="py-3 px-3.5 font-bold text-[#1e1b4b]">${s.nama}</td>
-              <td class="py-3 px-3.5">
-                <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-900 border border-indigo-300/70 text-[11px] font-bold">${s.mapel}</span>
-              </td>
-              <td class="py-3 px-3.5 text-right">
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-900 font-extrabold text-xs border border-emerald-400/60">${s.skor}</span>
-              </td>
+              <td class="py-3 px-3.5"><span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-900 border border-indigo-300/70 text-[11px] font-bold">${s.mapel}</span></td>
+              <td class="py-3 px-3.5 text-right"><span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-900 font-extrabold text-xs border border-emerald-400/60">${s.skor}</span></td>
             </tr>
           `;
         });
@@ -1095,19 +1113,15 @@
       const tbodyRemedial = document.getElementById("tableBodyRemedial");
       tbodyRemedial.innerHTML = "";
       if (listRemedial.length === 0) {
-        tbodyRemedial.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs text-emerald-800 font-semibold">Luar biasa! Tidak ada siswa remedial pada filter ini.</td></tr>`;
+        tbodyRemedial.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs text-emerald-800 font-semibold">Tidak ada siswa remedial pada filter ini.</td></tr>`;
       } else {
         listRemedial.forEach((s, idx) => {
           tbodyRemedial.innerHTML += `
             <tr class="hover:bg-white/75 transition">
               <td class="py-3 px-3.5 text-xs text-[#475569] font-bold">${idx + 1}</td>
               <td class="py-3 px-3.5 font-bold text-[#1e1b4b]">${s.nama}</td>
-              <td class="py-3 px-3.5">
-                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-950 border border-amber-400/60 text-[11px] font-bold">${s.mapel}</span>
-              </td>
-              <td class="py-3 px-3.5 text-right">
-                <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-900 font-extrabold text-xs border border-rose-400/60">${s.skor}</span>
-              </td>
+              <td class="py-3 px-3.5"><span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-950 border border-amber-400/60 text-[11px] font-bold">${s.mapel}</span></td>
+              <td class="py-3 px-3.5 text-right"><span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-900 font-extrabold text-xs border border-rose-400/60">${s.skor}</span></td>
             </tr>
           `;
         });
@@ -1118,7 +1132,7 @@
     }
 
     // =========================================================================
-    // LOGIKA 3: PANEL RESET STATUS UJIAN SISWA OLEH PENGAWAS / ADMIN
+    // LOGIKA 3: PANEL RESET STATUS UJIAN SISWA
     // =========================================================================
     const RESET_ADMIN_PASSWORD = "nedacitra@8";
     const STUDENT_ROSTER_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTiBoscZiWFFoeyHvODjEf9JftdQYk0AyJe4Wie5n16n_Ms_T39B__iIPJkuS6obx6ubZdtUNLCcJ4T/pub?gid=850603046&single=true&output=csv";
@@ -1177,14 +1191,11 @@
           const nama = (r[idxNama] || "").trim();
           const kelas = (r[idxKelas] || "").trim().toUpperCase();
           const noPeserta = (r[idxNo] || "").trim();
-          if (nama) {
-            list.push({ nama, kelas, no_peserta: noPeserta });
-          }
+          if (nama) list.push({ nama, kelas, no_peserta: noPeserta });
         }
         rosterStudentsCache = list;
         return list;
       } catch (err) {
-        console.warn("Gagal memuat daftar siswa CSV:", err);
         return [];
       }
     }
@@ -1297,15 +1308,7 @@
 
           const key = `${tahunAjaran}|${mapel}|${nama.toLowerCase()}`;
           if (!entryMap.has(key)) {
-            entryMap.set(key, {
-              tahun_ajaran: tahunAjaran,
-              mapel,
-              nama,
-              kelas,
-              hasPG: true,
-              hasEssay: false,
-              skorPG: pg.skor
-            });
+            entryMap.set(key, { tahun_ajaran: tahunAjaran, mapel, nama, kelas, hasPG: true, hasEssay: false, skorPG: pg.skor });
           } else {
             const cur = entryMap.get(key);
             cur.hasPG = true;
@@ -1323,15 +1326,7 @@
 
           const key = `${tahunAjaran}|${mapel}|${nama.toLowerCase()}`;
           if (!entryMap.has(key)) {
-            entryMap.set(key, {
-              tahun_ajaran: tahunAjaran,
-              mapel,
-              nama,
-              kelas,
-              hasPG: false,
-              hasEssay: true,
-              skorPG: null
-            });
+            entryMap.set(key, { tahun_ajaran: tahunAjaran, mapel, nama, kelas, hasPG: false, hasEssay: true, skorPG: null });
           } else {
             const cur = entryMap.get(key);
             cur.hasEssay = true;
@@ -1347,7 +1342,6 @@
         renderResetSubmissionsTable(document.getElementById("searchInput").value.toLowerCase().trim());
         resetPanelInitialized = true;
       } catch (err) {
-        console.error("Gagal memuat panel reset:", err);
         showResetFeedback(`Gagal memuat data submission: ${err.message}`, "error");
       } finally {
         if (refreshIcon) refreshIcon.classList.remove("animate-spin");
@@ -1360,9 +1354,7 @@
       const selectedMapel = document.getElementById("resetSelectMapel").value;
 
       let rows = [...combinedResetRows];
-      if (selectedMapel) {
-        rows = rows.filter(r => r.mapel === selectedMapel);
-      }
+      if (selectedMapel) rows = rows.filter(r => r.mapel === selectedMapel);
       if (keyword) {
         rows = rows.filter(r =>
           r.nama.toLowerCase().includes(keyword) ||
@@ -1388,9 +1380,9 @@
           badges.push(`<span class="px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-900 border border-violet-400/60 text-[11px] font-bold">Esai</span>`);
         }
 
-        const safeName = item.nama.replace(/'/g, "\'");
-        const safeMapel = item.mapel.replace(/'/g, "\'");
-        const safeKelas = item.kelas.replace(/'/g, "\'");
+        const safeName = item.nama.replace(/'/g, "\\'");
+        const safeMapel = item.mapel.replace(/'/g, "\\'");
+        const safeKelas = item.kelas.replace(/'/g, "\\'");
 
         tbody.innerHTML += `
           <tr class="hover:bg-white/75 transition">
@@ -1399,7 +1391,7 @@
             <td class="py-3 px-3.5 font-bold text-violet-800">${item.mapel}</td>
             <td class="py-3 px-3.5"><div class="flex flex-wrap gap-1">${badges.join(" ")}</div></td>
             <td class="py-3 px-3.5 text-right">
-              <button onclick="prefillResetForm('${safeName}', '${safeMapel}', '${safeKelas}')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 border border-amber-400/70 text-xs font-extrabold transition">
+              <button type="button" onclick="prefillResetForm('${safeName}', '${safeMapel}', '${safeKelas}')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 border border-amber-400/70 text-xs font-extrabold transition">
                 Pilih
               </button>
             </td>
@@ -1527,7 +1519,6 @@
 
         await Promise.all(tasks);
 
-        // Bersihkan juga key lokal jika browser yang sama pernah dipakai
         const wibDateStr = new Intl.DateTimeFormat("en-CA", {
           timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
         }).format(new Date());
@@ -1546,7 +1537,6 @@
         showResetFeedback(`Berhasil mereset ${parts.join(" & ")} mapel ${mapel} untuk "${studentName}". Siswa kini dapat mengerjakan ulang.`, "success");
         await loadResetPanelData(false);
       } catch (err) {
-        console.error("Gagal reset status siswa:", err);
         showResetFeedback(`Gagal mereset di Supabase: ${err.message}. Pastikan policy DELETE sudah aktif di Supabase.`, "error");
       } finally {
         btn.disabled = false;
@@ -1554,7 +1544,6 @@
         lucide.createIcons();
       }
     }
-
   </script>
 </body>
 </html>
