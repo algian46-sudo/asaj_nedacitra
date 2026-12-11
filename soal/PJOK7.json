@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "tahunAjaran": "2026/2027",
+    "mapel": "PJOK",
+    "judul": "REMEDIAL_PJOK_KELAS 7",
+    "icon": "fa-person-running",
+    "showScoreToStudent": true
+  },
+  "pg": [
+    {
+      "id": 1,
+      "q": "Bagian tubuh yang pertama kali menyentuh matras saat melakukan gerakan guling depan (forward roll) awalan jongkok adalah",
+      "img": "",
+      "options": [
+        "Kepala bagian ubun-ubun",
+        "Tengkuk atau leher bagian belakang",
+        "Punggung bagian bawah",
+        "Kedua bahu secara bersamaan"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 2,
+      "q": "Sikap akhir yang benar setelah melakukan gerakan guling belakang (backward roll) pada senam lantai adalah",
+      "img": "",
+      "options": [
+        "Berdiri tegak dengan kedua kaki rapat dan tangan di samping badan",
+        "Berbaring telentang dengan kedua kaki lurus ke depan",
+        "Jongkok dengan kedua tangan lurus ke depan untuk menjaga keseimbangan",
+        "Duduk selunjur sambil mencium lutut"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 3,
+      "q": "Gerakan melentingkan badan ke atas depan yang disebabkan oleh lemparan kedua kaki dan tolakan kedua tangan disebut",
+      "img": "",
+      "options": [
+        "Meroda (cartwheel)",
+        "Kayang (bridge)",
+        "Sikap lilin (shoulder stand)",
+        "Guling lenting (neckspring)"
+      ],
+      "key": "D"
+    },
+    {
+      "id": 4,
+      "q": "Kesalahan yang sering terjadi saat melakukan sikap lilin sehingga tubuh sulit seimbang adalah",
+      "img": "",
+      "options": [
+        "Kedua tangan menopang pinggang dengan kuat",
+        "Kedua kaki diluruskan rapat ke atas",
+        "Posisi pinggang kurang terangkat dan kedua kaki condong ke depan",
+        "Pandangan mengarah ke ujung jari kaki"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 5,
+      "q": "Unsur utama yang membedakan aktivitas gerak berirama (senam irama) dengan senam lainnya adalah adanya perpaduan gerak dengan",
+      "img": "",
+      "options": [
+        "Ketukan, musik, atau irama yang mengiringi",
+        "Kekuatan otot maksimal",
+        "Alat bantu berupa matras dan peti lompat",
+        "Kecepatan lari dan lompatan tinggi"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 6,
+      "q": "Gerakan melangkahkan kaki kiri ke depan, kemudian kaki kanan menyusul melangkah ke depan dan berhenti di samping kaki kiri dalam senam irama disebut",
+      "img": "",
+      "options": [
+        "Langkah rapat (bijtrekpas)",
+        "Langkah biasa (looppas)",
+        "Langkah keseimbangan (balanspas)",
+        "Langkah silang (kruispas)"
+      ],
+      "key": "A"
+    },
+    {
+      "id": 7,
+      "q": "Prinsip gerakan dalam aktivitas gerak berirama yang menuntut keselarasan antara ayunan lengan, langkah kaki, dan irama musik disebut",
+      "img": "",
+      "options": [
+        "Kelentukan (fleksibilitas)",
+        "Kontinuitas gerakan",
+        "Ketepatan irama (ritmik)",
+        "Kekuatan daya ledak"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 8,
+      "q": "Kemampuan seseorang untuk melakukan aktivitas sehari-hari secara efisien tanpa mengalami kelelahan yang berarti dan masih memiliki cadangan tenaga disebut",
+      "img": "",
+      "options": [
+        "Daya tahan kardiovaskular",
+        "Kebugaran jasmani",
+        "Kekuatan otot",
+        "Kelincahan tubuh"
+      ],
+      "key": "B"
+    },
+    {
+      "id": 9,
+      "q": "Bentuk latihan kebugaran jasmani yang bertujuan untuk melatih kekuatan dan daya tahan otot lengan, bahu, serta dada adalah",
+      "img": "",
+      "options": [
+        "Sit-up",
+        "Squat jump",
+        "Push-up",
+        "Back-up"
+      ],
+      "key": "C"
+    },
+    {
+      "id": 10,
+      "q": "Latihan lari bolak-balik (shuttle run) sejauh 4 x 10 meter merupakan bentuk tes kebugaran jasmani untuk mengukur komponen",
+      "img": "",
+      "options": [
+        "Kelincahan (agility)",
+        "Kelentukan (flexibility)",
+        "Keseimbangan (balance)",
+        "Daya ledak (power)"
+      ],
+      "key": "A"
+    }
+  ],
+  "essay": [
+    {
+      "id": 1,
+      "q": "Jelaskan secara urut tahapan pelaksanaan gerakan guling depan (forward roll) dengan awalan sikap jongkok pada senam lantai!",
+      "img": ""
+    },
+    {
+      "id": 2,
+      "q": "Sebutkan dan jelaskan 3 (tiga) kesalahan umum yang sering dilakukan saat melakukan gerakan guling belakang (backward roll)!",
+      "img": ""
+    },
+    {
+      "id": 3,
+      "q": "Jelaskan 3 (tiga) tekanan utama yang harus diperhatikan dalam melakukan aktivitas gerak berirama!",
+      "img": ""
+    },
+    {
+      "id": 4,
+      "q": "Sebutkan 4 (empat) komponen kebugaran jasmani yang berkaitan dengan kesehatan beserta contoh bentuk latihannya masing-masing!",
+      "img": ""
+    },
+    {
+      "id": 5,
+      "q": "Mengapa pemanasan (warming up) dan pendinginan (cooling down) sangat penting dilakukan sebelum dan sesudah latihan kebugaran jasmani maupun senam? Jelaskan!",
+      "img": ""
+    }
+  ]
+}
