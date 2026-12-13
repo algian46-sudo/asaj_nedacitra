@@ -7,7 +7,7 @@
   <!-- ===================================================================== -->
   <!-- [UBAH DI SINI UNTUK GANTI MAPEL - TITIK 1] JUDUL TAB BROWSER          -->
   <!-- ===================================================================== -->
-  <title>ASAJ IPA KELAS 9 2026/2027</title>
+  <title>ASAJ NEDACITRA 2026/2027</title>
 
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -614,7 +614,7 @@
       <!-- ===================================================================== -->
       <!-- [UBAH DI SINI UNTUK GANTI MAPEL - TITIK 2] JUDUL HEADER & IKON MAPEL  -->
       <!-- ===================================================================== -->
-      <h1 id="exam-header-title"><i class="fa-solid fa-book-open"></i> ASAJ KELAS 9 2026/2027</h1>
+      <h1 id="exam-header-title"><i class="fa-solid fa-book-open"></i> ASAJ NEDACITRA 2026/2027</h1>
       <p>SMP NEGERI 8 CIKARANG UTARA</p>
     </div>
 
@@ -885,11 +885,12 @@
 
   <script>
     // =====================================================================
-    // KONFIGURASI DINAMIS BERDASARKAN PARAMETER URL (?mapel=IPA)
+    // KONFIGURASI DINAMIS BERDASARKAN PARAMETER URL (?mapel=...)
     // =====================================================================
     const urlParams = new URLSearchParams(window.location.search);
-    const PARAM_MAPEL = (urlParams.get("mapel") || "IPA").trim().toUpperCase().replace(/\s+/g, "_");
-    const SOAL_JSON_URL = `soal/${encodeURIComponent(PARAM_MAPEL)}.json`;
+    const RAW_MAPEL_PARAM = (urlParams.get("mapel") || "").trim();
+    const PARAM_MAPEL = RAW_MAPEL_PARAM.toUpperCase().replace(/\s+/g, "_");
+    const SOAL_JSON_URL = PARAM_MAPEL ? `soal/${encodeURIComponent(PARAM_MAPEL)}.json` : "";
 
     let EXAM_META = {
       tahunAjaran: "2026/2027",
@@ -944,10 +945,18 @@
     async function loadBankSoalFromJSON() {
       const btnLogin = document.getElementById("btn-login");
       const originalHTML = btnLogin.innerHTML;
+
+      if (!PARAM_MAPEL) {
+        btnLogin.disabled = true;
+        btnLogin.innerHTML = `<i class="fa-solid fa-circle-info"></i> Parameter ?mapel= Belum Diisi`;
+        showInfoModal("Parameter ?mapel= pada URL belum diisi. Tambahkan parameter mapel pada URL, misalnya ?mapel=IPA.");
+        return;
+      }
+
       btnLogin.disabled = true;
       btnLogin.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Memuat paket soal ${PARAM_MAPEL}...`;
 
-      const rawParam = (urlParams.get("mapel") || "IPA").trim().replace(/\s+/g, "_");
+      const rawParam = RAW_MAPEL_PARAM.replace(/\s+/g, "_");
       const candidateFiles = Array.from(new Set([
         `soal/${encodeURIComponent(rawParam.toUpperCase())}.json`,
         `soal/${encodeURIComponent(rawParam.toLowerCase())}.json`,
@@ -1438,8 +1447,10 @@
         return;
       }
 
-      if (!isSoalLoaded || (rawQuestionsPG.length === 0 && rawQuestionsEssay.length === 0)) {
-        showInfoModal(`Paket soal ${PARAM_MAPEL} belum siap atau tidak ditemukan.`);
+      if (!PARAM_MAPEL || !isSoalLoaded || (rawQuestionsPG.length === 0 && rawQuestionsEssay.length === 0)) {
+        showInfoModal(!PARAM_MAPEL
+          ? "Parameter ?mapel= pada URL belum diisi. Tambahkan parameter mapel pada URL, misalnya ?mapel=IPA."
+          : `Paket soal ${PARAM_MAPEL} belum siap atau tidak ditemukan.`);
         return;
       }
 
