@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Penilaian Juri — Lomba Cipta Sastra (Puisi & Cerpen)</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --line-height-paper: 2.05rem;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #3b0764 0%, #7c3aed 32%, #0ea5e9 72%, #38bdf8 100%);
+            background-attachment: fixed;
+            color: #1e1b4b;
+            overflow-x: hidden;
+        }
+
+        .bg-orb-1 {
+            position: fixed;
+            top: -12%;
+            left: -10%;
+            width: 46vw;
+            height: 46vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.42) 0%, rgba(124, 58, 237, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            bottom: -14%;
+            right: -8%;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(14, 165, 233, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 20px 50px rgba(30, 27, 75, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 8px 30px rgba(30, 27, 75, 0.12);
+        }
+
+        /* Kertas Bergaris dengan Tekstur Buram untuk Panel Baca Juri */
+        .lined-paper-read {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(124, 58, 237, 0.08), 0 4px 18px rgba(14, 165, 233, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            background-color: rgba(252, 250, 255, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .lined-paper-read::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.35;
+            background-image:
+                radial-gradient(rgba(124, 58, 237, 0.14) 1px, transparent 0),
+                radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 0);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+            filter: blur(0.5px);
+            z-index: 1;
+        }
+
+        .lined-paper-read::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2.1rem;
+            width: 1.5px;
+            background: rgba(244, 63, 94, 0.28);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .lined-paper-content {
+            position: relative;
+            z-index: 2;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.02rem;
+            line-height: var(--line-height-paper);
+            color: #1e1b4b;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent calc(var(--line-height-paper) - 1px),
+                rgba(124, 58, 237, 0.22) calc(var(--line-height-paper) - 1px),
+                rgba(14, 165, 233, 0.24) var(--line-height-paper)
+            );
+            padding: 0.35rem 1.25rem 0.65rem 2.85rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"].rubric-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7c3aed, #0ea5e9);
+            outline: none;
+        }
+        input[type="range"].rubric-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #6d28d9;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(30, 27, 75, 0.25);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pengaturan Cetak A4 Rekap Nilai */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #print-area {
+                display: block !important;
+                box-shadow: none !important;
+                border: none !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+            table.print-table th, table.print-table td {
+                border: 1px solid #334155 !important;
+                padding: 6px 8px !important;
+                font-size: 11px !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-violet-200 selection:text-violet-900 flex flex-col justify-between">
+
+    <div class="bg-orb-1 no-print"></div>
+    <div class="bg-orb-2 no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- HEADER NAVIGASI DEWAN JURI                                            -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-header px-4 sm:px-6 py-3.5 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-600 to-sky-500 text-white flex items-center justify-center shadow-lg shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-xl font-extrabold text-indigo-950 tracking-tight">Panel Penilaian Dewan Juri</h1>
+                        <span id="db-sync-badge" class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            Memuat...
+                        </span>
+                    </div>
+                    <p class="text-xs text-indigo-900/75">Festival Literasi & Sastra — Evaluasi Karya Puisi & Cerpen</p>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab & Aksi -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <div class="inline-flex p-1 rounded-2xl bg-violet-950/10 border border-violet-200/80">
+                    <button type="button" id="tab-btn-daftar" onclick="switchMainTab('daftar')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-violet-800 shadow-sm">
+                        Daftar & Nilai Karya
+                    </button>
+                    <button type="button" id="tab-btn-rekap" onclick="switchMainTab('rekap')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-indigo-950/75 hover:text-indigo-950">
+                        Peringkat & Rekap Juara
+                    </button>
+                </div>
+
+                <button type="button" onclick="openSqlModal()" title="Lihat SQL Tabel Penilaian"
+                    class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold transition flex items-center gap-1.5">
+                    <span>⚙️ SQL Nilai</span>
+                </button>
+
+                <button type="button" onclick="loadAllData()"
+                    class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 text-white text-xs font-bold shadow hover:opacity-95 active:scale-95 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>Segarkan</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA                                                          -->
+    <!-- ===================================================================== -->
+    <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- KARTU STATISTIK RINGKAS -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 no-print">
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-xs font-semibold text-indigo-900/70">Total Karya</p>
+                <p id="stat-total" class="text-2xl font-extrabold text-indigo-950 mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-xs font-semibold text-violet-700">Karya Cerpen</p>
+                <p id="stat-cerpen" class="text-2xl font-extrabold text-violet-900 mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-xs font-semibold text-sky-700">Karya Puisi</p>
+                <p id="stat-puisi" class="text-2xl font-extrabold text-sky-900 mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-xs font-semibold text-emerald-700">Sudah Dinilai</p>
+                <p id="stat-graded" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-xs font-semibold text-amber-700">Belum Dinilai</p>
+                <p id="stat-ungraded" class="text-2xl font-extrabold text-amber-700 mt-1">0</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-rose-200">
+                <p class="text-xs font-semibold text-rose-700">Report Pelanggaran</p>
+                <p id="stat-reports" class="text-2xl font-extrabold text-rose-700 mt-1">0</p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 1: DAFTAR KARYA & RUANG PENILAIAN JURI                        -->
+        <!-- ================================================================= -->
+        <section id="section-daftar" class="space-y-5 no-print">
+            <!-- Bar Filter & Pencarian -->
+            <div class="glass-card rounded-3xl p-4 sm:p-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-900/70 mb-1">Cari Nama / Judul</label>
+                        <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Ketik nama siswa atau judul..."
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-violet-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-900/70 mb-1">Cabang Lomba</label>
+                        <select id="filter-jenis" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-violet-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <option value="all">Semua Cabang</option>
+                            <option value="cerpen">Cerpen</option>
+                            <option value="puisi">Puisi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-900/70 mb-1">Filter Kelas</label>
+                        <select id="filter-kelas" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-violet-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <option value="all">Semua Kelas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-900/70 mb-1">Status Pengiriman</label>
+                        <select id="filter-status-karya" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-violet-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <option value="submitted">Terkirim (Submitted)</option>
+                            <option value="all">Semua (Termasuk Draft)</option>
+                            <option value="draft">Hanya Draft</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-900/70 mb-1">Status Penilaian</label>
+                        <select id="filter-status-nilai" onchange="applyFilters()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-violet-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                            <option value="all">Semua Status Nilai</option>
+                            <option value="ungraded">Belum Dinilai</option>
+                            <option value="graded">Sudah Dinilai</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Karya Siswa -->
+            <div id="karya-loading" class="glass-card rounded-3xl p-12 text-center">
+                <div class="inline-block w-10 h-10 border-4 border-violet-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+                <p class="text-sm font-bold text-indigo-950">Mengambil naskah karya siswa dari Supabase...</p>
+            </div>
+
+            <div id="karya-empty" class="hidden glass-card rounded-3xl p-12 text-center">
+                <p class="text-lg font-extrabold text-indigo-950">Belum Ada Karya yang Sesuai Filter</p>
+                <p class="text-sm text-indigo-900/75 mt-1">Coba ubah filter status pengiriman ke "Semua (Termasuk Draft)" atau segarkan data.</p>
+            </div>
+
+            <div id="karya-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: PERINGKAT JUARA & REKAP NILAI (SIAP CETAK A4 & EKSPOR CSV)  -->
+        <!-- ================================================================= -->
+        <section id="section-rekap" class="hidden space-y-6">
+            <!-- Kontrol Ekspor & Cetak -->
+            <div class="glass-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 no-print">
+                <div>
+                    <h2 class="text-lg font-extrabold text-indigo-950">Rekapitulasi Nilai & Peringkat Juara</h2>
+                    <p class="text-xs text-indigo-900/75">Otomatis diurutkan berdasarkan skor tertinggi pada masing-masing cabang lomba.</p>
+                </div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <button type="button" onclick="exportRecapToCSV()"
+                        class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-2">
+                        <span>📥 Unduh Excel (CSV)</span>
+                    </button>
+                    <button type="button" onclick="window.print()"
+                        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 text-white text-xs sm:text-sm font-bold shadow hover:opacity-95 transition flex items-center gap-2">
+                        <span>🖨️ Cetak Berita Acara / Nilai (A4)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Konten Rekap & Cetak A4 -->
+            <div id="print-area" class="glass-card rounded-3xl p-6 sm:p-8 space-y-8">
+                <!-- Kop Surat Resmi untuk Print -->
+                <div class="text-center border-b-2 border-indigo-950 pb-4">
+                    <p class="text-xs font-bold uppercase tracking-widest text-indigo-900">Pemerintah Kabupaten Bekasi • Dinas Pendidikan</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-indigo-950 uppercase mt-0.5">SMP Negeri 8 Cikarang Utara</h2>
+                    <p class="text-xs sm:text-sm font-semibold text-indigo-900/80 mt-1">
+                        BERITA ACARA & REKAPITULASI PENILAIAN LOMBA CIPTA SASTRA (PUISI DAN CERPEN)
+                    </p>
+                </div>
+
+                <!-- Tabel Peringkat Cabang Cerpen -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-extrabold text-violet-900 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-violet-600"></span>
+                            A. Peringkat Lomba Menulis Cerpen
+                        </h3>
+                        <span id="rekap-cerpen-count" class="text-xs font-bold text-violet-800 bg-violet-100 px-3 py-1 rounded-full">0 Peserta</span>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-violet-200 bg-white/90">
+                        <table class="w-full text-left border-collapse print-table text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-violet-100/90 text-indigo-950 border-b border-violet-200">
+                                    <th class="p-3 font-extrabold text-center w-14">Peringkat</th>
+                                    <th class="p-3 font-extrabold">Nama Siswa</th>
+                                    <th class="p-3 font-extrabold text-center w-24">Kelas</th>
+                                    <th class="p-3 font-extrabold">Judul Cerpen</th>
+                                    <th class="p-3 font-extrabold text-center w-24">Skor Akhir</th>
+                                    <th class="p-3 font-extrabold text-center w-24">Predikat</th>
+                                    <th class="p-3 font-extrabold">Catatan Juri / Integritas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-rekap-cerpen" class="divide-y divide-violet-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabel Peringkat Cabang Puisi -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-extrabold text-sky-900 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-sky-500"></span>
+                            B. Peringkat Lomba Menulis Puisi
+                        </h3>
+                        <span id="rekap-puisi-count" class="text-xs font-bold text-sky-800 bg-sky-100 px-3 py-1 rounded-full">0 Peserta</span>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-sky-200 bg-white/90">
+                        <table class="w-full text-left border-collapse print-table text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-sky-100/90 text-indigo-950 border-b border-sky-200">
+                                    <th class="p-3 font-extrabold text-center w-14">Peringkat</th>
+                                    <th class="p-3 font-extrabold">Nama Siswa</th>
+                                    <th class="p-3 font-extrabold text-center w-24">Kelas</th>
+                                    <th class="p-3 font-extrabold">Judul Puisi</th>
+                                    <th class="p-3 font-extrabold text-center w-24">Skor Akhir</th>
+                                    <th class="p-3 font-extrabold text-center w-24">Predikat</th>
+                                    <th class="p-3 font-extrabold">Catatan Juri / Integritas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-rekap-puisi" class="divide-y divide-sky-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Kolom Pengesahan & Tanda Tangan -->
+                <div class="pt-6 grid grid-cols-2 gap-8 text-xs sm:text-sm text-indigo-950">
+                    <div class="text-center">
+                        <p>Mengetahui,</p>
+                        <p class="font-bold">Kepala SMP Negeri 8 Cikarang Utara</p>
+                        <div class="h-20"></div>
+                        <p class="font-extrabold underline">Hasanah Aisah, M.Pd</p>
+                        <p class="text-xs">NIP. 196902031998022005</p>
+                    </div>
+                    <div class="text-center">
+                        <p id="print-date-text">Cikarang Utara, ..............................</p>
+                        <p class="font-bold">Dewan Juri / Guru Pembina Sastra</p>
+                        <div class="h-20"></div>
+                        <p class="font-extrabold underline">Algian Manggara, S.Agr</p>
+                        <p class="text-xs">NIP. 199404122025211046</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-10 w-full py-4 px-4 text-center no-print">
+        <div class="inline-block px-5 py-2 rounded-full bg-white/25 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-medium shadow-sm">
+            Dikembangkan oleh <strong>Algian Manggara, S.Agr - SMP Negeri 8 Cikarang Utara</strong>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PENILAIAN KARYA (BACA NASKAH KERTAS BERGARIS + RUBRIK JURI)     -->
+    <!-- ===================================================================== -->
+    <div id="grading-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto no-print">
+        <div class="w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border border-violet-200 overflow-hidden my-auto max-h-[94vh] flex flex-col fade-in">
+            <!-- Modal Header -->
+            <div class="px-5 sm:px-7 py-4 bg-gradient-to-r from-violet-700 via-indigo-700 to-sky-600 text-white flex items-center justify-between gap-4 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="modal-badge-jenis" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-white/20 border border-white/30">CERPEN</span>
+                        <h3 id="modal-student-name" class="text-lg sm:text-xl font-extrabold truncate">Nama Siswa</h3>
+                        <span id="modal-student-class" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-400/30 border border-sky-200/40">Kelas</span>
+                    </div>
+                    <p id="modal-meta-info" class="text-xs text-violet-100 mt-0.5">Dikirim pada: -</p>
+                </div>
+                <button type="button" onclick="closeGradingModal()"
+                    class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold transition shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body: 2 Kolom (Kiri: Naskah Siswa, Kanan: Rubrik Penilaian) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 flex-grow overflow-y-auto">
+                <!-- KOLOM KIRI (7/12): TAMPILAN KARYA DI ATAS KERTAS BERGARIS -->
+                <div class="lg:col-span-7 p-5 sm:p-6 overflow-y-auto border-b lg:border-b-0 lg:border-r border-violet-200 space-y-5 bg-gradient-to-b from-violet-50/60 to-sky-50/60">
+                    <!-- Alert Jika Siswa Memiliki Report Pelanggaran -->
+                    <div id="modal-report-alert" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-950 text-xs space-y-1.5">
+                        <p class="font-extrabold text-rose-800 flex items-center gap-1.5">
+                            <span>🚨 Catatan Integritas: Peserta Tercatat di Tabel Report Pelanggaran!</span>
+                        </p>
+                        <p id="modal-report-desc" class="leading-relaxed"></p>
+                        <div id="modal-report-logs" class="pt-1 text-[11px] text-rose-800/90 space-y-0.5"></div>
+                    </div>
+
+                    <!-- Statistik Teks (Jumlah Kata / Bait) -->
+                    <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-indigo-950 bg-white/80 px-4 py-2.5 rounded-2xl border border-violet-200">
+                        <span id="modal-text-metrics">Statistik Naskah: 0 Kata</span>
+                        <span id="modal-status-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Submitted</span>
+                    </div>
+
+                    <!-- Kontainer Naskah Kertas Bergaris (Diisi Dinamis JS) -->
+                    <div id="modal-manuscript-container" class="space-y-5"></div>
+                </div>
+
+                <!-- KOLOM KANAN (5/12): FORM RUBRIK PENILAIAN TERSTRUKTUR -->
+                <div class="lg:col-span-5 p-5 sm:p-6 overflow-y-auto bg-white flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <div>
+                                <h4 id="rubric-title" class="text-base font-extrabold text-indigo-950">Rubrik Penilaian</h4>
+                                <p class="text-xs text-slate-500">Geser slider atau isi skor tiap aspek (Total Maks. 100)</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-extrabold text-violet-700 leading-none">
+                                    <span id="rubric-total-score">0</span><span class="text-xs text-slate-400 font-bold">/100</span>
+                                </div>
+                                <span id="rubric-grade-badge" class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-extrabold bg-slate-100 text-slate-700">
+                                    Predikat: -
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Daftar Aspek Rubrik Dinamis -->
+                        <div id="rubric-criteria-list" class="space-y-4"></div>
+
+                        <!-- Catatan / Komentar Dewan Juri -->
+                        <div class="pt-2">
+                            <label for="juri-feedback" class="block text-xs font-bold text-indigo-950 mb-1.5">
+                                Catatan / Apresiasi Dewan Juri (Opsional)
+                            </label>
+                            <textarea id="juri-feedback" rows="3" placeholder="Tuliskan masukan konstruktif, kelebihan karya, atau catatan khusus juri..."
+                                class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-violet-200 text-xs sm:text-sm text-indigo-950 focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+                        </div>
+
+                        <!-- Nama Juri Penilai -->
+                        <div>
+                            <label for="juri-name" class="block text-xs font-bold text-indigo-950 mb-1">
+                                Nama Juri Penilai
+                            </label>
+                            <input type="text" id="juri-name" value="Algian Manggara, S.Agr"
+                                class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-violet-200 text-xs sm:text-sm font-semibold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                        </div>
+                    </div>
+
+                    <!-- Tombol Simpan Nilai -->
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeGradingModal()"
+                            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                            Tutup
+                        </button>
+                        <button type="button" id="btn-save-grade" onclick="saveEvaluation()"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 text-white font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 active:scale-95 transition flex items-center gap-2">
+                            <span>💾 Simpan Hasil Penilaian</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL SQL TABEL PENILAIAN (OPSIONAL UNTUK SINKRONISASI CLOUD JURI)    -->
+    <!-- ===================================================================== -->
+    <div id="sql-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/80 backdrop-blur-md flex items-center justify-center p-4 no-print">
+        <div class="max-w-2xl w-full bg-white rounded-3xl p-6 shadow-2xl border border-violet-200 space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-indigo-950">SQL Tabel Penyimpanan Nilai Juri (`lomba_penilaian`)</h3>
+                <button type="button" onclick="closeSqlModal()" class="text-slate-500 hover:text-slate-800 font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Aplikasi ini tetap bisa langsung menyimpan nilai secara lokal maupun ke Supabase. Agar nilai tersimpan permanen di server Supabase Anda, jalankan skrip SQL berikut di <strong>SQL Editor</strong> Supabase:
+            </p>
+            <textarea id="sql-script-text" readonly rows="11"
+                class="w-full p-3.5 rounded-2xl bg-slate-900 text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none">CREATE TABLE IF NOT EXISTS public.lomba_penilaian (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  karya_id UUID UNIQUE REFERENCES public.lomba_karya(id) ON DELETE CASCADE,
+  siswa_id UUID,
+  nama_siswa TEXT NOT NULL,
+  kelas TEXT NOT NULL,
+  jenis_lomba TEXT NOT NULL,
+  rincian_skor JSONB NOT NULL,
+  total_skor NUMERIC(5,2) NOT NULL,
+  predikat TEXT NOT NULL,
+  catatan_juri TEXT,
+  nama_juri TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.lomba_penilaian ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.lomba_penilaian TO anon, authenticated;
+CREATE POLICY "allow_all_lomba_penilaian" ON public.lomba_penilaian FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);</textarea>
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="copySqlScript()"
+                    class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow transition">
+                    📋 Salin Skrip SQL
+                </button>
+                <button type="button" onclick="closeSqlModal()"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFIKASI                                                      -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4 no-print">
+        <div id="toast-box" class="px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2">
+            <span id="toast-msg">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA JAVASCRIPT PENILAIAN & RUBRIK SASTRA                           -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. KREDENSIAL SUPABASE
+        const SUPABASE_URL = "https://dlzmdjidgmenrweuohzd.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsem1kamlkZ21lbnJ3ZXVvaHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjEyMjIsImV4cCI6MjExMTczNzIyMn0.lNDJzShdUPYwJ2l_eWXX1vmYjzAu7ICMOW0tArJtxH8";
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // 2. DEFINISI RUBRIK PENILAIAN (CERPEN & PUISI)
+        const RUBRICS = {
+            cerpen: [
+                {
+                    key: "tema_amanat",
+                    label: "1. Kesesuaian Tema & Kedalaman Amanat",
+                    max: 20,
+                    desc: "Keutuhan gagasan pokok cerita serta kekuatan pesan moral/nilai kehidupan yang disampaikan."
+                },
+                {
+                    key: "struktur_alur",
+                    label: "2. Kelengkapan & Kepaduan Struktur Alur",
+                    max: 25,
+                    desc: "Keterpaduan 5 tahapan alur (Orientasi, Komplikasi, Klimaks, Antiklimaks, Resolusi) secara logis."
+                },
+                {
+                    key: "penokohan_latar",
+                    label: "3. Penokohan, Sudut Pandang & Latar",
+                    max: 20,
+                    desc: "Kekuatan watak tokoh, konsistensi sudut pandang, serta penggambaran tempat, waktu, dan suasana."
+                },
+                {
+                    key: "gaya_bahasa_ejaan",
+                    label: "4. Gaya Bahasa, Diksi & Ejaan (PUEBI)",
+                    max: 20,
+                    desc: "Ketepatan pilihan kata, variasi kalimat ekspresif, serta kerapian penggunaan tanda baca."
+                },
+                {
+                    key: "orisinalitas",
+                    label: "5. Orisinalitas & Daya Tarik Cerita",
+                    max: 15,
+                    desc: "Keaslian ide cerita dan kemampuan memikat emosi pembaca dari awal hingga akhir."
+                }
+            ],
+            puisi: [
+                {
+                    key: "tema_rasa_amanat",
+                    label: "1. Tema, Rasa & Kedalaman Makna Batin",
+                    max: 25,
+                    desc: "Keselarasan tema, penghayatan emosional (rasa), nada penyair, dan amanat yang menyentuh."
+                },
+                {
+                    key: "diksi_imaji",
+                    label: "2. Diksi, Imaji & Kata Konkret",
+                    max: 25,
+                    desc: "Ketepatan pemilihan kata padat-puitis serta kemampuan membangkitkan imaji indrawi pembaca."
+                },
+                {
+                    key: "majas",
+                    label: "3. Gaya Bahasa (Majas / Bahasa Kiasan)",
+                    max: 20,
+                    desc: "Keindahan dan ketepatan penggunaan majas (metafora, personifikasi, hiperbola, dll.)."
+                },
+                {
+                    key: "rima_irama",
+                    label: "4. Rima, Irama & Musikalitas",
+                    max: 15,
+                    desc: "Persamaan bunyi dan alunan irama yang harmonis saat puisi dibacakan."
+                },
+                {
+                    key: "tipografi_orisinalitas",
+                    label: "5. Tipografi (Perwajahan) & Orisinalitas",
+                    max: 15,
+                    desc: "Kerapian susunan larik/bait, tanda baca ekspresif, dan keaslian gagasan puisi."
+                }
+            ]
+        };
+
+        // 3. STATE APLIKASI JURI
+        const judgeState = {
+            karyaList: [],
+            reportsList: [],
+            gradesMap: {},          // Map karya_id -> objek nilai
+            hasSupabaseGradeTable: true,
+            activeKarya: null,
+            currentScores: {}
+        };
+
+        const LOCAL_STORAGE_GRADES_KEY = "lomba_sastra_penilaian_backup_v1";
+
+        // 4. INISIALISASI
+        document.addEventListener("DOMContentLoaded", () => {
+            const todayStr = new Date().toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+            document.getElementById("print-date-text").textContent = `Cikarang Utara, ${todayStr}`;
+            loadAllData();
+        });
+
+        // 5. MEMUAT SEMUA DATA (lomba_karya, lomba_report, lomba_penilaian)
+        async function loadAllData() {
+            const badge = document.getElementById("db-sync-badge");
+            const loadingEl = document.getElementById("karya-loading");
+            const gridEl = document.getElementById("karya-grid");
+
+            badge.textContent = "Menyinkronkan...";
+            badge.className = "px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-200";
+            loadingEl.classList.remove("hidden");
+            gridEl.innerHTML = "";
+
+            try {
+                // Muat lokal backup terlebih dahulu
+                const localRaw = localStorage.getItem(LOCAL_STORAGE_GRADES_KEY);
+                if (localRaw) {
+                    judgeState.gradesMap = JSON.parse(localRaw);
+                }
+
+                // 1. Ambil karya siswa dari tabel lomba_karya
+                const { data: karyaData, error: karyaErr } = await supabaseClient
+                    .from("lomba_karya")
+                    .select("*")
+                    .order("submitted_at", { ascending: false, nullsFirst: false })
+                    .order("updated_at", { ascending: false });
+
+                if (karyaErr) throw karyaErr;
+                judgeState.karyaList = karyaData || [];
+
+                // 2. Ambil data pelanggaran dari tabel lomba_report
+                const { data: reportData } = await supabaseClient
+                    .from("lomba_report")
+                    .select("*")
+                    .order("created_at", { ascending: false });
+                judgeState.reportsList = reportData || [];
+
+                // 3. Coba ambil data nilai dari tabel lomba_penilaian (jika tabel sudah dibuat)
+                const { data: gradeData, error: gradeErr } = await supabaseClient
+                    .from("lomba_penilaian")
+                    .select("*");
+
+                if (!gradeErr && Array.isArray(gradeData)) {
+                    judgeState.hasSupabaseGradeTable = true;
+                    gradeData.forEach(g => {
+                        judgeState.gradesMap[g.karya_id] = g;
+                    });
+                    localStorage.setItem(LOCAL_STORAGE_GRADES_KEY, JSON.stringify(judgeState.gradesMap));
+                } else {
+                    judgeState.hasSupabaseGradeTable = false;
+                }
+
+                populateClassFilter();
+                updateStatsCards();
+                applyFilters();
+                renderRecapTables();
+
+                badge.textContent = judgeState.hasSupabaseGradeTable
+                    ? "Terhubung (Cloud Sync Aktif)"
+                    : "Terhubung (Mode Simpan Lokal + Siap SQL)";
+                badge.className = "px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
+            } catch (err) {
+                console.error("Error loadAllData:", err);
+                badge.textContent = "Gagal Koneksi";
+                badge.className = "px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-rose-100 text-rose-800 border border-rose-200";
+                showToast("Gagal memuat data Supabase: " + err.message, "error");
+            } finally {
+                loadingEl.classList.add("hidden");
+            }
+        }
+
+        function populateClassFilter() {
+            const select = document.getElementById("filter-kelas");
+            const currentVal = select.value;
+            const classes = [...new Set(judgeState.karyaList.map(k => (k.kelas || "").trim()).filter(Boolean))].sort();
+
+            select.innerHTML = `<option value="all">Semua Kelas</option>`;
+            classes.forEach(cls => {
+                const opt = document.createElement("option");
+                opt.value = cls;
+                opt.textContent = cls;
+                select.appendChild(opt);
+            });
+            if (classes.includes(currentVal)) select.value = currentVal;
+        }
+
+        function updateStatsCards() {
+            const total = judgeState.karyaList.length;
+            const cerpen = judgeState.karyaList.filter(k => k.jenis_lomba === "cerpen").length;
+            const puisi = judgeState.karyaList.filter(k => k.jenis_lomba === "puisi").length;
+            const graded = judgeState.karyaList.filter(k => Boolean(judgeState.gradesMap[k.id])).length;
+            const ungraded = total - graded;
+            const reports = judgeState.reportsList.length;
+
+            document.getElementById("stat-total").textContent = total;
+            document.getElementById("stat-cerpen").textContent = cerpen;
+            document.getElementById("stat-puisi").textContent = puisi;
+            document.getElementById("stat-graded").textContent = graded;
+            document.getElementById("stat-ungraded").textContent = ungraded;
+            document.getElementById("stat-reports").textContent = reports;
+        }
+
+        function getReportForKarya(karya) {
+            return judgeState.reportsList.find(r =>
+                (r.siswa_id && karya.siswa_id && String(r.siswa_id) === String(karya.siswa_id)) ||
+                (r.nama_siswa === karya.nama_siswa && r.kelas === karya.kelas)
+            ) || null;
+        }
+
+        function getKaryaTitle(karya) {
+            if (karya.jenis_lomba === "cerpen") {
+                return (karya.cerpen && karya.cerpen.judul) ? karya.cerpen.judul : "(Tanpa Judul Cerpen)";
+            }
+            return (karya.puisi && karya.puisi.judul) ? karya.puisi.judul : "(Tanpa Judul Puisi)";
+        }
+
+        function getKaryaExcerpt(karya) {
+            if (karya.jenis_lomba === "cerpen") {
+                const text = (karya.cerpen && (karya.cerpen.orientasi || karya.cerpen.komplikasi)) || "";
+                return text.length > 135 ? text.substring(0, 135) + "..." : (text || "Belum ada isi naskah.");
+            }
+            const text = (karya.puisi && karya.puisi.isi) || "";
+            return text.length > 135 ? text.substring(0, 135) + "..." : (text || "Belum ada bait puisi.");
+        }
+
+        // 6. FILTER & RENDER DAFTAR KARYA
+        function applyFilters() {
+            const search = document.getElementById("filter-search").value.trim().toLowerCase();
+            const jenis = document.getElementById("filter-jenis").value;
+            const kelas = document.getElementById("filter-kelas").value;
+            const statusKarya = document.getElementById("filter-status-karya").value;
+            const statusNilai = document.getElementById("filter-status-nilai").value;
+
+            const filtered = judgeState.karyaList.filter(item => {
+                const title = getKaryaTitle(item).toLowerCase();
+                const name = (item.nama_siswa || "").toLowerCase();
+                const grade = judgeState.gradesMap[item.id];
+
+                if (search && !name.includes(search) && !title.includes(search)) return false;
+                if (jenis !== "all" && item.jenis_lomba !== jenis) return false;
+                if (kelas !== "all" && item.kelas !== kelas) return false;
+                if (statusKarya !== "all" && item.status !== statusKarya) return false;
+                if (statusNilai === "graded" && !grade) return false;
+                if (statusNilai === "ungraded" && grade) return false;
+
+                return true;
+            });
+
+            renderKaryaGrid(filtered);
+        }
+
+        function renderKaryaGrid(list) {
+            const grid = document.getElementById("karya-grid");
+            const emptyEl = document.getElementById("karya-empty");
+
+            if (list.length === 0) {
+                grid.innerHTML = "";
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+            emptyEl.classList.add("hidden");
+
+            grid.innerHTML = list.map(item => {
+                const isCerpen = item.jenis_lomba === "cerpen";
+                const grade = judgeState.gradesMap[item.id];
+                const report = getReportForKarya(item);
+                const title = escapeHtml(getKaryaTitle(item));
+                const excerpt = escapeHtml(getKaryaExcerpt(item));
+                const timeStr = item.submitted_at
+                    ? new Date(item.submitted_at).toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+                    : "Draft: " + new Date(item.updated_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+                return `
+                    <article class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:shadow-xl transition-all border ${grade ? "border-emerald-300/90" : "border-white/75"}">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${isCerpen ? "bg-violet-100 text-violet-800 border border-violet-200" : "bg-sky-100 text-sky-800 border border-sky-200"}">
+                                    ${isCerpen ? "📖 Cerpen" : "✒️ Puisi"}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    ${report ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-300" title="Tercatat pelanggaran keluar layar">🚨 ${report.jumlah_pelanggaran}x Report</span>` : ""}
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.status === "submitted" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                                        ${item.status === "submitted" ? "Submitted" : "Draft"}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-base font-extrabold text-indigo-950 line-clamp-1" title="${title}">"${title}"</h3>
+                                <p class="text-xs font-bold text-violet-800 mt-0.5">${escapeHtml(item.nama_siswa)} • <span class="text-indigo-900/75">${escapeHtml(item.kelas)}</span></p>
+                            </div>
+
+                            <p class="text-xs text-slate-700 bg-white/70 p-3 rounded-2xl border border-violet-100 leading-relaxed line-clamp-3 font-serif italic">
+                                ${excerpt}
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-indigo-950/10 flex items-center justify-between gap-2">
+                            <div>
+                                ${grade
+                                    ? `<div class="text-xs font-extrabold text-emerald-700">Nilai: <span class="text-base">${grade.total_skor}</span>/100 <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-[11px]">${grade.predikat}</span></div>`
+                                    : `<span class="text-[11px] font-semibold text-slate-500">${timeStr}</span>`
+                                }
+                            </div>
+                            <button type="button" onclick="openGradingModal('${item.id}')"
+                                class="px-4 py-2 rounded-xl text-xs font-bold text-white shadow transition active:scale-95
+                                       ${grade ? "bg-emerald-600 hover:bg-emerald-700" : "bg-gradient-to-r from-violet-600 to-sky-500 hover:opacity-95"}">
+                                ${grade ? "✏️ Edit Nilai" : "⚖️ Baca & Nilai"}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // 7. MODAL PENILAIAN KARYA & RUBRIK DINAMIS
+        function openGradingModal(karyaId) {
+            const karya = judgeState.karyaList.find(k => String(k.id) === String(karyaId));
+            if (!karya) return;
+
+            judgeState.activeKarya = karya;
+            const isCerpen = karya.jenis_lomba === "cerpen";
+            const existingGrade = judgeState.gradesMap[karya.id];
+            const report = getReportForKarya(karya);
+
+            // Header Modal
+            const badgeJenis = document.getElementById("modal-badge-jenis");
+            badgeJenis.textContent = isCerpen ? "Lomba Cerpen" : "Lomba Puisi";
+            document.getElementById("modal-student-name").textContent = karya.nama_siswa;
+            document.getElementById("modal-student-class").textContent = karya.kelas;
+            document.getElementById("modal-meta-info").textContent = karya.submitted_at
+                ? "Dikirim pada: " + new Date(karya.submitted_at).toLocaleString("id-ID")
+                : "Terakhir diperbarui (Draft): " + new Date(karya.updated_at).toLocaleString("id-ID");
+
+            const statusBadge = document.getElementById("modal-status-badge");
+            statusBadge.textContent = karya.status === "submitted" ? "Status: Submitted (Resmi)" : "Status: Draft";
+            statusBadge.className = karya.status === "submitted"
+                ? "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800"
+                : "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800";
+
+            // Alert Report Pelanggaran jika ada
+            const reportAlert = document.getElementById("modal-report-alert");
+            if (report) {
+                reportAlert.classList.remove("hidden");
+                document.getElementById("modal-report-desc").textContent = report.keterangan_report;
+                const logs = Array.isArray(report.log_kejadian) ? report.log_kejadian : [];
+                document.getElementById("modal-report-logs").innerHTML = logs.map(l =>
+                    `<div>• Pelanggaran ke-${l.pelanggaran_ke}: ${escapeHtml(l.alasan)} (${escapeHtml(l.waktu)})</div>`
+                ).join("");
+            } else {
+                reportAlert.classList.add("hidden");
+            }
+
+            // Render Naskah di Atas Kertas Bergaris
+            const manuscriptEl = document.getElementById("modal-manuscript-container");
+            if (isCerpen) {
+                const c = karya.cerpen || {};
+                const fullText = [c.judul, c.orientasi, c.komplikasi, c.klimaks, c.antiklimaks, c.resolusi].filter(Boolean).join(" ");
+                const wordCount = fullText.trim() ? fullText.trim().split(/\s+/).length : 0;
+                document.getElementById("modal-text-metrics").textContent = `Statistik Cerpen: ${wordCount} Kata • 6 Bagian Struktur Lengkap`;
+
+                const sections = [
+                    { num: "1", label: "Judul Cerpen", text: c.judul || "-", isTitle: true },
+                    { num: "2", label: "Pengenalan (Orientasi)", text: c.orientasi || "-" },
+                    { num: "3", label: "Pemunculan Masalah (Komplikasi)", text: c.komplikasi || "-" },
+                    { num: "4", label: "Puncak Masalah (Klimaks)", text: c.klimaks || "-" },
+                    { num: "5", label: "Penurunan (Antiklimaks)", text: c.antiklimaks || "-" },
+                    { num: "6", label: "Penyelesaian (Resolusi)", text: c.resolusi || "-" }
+                ];
+
+                manuscriptEl.innerHTML = sections.map(sec => `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-extrabold text-violet-900">
+                            <span class="w-5 h-5 rounded-md bg-violet-600 text-white flex items-center justify-center text-[11px]">${sec.num}</span>
+                            <span>${sec.label}</span>
+                        </div>
+                        <div class="lined-paper-read">
+                            <div class="lined-paper-content ${sec.isTitle ? "font-bold text-lg text-indigo-950" : ""}">${escapeHtml(sec.text)}</div>
+                        </div>
+                    </div>
+                `).join("");
+            } else {
+                const p = karya.puisi || {};
+                const isiText = p.isi || "";
+                const linesCount = isiText.trim() ? isiText.trim().split(/\n/).filter(l => l.trim() !== "").length : 0;
+                const stanzasCount = isiText.trim() ? isiText.trim().split(/\n\s*\n/).filter(b => b.trim() !== "").length : 0;
+                document.getElementById("modal-text-metrics").textContent = `Statistik Puisi: ${stanzasCount} Bait • ${linesCount} Larik/Baris`;
+
+                manuscriptEl.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-extrabold text-sky-900">
+                            <span class="w-5 h-5 rounded-md bg-sky-600 text-white flex items-center justify-center text-[11px]">1</span>
+                            <span>Judul Puisi</span>
+                        </div>
+                        <div class="lined-paper-read">
+                            <div class="lined-paper-content font-bold text-lg text-indigo-950">${escapeHtml(p.judul || "-")}</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-extrabold text-sky-900">
+                            <span class="w-5 h-5 rounded-md bg-sky-600 text-white flex items-center justify-center text-[11px]">2</span>
+                            <span>Isi Puisi (Bait & Larik)</span>
+                        </div>
+                        <div class="lined-paper-read">
+                            <div class="lined-paper-content min-h-[260px]">${escapeHtml(isiText || "-")}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Render Form Rubrik Penilaian
+            const rubricItems = RUBRICS[karya.jenis_lomba];
+            document.getElementById("rubric-title").textContent = isCerpen
+                ? "Rubrik Penilaian Cerpen"
+                : "Rubrik Penilaian Puisi";
+
+            judgeState.currentScores = {};
+            const savedBreakdown = (existingGrade && existingGrade.rincian_skor) || {};
+
+            const rubricListEl = document.getElementById("rubric-criteria-list");
+            rubricListEl.innerHTML = rubricItems.map(item => {
+                const defaultVal = savedBreakdown[item.key] !== undefined
+                    ? Number(savedBreakdown[item.key])
+                    : Math.round(item.max * 0.8);
+                judgeState.currentScores[item.key] = defaultVal;
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-violet-50/70 border border-violet-200/80 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-extrabold text-indigo-950">${item.label}</p>
+                                <p class="text-[11px] text-slate-600 leading-snug mt-0.5">${item.desc}</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <input type="number" id="num-${item.key}" min="0" max="${item.max}" step="1" value="${defaultVal}"
+                                    oninput="syncRubricScore('${item.key}', this.value, ${item.max})"
+                                    class="w-14 px-2 py-1 rounded-lg bg-white border border-violet-300 text-center text-xs font-extrabold text-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-500">
+                                <span class="text-[11px] font-bold text-slate-500">/${item.max}</span>
+                            </div>
+                        </div>
+                        <input type="range" id="range-${item.key}" min="0" max="${item.max}" step="1" value="${defaultVal}"
+                            oninput="syncRubricScore('${item.key}', this.value, ${item.max})"
+                            class="w-full rubric-slider">
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("juri-feedback").value = (existingGrade && existingGrade.catatan_juri) || "";
+            if (existingGrade && existingGrade.nama_juri) {
+                document.getElementById("juri-name").value = existingGrade.nama_juri;
+            }
+
+            recalculateTotalScore();
+            document.getElementById("grading-modal").classList.remove("hidden");
+        }
+
+        function closeGradingModal() {
+            document.getElementById("grading-modal").classList.add("hidden");
+            judgeState.activeKarya = null;
+        }
+
+        function syncRubricScore(key, rawValue, maxVal) {
+            let val = Number(rawValue);
+            if (isNaN(val) || val < 0) val = 0;
+            if (val > maxVal) val = maxVal;
+
+            judgeState.currentScores[key] = val;
+            document.getElementById(`num-${key}`).value = val;
+            document.getElementById(`range-${key}`).value = val;
+            recalculateTotalScore();
+        }
+
+        function getPredicate(score) {
+            if (score >= 90) return "A (Sangat Baik)";
+            if (score >= 80) return "B (Baik)";
+            if (score >= 70) return "C (Cukup)";
+            return "D (Perlu Bimbingan)";
+        }
+
+        function recalculateTotalScore() {
+            const total = Object.values(judgeState.currentScores).reduce((sum, v) => sum + Number(v || 0), 0);
+            const predikat = getPredicate(total);
+
+            document.getElementById("rubric-total-score").textContent = total;
+            const badge = document.getElementById("rubric-grade-badge");
+            badge.textContent = `Predikat: ${predikat}`;
+            badge.className = total >= 80
+                ? "inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-extrabold bg-emerald-100 text-emerald-800"
+                : "inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-extrabold bg-amber-100 text-amber-800";
+        }
+
+        // 8. SIMPAN HASIL PENILAIAN KE SUPABASE & LOCAL BACKUP
+        async function saveEvaluation() {
+            const karya = judgeState.activeKarya;
+            if (!karya) return;
+
+            const btnSave = document.getElementById("btn-save-grade");
+            btnSave.disabled = true;
+            btnSave.textContent = "Menyimpan...";
+
+            const totalSkor = Object.values(judgeState.currentScores).reduce((sum, v) => sum + Number(v || 0), 0);
+            const predikat = getPredicate(totalSkor);
+            const catatanJuri = document.getElementById("juri-feedback").value.trim();
+            const namaJuri = document.getElementById("juri-name").value.trim() || "Dewan Juri";
+            const nowIso = new Date().toISOString();
+
+            const gradeRecord = {
+                karya_id: karya.id,
+                siswa_id: karya.siswa_id,
+                nama_siswa: karya.nama_siswa,
+                kelas: karya.kelas,
+                jenis_lomba: karya.jenis_lomba,
+                rincian_skor: { ...judgeState.currentScores },
+                total_skor: totalSkor,
+                predikat: predikat,
+                catatan_juri: catatanJuri,
+                nama_juri: namaJuri,
+                updated_at: nowIso
+            };
+
+            // Simpan langsung ke state & localStorage agar tidak pernah hilang
+            judgeState.gradesMap[karya.id] = gradeRecord;
+            localStorage.setItem(LOCAL_STORAGE_GRADES_KEY, JSON.stringify(judgeState.gradesMap));
+
+            try {
+                const { error } = await supabaseClient
+                    .from("lomba_penilaian")
+                    .upsert([gradeRecord], { onConflict: "karya_id" });
+
+                if (error) {
+                    console.warn("Tabel lomba_penilaian belum tersedia di Supabase, tersimpan di browser:", error.message);
+                    showToast(`Nilai ${karya.nama_siswa} (${totalSkor}) tersimpan! (Klik 'SQL Nilai' untuk sinkron cloud)`, "success");
+                } else {
+                    judgeState.hasSupabaseGradeTable = true;
+                    showToast(`✓ Penilaian ${karya.nama_siswa} (${totalSkor}/100) tersimpan ke Supabase!`, "success");
+                }
+            } catch (err) {
+                showToast(`Nilai ${karya.nama_siswa} (${totalSkor}) tersimpan secara lokal.`, "success");
+            } finally {
+                btnSave.disabled = false;
+                btnSave.innerHTML = `<span>💾 Simpan Hasil Penilaian</span>`;
+                updateStatsCards();
+                applyFilters();
+                renderRecapTables();
+                closeGradingModal();
+            }
+        }
+
+        // 9. TAB PERINGKAT & REKAP JUARA + EKSPOR CSV
+        function switchMainTab(tab) {
+            const btnDaftar = document.getElementById("tab-btn-daftar");
+            const btnRekap = document.getElementById("tab-btn-rekap");
+            const secDaftar = document.getElementById("section-daftar");
+            const secRekap = document.getElementById("section-rekap");
+
+            if (tab === "daftar") {
+                btnDaftar.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-violet-800 shadow-sm";
+                btnRekap.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-indigo-950/75 hover:text-indigo-950";
+                secDaftar.classList.remove("hidden");
+                secRekap.classList.add("hidden");
+            } else {
+                btnRekap.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-violet-800 shadow-sm";
+                btnDaftar.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-indigo-950/75 hover:text-indigo-950";
+                secRekap.classList.remove("hidden");
+                secDaftar.classList.add("hidden");
+                renderRecapTables();
+            }
+        }
+
+        function renderRecapTables() {
+            renderCategoryRecap("cerpen", "tbody-rekap-cerpen", "rekap-cerpen-count");
+            renderCategoryRecap("puisi", "tbody-rekap-puisi", "rekap-puisi-count");
+        }
+
+        function renderCategoryRecap(jenis, tbodyId, countId) {
+            const tbody = document.getElementById(tbodyId);
+            const items = judgeState.karyaList
+                .filter(k => k.jenis_lomba === jenis)
+                .map(k => {
+                    const g = judgeState.gradesMap[k.id];
+                    const r = getReportForKarya(k);
+                    return {
+                        karya: k,
+                        grade: g,
+                        score: g ? Number(g.total_skor) : -1,
+                        report: r
+                    };
+                })
+                .sort((a, b) => b.score - a.score);
+
+            document.getElementById(countId).textContent = `${items.length} Peserta`;
+
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-500 italic">Belum ada peserta pada cabang ini.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items.map((row, idx) => {
+                const rank = row.score >= 0 ? idx + 1 : "-";
+                const medal = rank === 1 ? "🥇 1" : rank === 2 ? "🥈 2" : rank === 3 ? "🥉 3" : rank;
+                const title = escapeHtml(getKaryaTitle(row.karya));
+                const noteParts = [];
+                if (row.grade && row.grade.catatan_juri) noteParts.push(escapeHtml(row.grade.catatan_juri));
+                if (row.report) noteParts.push(`[⚠️ Report ${row.report.jumlah_pelanggaran}x keluar layar]`);
+
+                return `
+                    <tr class="${rank === 1 ? "bg-amber-50/70 font-semibold" : "hover:bg-slate-50"}">
+                        <td class="p-3 text-center font-extrabold text-indigo-950">${medal}</td>
+                        <td class="p-3 font-bold text-indigo-950">${escapeHtml(row.karya.nama_siswa)}</td>
+                        <td class="p-3 text-center font-semibold">${escapeHtml(row.karya.kelas)}</td>
+                        <td class="p-3 font-serif italic">"${title}"</td>
+                        <td class="p-3 text-center font-extrabold ${row.score >= 0 ? "text-violet-800" : "text-slate-400"}">
+                            ${row.score >= 0 ? row.score : "Belum"}
+                        </td>
+                        <td class="p-3 text-center text-xs font-bold">
+                            ${row.grade ? escapeHtml(row.grade.predikat) : "-"}
+                        </td>
+                        <td class="p-3 text-xs text-slate-700">${noteParts.join(" ") || "-"}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function exportRecapToCSV() {
+            const headers = ["No", "Cabang Lomba", "Nama Siswa", "Kelas", "Judul Karya", "Status Karya", "Skor Akhir", "Predikat", "Report Pelanggaran", "Catatan Juri", "Juri Penilai"];
+            const rows = [headers];
+
+            const sorted = [...judgeState.karyaList].sort((a, b) => {
+                if (a.jenis_lomba !== b.jenis_lomba) return a.jenis_lomba.localeCompare(b.jenis_lomba);
+                const sa = judgeState.gradesMap[a.id] ? Number(judgeState.gradesMap[a.id].total_skor) : -1;
+                const sb = judgeState.gradesMap[b.id] ? Number(judgeState.gradesMap[b.id].total_skor) : -1;
+                return sb - sa;
+            });
+
+            sorted.forEach((k, idx) => {
+                const g = judgeState.gradesMap[k.id];
+                const r = getReportForKarya(k);
+                rows.push([
+                    idx + 1,
+                    k.jenis_lomba.toUpperCase(),
+                    k.nama_siswa,
+                    k.kelas,
+                    getKaryaTitle(k),
+                    k.status,
+                    g ? g.total_skor : "Belum Dinilai",
+                    g ? g.predikat : "-",
+                    r ? `${r.jumlah_pelanggaran}x Pelanggaran` : "Aman (0)",
+                    g ? (g.catatan_juri || "-") : "-",
+                    g ? (g.nama_juri || "-") : "-"
+                ]);
+            });
+
+            const csvContent = "\uFEFF" + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `Rekap_Nilai_Lomba_Sastra_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("File Rekap Nilai (CSV) berhasil diunduh!", "success");
+        }
+
+        // 10. UTILITAS MODAL SQL, TOAST & ESCAPE HTML
+        function openSqlModal() {
+            document.getElementById("sql-modal").classList.remove("hidden");
+        }
+
+        function closeSqlModal() {
+            document.getElementById("sql-modal").classList.add("hidden");
+        }
+
+        function copySqlScript() {
+            const ta = document.getElementById("sql-script-text");
+            ta.select();
+            document.execCommand("copy");
+            showToast("Skrip SQL lomba_penilaian berhasil disalin!", "success");
+        }
+
+        function showToast(msg, type = "success") {
+            const container = document.getElementById("toast-container");
+            const box = document.getElementById("toast-box");
+            const msgEl = document.getElementById("toast-msg");
+
+            msgEl.textContent = msg;
+            box.className = type === "error"
+                ? "px-5 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2"
+                : "px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2";
+
+            container.classList.remove("opacity-0", "translate-y-4");
+            clearTimeout(window._judgeToastTimer);
+            window._judgeToastTimer = setTimeout(() => {
+                container.classList.add("opacity-0", "translate-y-4");
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>

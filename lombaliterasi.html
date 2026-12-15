@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lomba Cipta Sastra — Puisi & Cerpen</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --line-height-paper: 2.15rem;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            /* Gradasi Violet (#7c3aed, #8b5cf6) & Biru Muda (#38bdf8, #0ea5e9) */
+            background: linear-gradient(135deg, #3b0764 0%, #7c3aed 32%, #0ea5e9 72%, #38bdf8 100%);
+            background-attachment: fixed;
+            color: #1e1b4b;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ornamen Cahaya Ambient */
+        .bg-orb-1 {
+            position: fixed;
+            top: -12%;
+            left: -10%;
+            width: 46vw;
+            height: 46vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.42) 0%, rgba(124, 58, 237, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            bottom: -14%;
+            right: -8%;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(14, 165, 233, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Kartu Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.70);
+            box-shadow: 0 22px 55px rgba(30, 27, 75, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 8px 32px rgba(30, 27, 75, 0.14);
+        }
+
+        /* Kertas Bergaris Horizontal dengan Tekstur Sedikit Buram (Frosted Paper Texture) */
+        .lined-paper-wrapper {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(124, 58, 237, 0.08), 0 4px 18px rgba(14, 165, 233, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.38);
+            background-color: rgba(252, 250, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Tekstur serat kertas buram halus */
+        .lined-paper-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.36;
+            background-image:
+                radial-gradient(rgba(124, 58, 237, 0.14) 1px, transparent 0),
+                radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 0);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+            filter: blur(0.6px);
+            z-index: 1;
+        }
+
+        /* Garis tepi vertikal khas buku tulis */
+        .lined-paper-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2.3rem;
+            width: 1.5px;
+            background: rgba(244, 63, 94, 0.28);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .lined-paper-input {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.05rem;
+            line-height: var(--line-height-paper);
+            color: #1e1b4b;
+            background-color: transparent;
+            background-attachment: local;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent calc(var(--line-height-paper) - 1px),
+                rgba(124, 58, 237, 0.24) calc(var(--line-height-paper) - 1px),
+                rgba(14, 165, 233, 0.26) var(--line-height-paper)
+            );
+            padding: 0.25rem 1.25rem 0.5rem 3.1rem;
+            border: none;
+            outline: none;
+            resize: none;
+            overflow-y: hidden;
+            min-height: calc(var(--line-height-paper) * 4);
+            transition: background-color 0.2s ease;
+            -webkit-touch-callout: none;
+            user-select: text;
+        }
+
+        .lined-paper-input::placeholder {
+            color: rgba(76, 29, 149, 0.42);
+            font-style: italic;
+        }
+
+        .lined-paper-input:focus {
+            background-color: rgba(255, 255, 255, 0.38);
+        }
+
+        .lined-title-input {
+            min-height: calc(var(--line-height-paper) * 1.4);
+            font-weight: 600;
+            font-size: 1.15rem;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(124, 58, 237, 0.55);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-violet-200 selection:text-violet-900 flex flex-col justify-between">
+
+    <!-- Dekorasi Latar Belakang -->
+    <div class="bg-orb-1"></div>
+    <div class="bg-orb-2"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY / FIXED HEADER SAAT PENGERJAAN LOMBA (Tombol Kirim Kanan Atas) -->
+    <!-- ===================================================================== -->
+    <header id="exam-header" class="hidden fixed top-0 left-0 right-0 z-40 glass-header px-3 sm:px-6 py-3 transition-all">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Info Peserta, Status Auto-Save & Pelanggaran -->
+            <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-sky-500 flex items-center justify-center text-white font-bold shadow-md shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 id="header-student-name" class="text-sm sm:text-base font-bold text-indigo-950 truncate">Nama Siswa</h2>
+                        <span id="header-student-class" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-violet-100 text-violet-800 border border-violet-200">Kelas</span>
+                        <span id="header-category-badge" class="hidden sm:inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-sky-100 text-sky-800 border border-sky-200">Kategori</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 sm:gap-3 mt-0.5 text-xs flex-wrap">
+                        <span id="violation-counter-badge" class="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Pelanggaran: <span id="violation-count-text">0</span>/5
+                        </span>
+                        <span id="cerpen-progress-text" class="hidden text-violet-800 font-bold">0/6 bagian terisi</span>
+                        <span id="autosave-status" class="text-slate-500 font-medium">• Draft siap</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Kirim Karya Tetap di Pojok Kanan Atas -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-submit-karya" type="button" disabled
+                    onclick="openConfirmModal()"
+                    class="px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm text-white shadow-lg transition-all flex items-center gap-2
+                           disabled:opacity-45 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none
+                           bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 hover:from-violet-700 hover:to-sky-600 active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                    <span>Kirim Karya</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA                                                          -->
+    <!-- ===================================================================== -->
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 py-8 sm:py-12 w-full">
+
+        <!-- 1. HALAMAN LOGIN SISWA (DARI TABEL lomba_siswa) -->
+        <section id="view-login" class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 fade-in">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-violet-600 to-sky-400 text-white shadow-xl mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-violet-100/90 text-violet-800 border border-violet-200 mb-2">
+                    Festival Literasi & Sastra
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-indigo-950 tracking-tight">
+                    Lomba Puisi & Cerpen
+                </h1>
+                <p class="text-sm text-indigo-900/80 mt-1.5">
+                    Pilih kelas dan namamu untuk masuk ke mode layar penuh kompetisi.
+                </p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="login-loading" class="py-6 text-center">
+                <div class="inline-block w-8 h-8 border-4 border-violet-600 border-t-transparent rounded-full animate-spin mb-2"></div>
+                <p class="text-sm font-medium text-indigo-950">Memuat daftar kelas & siswa...</p>
+            </div>
+
+            <!-- Form Login -->
+            <form id="login-form" class="hidden space-y-5" onsubmit="handleLoginSubmit(event)">
+                <div>
+                    <label for="select-kelas" class="block text-sm font-bold text-indigo-950 mb-1.5">
+                        1. Pilih Kelas
+                    </label>
+                    <div class="relative">
+                        <select id="select-kelas" required
+                            class="w-full px-4 py-3.5 rounded-2xl bg-white/90 border border-violet-200 text-indigo-950 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent shadow-sm appearance-none cursor-pointer">
+                            <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-violet-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="select-nama" class="block text-sm font-bold text-indigo-950 mb-1.5">
+                        2. Pilih Nama Siswa
+                    </label>
+                    <div class="relative">
+                        <select id="select-nama" required disabled
+                            class="w-full px-4 py-3.5 rounded-2xl bg-white/90 border border-violet-200 text-indigo-950 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent shadow-sm appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                            <option value="">-- Pilih Kelas Dulu --</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-violet-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aturan Kompetisi -->
+                <div class="p-3.5 rounded-2xl bg-violet-950/5 border border-violet-300/60 text-xs text-indigo-950 space-y-1.5">
+                    <p class="font-bold text-violet-900 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-violet-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Tata Tertib Digital:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1 text-indigo-900/90">
+                        <li>Otomatis masuk ke mode <strong>Layar Penuh (Fullscreen)</strong>.</li>
+                        <li>Keluar layar / pindah tab maksimal <strong>5x pelanggaran</strong> sebelum dikunci & dilaporkan ke panitia.</li>
+                        <li>Fitur <strong>Tempel (Paste)</strong> diblokir penuh; karya wajib diketik sendiri.</li>
+                    </ul>
+                </div>
+
+                <button type="submit" id="btn-start-exam" disabled
+                    class="w-full py-3.5 px-6 rounded-2xl font-bold text-white text-base shadow-lg shadow-violet-600/30
+                           bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 hover:from-violet-700 hover:to-sky-600
+                           disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                    <span id="btn-start-text">Masuk & Mulai Lomba</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Pesan Error / Data Kosong dengan Tombol Muat Ulang -->
+            <div id="login-error-box" class="hidden mt-4 p-4 rounded-2xl bg-rose-50/95 border border-rose-300 text-rose-950 text-xs space-y-3">
+                <p class="font-bold text-rose-800 flex items-center gap-1.5">
+                    <span>⚠️ Gagal Memuat Data Siswa</span>
+                </p>
+                <p id="login-error-detail" class="leading-relaxed">Terjadi gangguan koneksi ke tabel lomba_siswa.</p>
+                <button type="button" onclick="fetchStudentsData()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow transition flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>Muat Ulang Data Siswa</span>
+                </button>
+            </div>
+
+            <div class="mt-6 pt-3 border-t border-indigo-900/10 flex items-center justify-between text-xs text-indigo-900/75">
+                <span id="db-status-indicator" class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-slate-400"></span> Menghubungkan...
+                </span>
+                <button type="button" onclick="fetchStudentsData()" class="hover:text-violet-700 underline decoration-dotted font-medium">
+                    Segarkan
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN PEMILIHAN KATEGORI (CERPEN / PUISI) -->
+        <section id="view-category" class="hidden w-full max-w-3xl glass-card rounded-3xl p-6 sm:p-10 fade-in">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200 mb-2">
+                    Peserta: <span id="cat-student-name" class="underline">Siswa</span> (<span id="cat-student-class">Kelas</span>)
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo-950">Pilih Cabang Lomba Sastra</h2>
+                <p class="text-sm text-indigo-900/80 mt-1">Pilih kategori karya yang akan kamu tulis hari ini.</p>
+            </div>
+
+            <!-- Banner Jika Ditemukan Draft Tersimpan -->
+            <div id="draft-found-banner" class="hidden mb-6 p-4 rounded-2xl bg-violet-100/90 border border-violet-300 text-violet-950 text-xs sm:text-sm flex items-center justify-between gap-3">
+                <div>
+                    <p class="font-bold">📝 Draf Tersimpan Ditemukan!</p>
+                    <p id="draft-found-desc" class="text-xs text-violet-800 mt-0.5">Kamu memiliki draf yang belum dikirim.</p>
+                </div>
+                <button type="button" id="btn-resume-draft"
+                    class="px-4 py-2 rounded-xl bg-violet-600 text-white font-bold text-xs shadow hover:bg-violet-700 shrink-0">
+                    Lanjutkan Draf
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Pilihan 1: Menulis Cerpen -->
+                <button type="button" onclick="selectCategory('cerpen')"
+                    class="group text-left p-6 rounded-3xl bg-white/85 hover:bg-white border-2 border-violet-200/80 hover:border-violet-600 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between active:scale-[0.99]">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-indigo-950 group-hover:text-violet-700 transition-colors">
+                            Lomba Cerpen
+                        </h3>
+                        <p class="text-xs sm:text-sm text-indigo-900/75 mt-2 leading-relaxed">
+                            Menulis cerita pendek terstruktur dalam 6 bagian alur: <strong>Judul, Orientasi, Komplikasi, Klimaks, Antiklimaks,</strong> dan <strong>Resolusi</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-violet-700">
+                        <span>Mulai Menulis Cerpen</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+
+                <!-- Pilihan 2: Menulis Puisi -->
+                <button type="button" onclick="selectCategory('puisi')"
+                    class="group text-left p-6 rounded-3xl bg-white/85 hover:bg-white border-2 border-sky-200/80 hover:border-sky-500 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between active:scale-[0.99]">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-indigo-950 group-hover:text-sky-700 transition-colors">
+                            Lomba Puisi
+                        </h3>
+                        <p class="text-xs sm:text-sm text-indigo-900/75 mt-2 leading-relaxed">
+                            Menciptakan karya puisi ekspresif dengan pilihan diksi, rima, dan majas indah terdiri dari <strong>Judul Puisi</strong> dan <strong>Isi Puisi</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-sky-700">
+                        <span>Mulai Menulis Puisi</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3A. HALAMAN EDITOR CERPEN (6 BAGIAN DINAMIS AUTO-EXPAND) -->
+        <section id="view-cerpen" class="hidden w-full max-w-4xl pt-16 sm:pt-20 pb-8 fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-violet-200/80 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-violet-700">Lembar Kerja Lomba Cerpen</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-indigo-950">Susun Struktur Cerita Pendekmu</h2>
+                    </div>
+                    <div class="text-xs text-indigo-950 bg-violet-100/80 px-3.5 py-2 rounded-xl border border-violet-200 font-medium">
+                        Progres: <strong id="cerpen-box-progress" class="text-violet-800">0/6 bagian terisi</strong> (Wajib lengkap)
+                    </div>
+                </div>
+
+                <div class="space-y-7">
+                    <!-- Bagian 1: Judul Cerpen -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="cerpen-judul" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+                                Judul Cerpen
+                            </label>
+                            <span id="status-cerpen-judul" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <p class="text-xs text-indigo-900/75">Tuliskan judul cerpen yang memikat dan menggambarkan inti cerita.</p>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="cerpen-judul" rows="1" placeholder="Ketik judul cerpen di sini..."
+                                class="lined-paper-input lined-title-input no-paste-field" data-section="cerpen"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 2: Pengenalan (Orientasi) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="cerpen-orientasi" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                                Pengenalan (Orientasi)
+                            </label>
+                            <span id="status-cerpen-orientasi" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <p class="text-xs text-indigo-900/75">Perkenalkan tokoh utama, penokohan, latar tempat, waktu, dan suasana awal cerita.</p>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="cerpen-orientasi" rows="4" placeholder="Tuliskan bagian pengenalan tokoh dan latar..."
+                                class="lined-paper-input no-paste-field" data-section="cerpen"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 3: Pemunculan Masalah (Komplikasi) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="cerpen-komplikasi" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+                                Pemunculan Masalah (Komplikasi)
+                            </label>
+                            <span id="status-cerpen-komplikasi" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <p class="text-xs text-indigo-900/75">Gambarkan awal timbulnya konflik atau tantangan yang mulai dihadapi tokoh.</p>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="cerpen-komplikasi" rows="4" placeholder="Tuliskan awal munculnya konflik dalam ceritamu..."
+                                class="lined-paper-input no-paste-field" data-section="cerpen"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 4: Puncak Masalah (Klimaks) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="cerpen-klimaks" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">4</span>
+                                Puncak Masalah (Klimaks)
+                            </label>
+                            <span id="status-cerpen-klimaks" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <p class="text-xs text-indigo-900/75">Tuliskan titik ketegangan tertinggi saat konflik memuncak.</p>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="cerpen-klimaks" rows="4" placeholder="Tuliskan puncak ketegangan konflik..."
+                                class="lined-paper-input no-paste-field" data-section="cerpen"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 5: Penurunan (Antiklimaks) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="cerpen-antiklimaks" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">5</span>
+                                Penurunan (Antiklimaks)
+                            </label>
+                            <span id="status-cerpen-antiklimaks" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <p class="text-xs text-indigo-900/75">Ceritakan ketegangan yang mulai mereda seiring munculnya titik terang.</p>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="cerpen-antiklimaks" rows="4" placeholder="Tuliskan peredaan konflik menuju penyelesaian..."
+                                class="lined-paper-input no-paste-field" data-section="cerpen"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 6: Penyelesaian (Resolusi) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="cerpen-resolusi" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">6</span>
+                                Penyelesaian (Resolusi)
+                            </label>
+                            <span id="status-cerpen-resolusi" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <p class="text-xs text-indigo-900/75">Tuliskan akhir nasib tokoh serta pesan moral atau amanat cerita.</p>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="cerpen-resolusi" rows="4" placeholder="Tuliskan penutup cerita dan penyelesaian akhir..."
+                                class="lined-paper-input no-paste-field" data-section="cerpen"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3B. HALAMAN EDITOR PUISI (2 BAGIAN DINAMIS AUTO-EXPAND) -->
+        <section id="view-puisi" class="hidden w-full max-w-3xl pt-16 sm:pt-20 pb-8 fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200/80 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Lembar Kerja Lomba Puisi</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-indigo-950">Tuangkan Bait-Bait Puisimu</h2>
+                    </div>
+                    <div class="text-xs text-indigo-950 bg-sky-100/80 px-3.5 py-2 rounded-xl border border-sky-200 font-medium">
+                        Isi <strong>Judul</strong> & <strong>Isi Puisi</strong> untuk mengirim karya.
+                    </div>
+                </div>
+
+                <div class="space-y-7">
+                    <!-- Bagian 1: Judul Puisi -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="puisi-judul" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-sky-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+                                Judul Puisi
+                            </label>
+                            <span id="status-puisi-judul" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="puisi-judul" rows="1" placeholder="Ketik judul puisimu di sini..."
+                                class="lined-paper-input lined-title-input no-paste-field" data-section="puisi"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 2: Isi Puisi -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="puisi-isi" class="text-sm sm:text-base font-bold text-indigo-950 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-sky-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+                                Isi Puisi (Bait & Larik)
+                            </label>
+                            <span id="status-puisi-isi" class="text-xs font-semibold text-rose-600">Belum diisi</span>
+                        </div>
+                        <p class="text-xs text-indigo-900/75">Gunakan diksi, imaji, dan majas yang puitis. Kertas bergaris akan memanjang otomatis mengikuti jumlah baitmu.</p>
+                        <div class="lined-paper-wrapper">
+                            <textarea id="puisi-isi" rows="10" placeholder="Tuliskan larik demi larik puisimu di atas kertas ini..."
+                                class="lined-paper-input no-paste-field" style="min-height: calc(var(--line-height-paper) * 10);" data-section="puisi"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN SUKSES / SUDAH MENGIRIM KARYA -->
+        <section id="view-success" class="hidden w-full max-w-lg glass-card rounded-3xl p-8 text-center fade-in">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-xl mb-5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h2 id="done-title" class="text-2xl sm:text-3xl font-extrabold text-indigo-950">Karya Berhasil Dikirim!</h2>
+            <p class="text-sm text-indigo-950/85 mt-2 leading-relaxed">
+                Terima kasih <strong id="done-student-name">Siswa</strong> (<span id="done-student-class">Kelas</span>). Karya <strong id="done-category" class="uppercase">PUISI/CERPEN</strong> milikmu telah tercatat resmi di database dewan juri dan tidak dapat diubah kembali.
+            </p>
+            <div class="mt-6 p-4 rounded-2xl bg-white/75 border border-violet-200 text-xs text-indigo-950 space-y-1.5">
+                <p>Status Karya: <span class="font-bold text-emerald-700">SUBMITTED (TERKIRIM)</span></p>
+                <p id="done-time-info">Waktu Kirim: -</p>
+                <p>Catatan Keamanan Layar: <span id="done-violation-summary" class="font-semibold">0 Pelanggaran</span></p>
+            </div>
+            <button type="button" onclick="location.reload()"
+                class="mt-6 px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-sky-500 text-white font-bold text-sm shadow-md hover:opacity-95 transition">
+                Kembali ke Halaman Awal
+            </button>
+        </section>
+
+        <!-- 5. HALAMAN TERKUNCI AKIBAT 5X PELANGGARAN (TERLAPOR KE TABEL lomba_report) -->
+        <section id="view-disqualified" class="hidden w-full max-w-lg glass-card rounded-3xl p-8 text-center fade-in border-2 border-rose-500">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-rose-600 to-red-500 text-white flex items-center justify-center shadow-xl mb-5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 mb-2">
+                PELANGGARAN MAKSIMAL (5/5)
+            </span>
+            <h2 class="text-2xl font-extrabold text-rose-950">Area Penulisan Dikunci!</h2>
+            <p class="text-sm text-indigo-950/85 mt-2 leading-relaxed">
+                Sistem mendeteksi bahwa <strong id="dq-student-name">Siswa</strong> telah mencoba keluar dari layar ujian sebanyak <strong>5 kali</strong>. Seluruh log pelanggaran telah otomatis dikirim ke tabel <strong>lomba_report</strong> untuk ditindaklanjuti panitia.
+            </p>
+            <div id="dq-report-status" class="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800">
+                Mengirim laporan pelanggaran ke server...
+            </div>
+            <button type="button" onclick="location.reload()"
+                class="mt-6 px-6 py-3 rounded-2xl bg-slate-800 text-white font-bold text-sm shadow-md hover:bg-slate-900 transition">
+                Kembali ke Beranda
+            </button>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER KREDIT RESMI                                                   -->
+    <!-- ===================================================================== -->
+    <footer class="relative z-10 w-full py-4 px-4 text-center">
+        <div class="inline-block px-5 py-2 rounded-full bg-white/25 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-medium shadow-sm">
+            Dikembangkan oleh <strong>Algian Manggara, S.Agr - SMP Negeri 8 Cikarang Utara</strong>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- OVERLAY PAKSA FULLSCREEN SAAT KELUAR LAYAR (< 5 PELANGGARAN)          -->
+    <!-- ===================================================================== -->
+    <div id="fullscreen-warning-overlay" class="hidden fixed inset-0 z-50 bg-indigo-950/90 backdrop-blur-xl flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-2 border-amber-400">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-indigo-950">Peringatan Keluar Layar!</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+                Kamu terdeteksi keluar dari mode layar penuh atau berpindah tab/aplikasi.
+            </p>
+            <div class="my-4 py-2.5 px-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 font-bold text-sm">
+                Pelanggaran Tercatat: <span id="overlay-violation-count">1</span> dari 5
+            </div>
+            <p class="text-xs text-slate-500 mb-5">
+                Pada pelanggaran ke-5, lembar kerja akan dikunci otomatis dan dilaporkan ke tabel <strong>lomba_report</strong> panitia.
+            </p>
+            <button type="button" onclick="resumeFullscreenMode()"
+                class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 to-sky-500 text-white font-bold text-sm shadow-lg hover:opacity-95 active:scale-95 transition">
+                Kembali ke Layar Penuh & Lanjutkan
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KONFIRMASI SEBELUM KIRIM KARYA                                  -->
+    <!-- ===================================================================== -->
+    <div id="confirm-submit-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-violet-200 fade-in">
+            <div class="w-14 h-14 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-indigo-950">Konfirmasi Pengiriman Karya</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+                Apakah Anda yakin ingin mengirim karya ini? Setelah dikirim, karya tidak dapat diubah lagi.
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button type="button" onclick="closeConfirmModal()"
+                    class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    Batal / Periksa Lagi
+                </button>
+                <button type="button" id="btn-final-send" onclick="submitFinalKarya()"
+                    class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 text-white font-bold text-sm shadow-md hover:opacity-95 transition flex items-center gap-2">
+                    <span>Ya, Kirim Karya</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFIKASI                                                      -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+        <div id="toast-box" class="px-5 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2 border border-rose-400">
+            <span>🚫</span>
+            <span id="toast-message">Fitur Tempel (Paste) dilarang!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA APLIKASI & SUPABASE                                            -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. INISIALISASI SUPABASE
+        const SUPABASE_URL = "https://dlzmdjidgmenrweuohzd.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsem1kamlkZ21lbnJ3ZXVvaHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjEyMjIsImV4cCI6MjExMTczNzIyMn0.lNDJzShdUPYwJ2l_eWXX1vmYjzAu7ICMOW0tArJtxH8";
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // 2. STATE APLIKASI
+        const appState = {
+            students: [],
+            selectedStudentObj: null, // { id, nama_siswa, kelas }
+            category: "",             // 'cerpen' | 'puisi'
+            karyaRecordId: null,      // ID baris pada tabel lomba_karya
+            reportRecordId: null,     // ID baris pada tabel lomba_report
+            existingDraft: null,
+            isExamActive: false,
+            isLockedOrSubmitted: false,
+            violationCount: 0,
+            maxViolations: 5,
+            violationLogs: [],
+            lastViolationTimestamp: 0,
+            autoSaveTimer: null,
+            isSavingDraft: false,
+            toastTimer: null
+        };
+
+        // 3. INISIALISASI HALAMAN
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchStudentsData();
+            setupAutoExpandTextareas();
+            setupAntiPasteProtection();
+            setupSecurityMonitoring();
+        });
+
+        // 4. MEMUAT DATA KELAS & SISWA DARI TABEL lomba_siswa
+        async function fetchStudentsData() {
+            const loadingEl = document.getElementById("login-loading");
+            const formEl = document.getElementById("login-form");
+            const errorBox = document.getElementById("login-error-box");
+            const errorDetail = document.getElementById("login-error-detail");
+            const statusIndicator = document.getElementById("db-status-indicator");
+
+            loadingEl.classList.remove("hidden");
+            formEl.classList.add("hidden");
+            errorBox.classList.add("hidden");
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from("lomba_siswa")
+                    .select("id, nama_siswa, kelas")
+                    .order("kelas", { ascending: true })
+                    .order("nama_siswa", { ascending: true });
+
+                if (error) throw error;
+
+                appState.students = data || [];
+                loadingEl.classList.add("hidden");
+
+                if (appState.students.length === 0) {
+                    errorBox.classList.remove("hidden");
+                    errorDetail.textContent = "Tabel lomba_siswa masih kosong. Silakan tambahkan data nama siswa dan kelas di Supabase terlebih dahulu.";
+                    statusIndicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Terhubung (0 Siswa)`;
+                } else {
+                    populateClassDropdown(appState.students);
+                    formEl.classList.remove("hidden");
+                    statusIndicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung (${appState.students.length} Siswa)`;
+                }
+            } catch (err) {
+                console.error("Error fetchStudentsData:", err);
+                loadingEl.classList.add("hidden");
+                errorBox.classList.remove("hidden");
+                errorDetail.textContent = "Gagal memuat data dari Supabase: " + (err.message || "Periksa koneksi internet Anda.");
+                statusIndicator.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Gagal Terhubung`;
+            }
+        }
+
+        function populateClassDropdown(students) {
+            const selectKelas = document.getElementById("select-kelas");
+            const selectNama = document.getElementById("select-nama");
+            const btnStart = document.getElementById("btn-start-exam");
+
+            const uniqueClasses = [...new Set(students.map(s => (s.kelas || "").trim()).filter(Boolean))].sort();
+
+            selectKelas.innerHTML = `<option value="">-- Pilih Kelas Terlebih Dahulu --</option>`;
+            uniqueClasses.forEach(cls => {
+                const opt = document.createElement("option");
+                opt.value = cls;
+                opt.textContent = cls;
+                selectKelas.appendChild(opt);
+            });
+
+            selectKelas.onchange = () => {
+                const chosenClass = selectKelas.value;
+                appState.selectedStudentObj = null;
+                btnStart.disabled = true;
+
+                if (!chosenClass) {
+                    selectNama.innerHTML = `<option value="">-- Pilih Kelas Dulu --</option>`;
+                    selectNama.disabled = true;
+                    return;
+                }
+
+                const filtered = students.filter(s => (s.kelas || "").trim() === chosenClass);
+                selectNama.innerHTML = `<option value="">-- Pilih Nama Siswa (${filtered.length} peserta) --</option>`;
+                filtered.forEach(st => {
+                    const opt = document.createElement("option");
+                    opt.value = st.id;
+                    opt.textContent = st.nama_siswa;
+                    selectNama.appendChild(opt);
+                });
+                selectNama.disabled = false;
+            };
+
+            selectNama.onchange = () => {
+                const chosenId = selectNama.value;
+                appState.selectedStudentObj = students.find(s => String(s.id) === String(chosenId)) || null;
+                btnStart.disabled = !appState.selectedStudentObj;
+            };
+        }
+
+        // 5. LOGIN, CEK STATUS KARYA / REPORT SEBELUMNYA & PAKSA FULLSCREEN
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const student = appState.selectedStudentObj;
+            if (!student) return;
+
+            const btnStart = document.getElementById("btn-start-exam");
+            const btnText = document.getElementById("btn-start-text");
+            btnStart.disabled = true;
+            btnText.textContent = "Memeriksa Status Peserta...";
+
+            // Wajib memicu requestFullscreen() saat interaksi klik login
+            await requestBrowserFullscreen();
+
+            try {
+                // Cek apakah siswa sudah pernah terkunci di lomba_report (>= 5 pelanggaran)
+                const { data: reportData } = await supabaseClient
+                    .from("lomba_report")
+                    .select("*")
+                    .eq("siswa_id", student.id)
+                    .gte("jumlah_pelanggaran", 5)
+                    .limit(1);
+
+                if (reportData && reportData.length > 0) {
+                    appState.isLockedOrSubmitted = true;
+                    document.getElementById("dq-student-name").textContent = student.nama_siswa;
+                    document.getElementById("dq-report-status").textContent =
+                        "Akun peserta ini sudah terkunci karena tercatat melakukan 5 kali pelanggaran keluar layar.";
+                    switchView("view-disqualified");
+                    return;
+                }
+
+                // Cek riwayat karya di tabel lomba_karya
+                const { data: karyaData, error: karyaErr } = await supabaseClient
+                    .from("lomba_karya")
+                    .select("*")
+                    .eq("siswa_id", student.id)
+                    .order("updated_at", { ascending: false })
+                    .limit(1);
+
+                if (karyaErr) throw karyaErr;
+
+                if (karyaData && karyaData.length > 0) {
+                    const record = karyaData[0];
+
+                    // Jika sudah berstatus 'submitted', cegah pengiriman ganda
+                    if (record.status === "submitted") {
+                        appState.isLockedOrSubmitted = true;
+                        document.getElementById("done-title").textContent = "Karya Sudah Terkirim Sebelumnya";
+                        document.getElementById("done-student-name").textContent = student.nama_siswa;
+                        document.getElementById("done-student-class").textContent = student.kelas;
+                        document.getElementById("done-category").textContent = record.jenis_lomba;
+                        document.getElementById("done-time-info").textContent =
+                            "Waktu Kirim: " + (record.submitted_at ? new Date(record.submitted_at).toLocaleString("id-ID") : "Tercatat");
+                        document.getElementById("done-violation-summary").textContent = "Terkunci (Submitted)";
+                        switchView("view-success");
+                        return;
+                    }
+
+                    // Jika masih 'draft', simpan ke state agar bisa dilanjutkan
+                    if (record.status === "draft") {
+                        appState.existingDraft = record;
+                        appState.karyaRecordId = record.id;
+                    }
+                }
+
+                // Aktifkan sesi lomba & pengawasan layar penuh
+                appState.isExamActive = true;
+
+                document.getElementById("cat-student-name").textContent = student.nama_siswa;
+                document.getElementById("cat-student-class").textContent = student.kelas;
+                document.getElementById("header-student-name").textContent = student.nama_siswa;
+                document.getElementById("header-student-class").textContent = student.kelas;
+
+                // Tampilkan banner draf jika ada
+                if (appState.existingDraft) {
+                    const draftBanner = document.getElementById("draft-found-banner");
+                    const draftDesc = document.getElementById("draft-found-desc");
+                    const resumeBtn = document.getElementById("btn-resume-draft");
+                    const jenisLabel = appState.existingDraft.jenis_lomba === "cerpen" ? "Cerpen" : "Puisi";
+
+                    draftBanner.classList.remove("hidden");
+                    draftDesc.textContent = `Ditemukan draf ${jenisLabel} terakhir disimpan pada ${new Date(appState.existingDraft.updated_at).toLocaleTimeString("id-ID")}.`;
+                    resumeBtn.onclick = () => selectCategory(appState.existingDraft.jenis_lomba, true);
+                }
+
+                switchView("view-category");
+            } catch (err) {
+                console.error("Gagal memeriksa status peserta:", err);
+                showToast("Terjadi kesalahan saat memeriksa data: " + err.message, "error");
+                btnStart.disabled = false;
+                btnText.textContent = "Masuk & Mulai Lomba";
+            }
+        }
+
+        async function requestBrowserFullscreen() {
+            const elem = document.documentElement;
+            try {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    if (elem.requestFullscreen) {
+                        await elem.requestFullscreen();
+                    } else if (elem.webkitRequestFullscreen) {
+                        await elem.webkitRequestFullscreen();
+                    } else if (elem.msRequestFullscreen) {
+                        await elem.msRequestFullscreen();
+                    }
+                }
+            } catch (err) {
+                console.warn("Fullscreen request info:", err);
+            }
+        }
+
+        async function resumeFullscreenMode() {
+            await requestBrowserFullscreen();
+            document.getElementById("fullscreen-warning-overlay").classList.add("hidden");
+        }
+
+        // 6. MEMILIH KATEGORI LOMBA ('cerpen' atau 'puisi') & MEMUAT DRAF JIKA ADA
+        async function selectCategory(category, loadSavedDraft = false) {
+            appState.category = category; // 'cerpen' atau 'puisi'
+            await requestBrowserFullscreen();
+
+            const header = document.getElementById("exam-header");
+            const badge = document.getElementById("header-category-badge");
+            const headerProgress = document.getElementById("cerpen-progress-text");
+
+            header.classList.remove("hidden");
+            badge.textContent = category === "cerpen" ? "Kategori: Cerpen" : "Kategori: Puisi";
+
+            // Muat isi draf jika kategori cocok dengan draf yang tersimpan
+            if (appState.existingDraft && appState.existingDraft.jenis_lomba === category) {
+                if (category === "cerpen" && appState.existingDraft.cerpen) {
+                    const c = appState.existingDraft.cerpen;
+                    setFieldValue("cerpen-judul", c.judul || "");
+                    setFieldValue("cerpen-orientasi", c.orientasi || "");
+                    setFieldValue("cerpen-komplikasi", c.komplikasi || "");
+                    setFieldValue("cerpen-klimaks", c.klimaks || "");
+                    setFieldValue("cerpen-antiklimaks", c.antiklimaks || "");
+                    setFieldValue("cerpen-resolusi", c.resolusi || "");
+                } else if (category === "puisi" && appState.existingDraft.puisi) {
+                    const p = appState.existingDraft.puisi;
+                    setFieldValue("puisi-judul", p.judul || "");
+                    setFieldValue("puisi-isi", p.isi || "");
+                }
+                if (loadSavedDraft) {
+                    showToast("Draf karya berhasil dimuat!", "success");
+                }
+            } else if (appState.existingDraft && appState.existingDraft.jenis_lomba !== category) {
+                // Jika siswa memilih kategori berbeda dari draf lama, reset ID agar membuat baris baru
+                appState.karyaRecordId = null;
+            }
+
+            if (category === "cerpen") {
+                headerProgress.classList.remove("hidden");
+                switchView("view-cerpen");
+                validateCerpenForm();
+                document.querySelectorAll("#view-cerpen textarea").forEach(autoResizeTextarea);
+            } else {
+                headerProgress.classList.add("hidden");
+                switchView("view-puisi");
+                validatePuisiForm();
+                document.querySelectorAll("#view-puisi textarea").forEach(autoResizeTextarea);
+            }
+        }
+
+        function setFieldValue(id, val) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.value = val;
+                el.dataset.prevValue = val;
+            }
+        }
+
+        function switchView(viewId) {
+            const views = ["view-login", "view-category", "view-cerpen", "view-puisi", "view-success", "view-disqualified"];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === viewId) el.classList.remove("hidden");
+                else el.classList.add("hidden");
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 7. AUTO-EXPAND TEXTAREA & VALIDASI REALTIME
+        function autoResizeTextarea(textarea) {
+            textarea.style.height = "auto";
+            textarea.style.height = textarea.scrollHeight + "px";
+        }
+
+        function setupAutoExpandTextareas() {
+            const textareas = document.querySelectorAll(".lined-paper-input");
+            textareas.forEach(ta => {
+                ta.dataset.prevValue = "";
+
+                ta.addEventListener("input", () => {
+                    autoResizeTextarea(ta);
+                    if (ta.dataset.section === "cerpen") {
+                        validateCerpenForm();
+                    } else if (ta.dataset.section === "puisi") {
+                        validatePuisiForm();
+                    }
+                    scheduleAutoSaveDraft();
+                });
+
+                window.addEventListener("resize", () => autoResizeTextarea(ta));
+            });
+        }
+
+        function validateCerpenForm() {
+            const fields = [
+                { id: "cerpen-judul", statusId: "status-cerpen-judul" },
+                { id: "cerpen-orientasi", statusId: "status-cerpen-orientasi" },
+                { id: "cerpen-komplikasi", statusId: "status-cerpen-komplikasi" },
+                { id: "cerpen-klimaks", statusId: "status-cerpen-klimaks" },
+                { id: "cerpen-antiklimaks", statusId: "status-cerpen-antiklimaks" },
+                { id: "cerpen-resolusi", statusId: "status-cerpen-resolusi" }
+            ];
+
+            let filledCount = 0;
+            fields.forEach(f => {
+                const val = document.getElementById(f.id).value.trim();
+                const statusEl = document.getElementById(f.statusId);
+                if (val.length > 0) {
+                    filledCount++;
+                    statusEl.textContent = "✓ Terisi";
+                    statusEl.className = "text-xs font-bold text-emerald-700";
+                } else {
+                    statusEl.textContent = "Belum diisi";
+                    statusEl.className = "text-xs font-semibold text-rose-600";
+                }
+            });
+
+            const progressLabel = `${filledCount}/6 bagian terisi`;
+            document.getElementById("cerpen-progress-text").textContent = progressLabel;
+            document.getElementById("cerpen-box-progress").textContent = progressLabel;
+
+            const submitBtn = document.getElementById("btn-submit-karya");
+            submitBtn.disabled = filledCount < 6;
+        }
+
+        function validatePuisiForm() {
+            const judul = document.getElementById("puisi-judul").value.trim();
+            const isi = document.getElementById("puisi-isi").value.trim();
+
+            const statusJudul = document.getElementById("status-puisi-judul");
+            const statusIsi = document.getElementById("status-puisi-isi");
+
+            statusJudul.textContent = judul.length > 0 ? "✓ Terisi" : "Belum diisi";
+            statusJudul.className = judul.length > 0 ? "text-xs font-bold text-emerald-700" : "text-xs font-semibold text-rose-600";
+
+            statusIsi.textContent = isi.length > 0 ? "✓ Terisi" : "Belum diisi";
+            statusIsi.className = isi.length > 0 ? "text-xs font-bold text-emerald-700" : "text-xs font-semibold text-rose-600";
+
+            const submitBtn = document.getElementById("btn-submit-karya");
+            submitBtn.disabled = !(judul.length > 0 && isi.length > 0);
+        }
+
+        // 8. AUTO-SAVE DRAFT BERKALA KE TABEL lomba_karya
+        function scheduleAutoSaveDraft() {
+            if (!appState.isExamActive || appState.isLockedOrSubmitted || !appState.category) return;
+
+            const statusEl = document.getElementById("autosave-status");
+            statusEl.textContent = "• Mengetik...";
+            statusEl.className = "text-amber-700 font-medium";
+
+            clearTimeout(appState.autoSaveTimer);
+            appState.autoSaveTimer = setTimeout(() => {
+                saveDraftToSupabase();
+            }, 2500);
+        }
+
+        async function saveDraftToSupabase() {
+            if (appState.isLockedOrSubmitted || appState.isSavingDraft || !appState.selectedStudentObj || !appState.category) return;
+
+            appState.isSavingDraft = true;
+            const statusEl = document.getElementById("autosave-status");
+            statusEl.textContent = "• Menyimpan draf...";
+
+            const student = appState.selectedStudentObj;
+            const isCerpen = appState.category === "cerpen";
+            const nowIso = new Date().toISOString();
+
+            const payload = {
+                siswa_id: student.id,
+                nama_siswa: student.nama_siswa,
+                kelas: student.kelas,
+                jenis_lomba: appState.category,
+                puisi: !isCerpen ? getPuisiPayload() : null,
+                cerpen: isCerpen ? getCerpenPayload() : null,
+                status: "draft",
+                updated_at: nowIso
+            };
+
+            try {
+                if (appState.karyaRecordId) {
+                    const { error } = await supabaseClient
+                        .from("lomba_karya")
+                        .update(payload)
+                        .eq("id", appState.karyaRecordId);
+                    if (error) throw error;
+                } else {
+                    const { data, error } = await supabaseClient
+                        .from("lomba_karya")
+                        .insert([payload])
+                        .select("id")
+                        .single();
+                    if (error) throw error;
+                    if (data) appState.karyaRecordId = data.id;
+                }
+
+                statusEl.textContent = "✓ Draf tersimpan (" + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + ")";
+                statusEl.className = "text-emerald-700 font-semibold";
+            } catch (err) {
+                console.warn("Auto-save draft gagal:", err);
+                statusEl.textContent = "• Gagal simpan draf";
+                statusEl.className = "text-rose-600 font-medium";
+            } finally {
+                appState.isSavingDraft = false;
+            }
+        }
+
+        // 9. PROTEKSI ANTI-PASTE KETAT (ANDROID & DESKTOP)
+        function setupAntiPasteProtection() {
+            const fields = document.querySelectorAll(".no-paste-field");
+
+            fields.forEach(field => {
+                // 1. Blokir event paste standar
+                field.addEventListener("paste", (e) => {
+                    e.preventDefault();
+                    showToast("🚫 Tempel (Paste) dilarang! Ketik karyamu sendiri.");
+                });
+
+                // 2. Blokir drag & drop teks
+                field.addEventListener("drop", (e) => {
+                    e.preventDefault();
+                    showToast("🚫 Menyeret teks ke lembar kerja tidak diizinkan.");
+                });
+
+                // 3. Blokir menu konteks klik kanan / tekan lama di Android
+                field.addEventListener("contextmenu", (e) => {
+                    e.preventDefault();
+                    showToast("🚫 Menu konteks dinonaktifkan selama lomba.");
+                });
+
+                // 4. Blokir pintasan Ctrl+V / Cmd+V / Shift+Insert
+                field.addEventListener("keydown", (e) => {
+                    if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "v" || e.key.toLowerCase() === "x")) {
+                        e.preventDefault();
+                        showToast("🚫 Pintasan tempel (Ctrl+V) diblokir.");
+                    }
+                    if (e.shiftKey && e.key === "Insert") {
+                        e.preventDefault();
+                        showToast("🚫 Pintasan tempel diblokir.");
+                    }
+                });
+
+                // 5. Blokir beforeinput dari clipboard Android Gboard / Samsung Keyboard
+                field.addEventListener("beforeinput", (e) => {
+                    const blockedTypes = [
+                        "insertFromPaste",
+                        "insertFromPasteAsQuotation",
+                        "insertFromDrop",
+                        "insertFromYank"
+                    ];
+                    if (e.inputType && blockedTypes.includes(e.inputType)) {
+                        e.preventDefault();
+                        showToast("🚫 Tempel dari papan klip (clipboard) Android diblokir!");
+                    }
+                });
+
+                // 6. Deteksi lonjakan karakter mendadak (pengaman ekstra papan klip keyboard mobile)
+                field.addEventListener("input", () => {
+                    const prev = field.dataset.prevValue || "";
+                    const curr = field.value;
+                    const diff = curr.length - prev.length;
+
+                    if (diff > 16) {
+                        field.value = prev;
+                        autoResizeTextarea(field);
+                        showToast("🚫 Terdeteksi tempel teks massal! Silakan ketik kata demi kata.");
+                    } else {
+                        field.dataset.prevValue = curr;
+                    }
+                });
+            });
+        }
+
+        function showToast(message, type = "error") {
+            const container = document.getElementById("toast-container");
+            const box = document.getElementById("toast-box");
+            const msgEl = document.getElementById("toast-message");
+
+            msgEl.textContent = message;
+            if (type === "success") {
+                box.className = "px-5 py-3 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2 border border-emerald-400";
+            } else {
+                box.className = "px-5 py-3 rounded-2xl bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2 border border-rose-400";
+            }
+
+            container.classList.remove("opacity-0", "translate-y-4");
+            clearTimeout(appState.toastTimer);
+            appState.toastTimer = setTimeout(() => {
+                container.classList.add("opacity-0", "translate-y-4");
+            }, 3000);
+        }
+
+        // 10. PENGAWASAN LAYAR PENUH & PELANGGARAN KE TABEL lomba_report
+        function setupSecurityMonitoring() {
+            document.addEventListener("fullscreenchange", () => {
+                if (appState.isExamActive && !appState.isLockedOrSubmitted && !document.fullscreenElement) {
+                    registerScreenViolation("Keluar dari mode Fullscreen");
+                }
+            });
+
+            document.addEventListener("webkitfullscreenchange", () => {
+                if (appState.isExamActive && !appState.isLockedOrSubmitted && !document.webkitFullscreenElement) {
+                    registerScreenViolation("Keluar dari mode Fullscreen (WebKit)");
+                }
+            });
+
+            document.addEventListener("visibilitychange", () => {
+                if (appState.isExamActive && !appState.isLockedOrSubmitted && document.hidden) {
+                    registerScreenViolation("Berpindah tab atau aplikasi lain");
+                }
+            });
+
+            window.addEventListener("blur", () => {
+                if (appState.isExamActive && !appState.isLockedOrSubmitted) {
+                    registerScreenViolation("Layar ujian kehilangan fokus");
+                }
+            });
+        }
+
+        async function registerScreenViolation(reason) {
+            const now = Date.now();
+            if (now - appState.lastViolationTimestamp < 1500) return;
+            appState.lastViolationTimestamp = now;
+
+            appState.violationCount += 1;
+            const timeStr = new Date().toLocaleTimeString("id-ID");
+            appState.violationLogs.push({
+                pelanggaran_ke: appState.violationCount,
+                alasan: reason,
+                waktu: timeStr
+            });
+
+            document.getElementById("violation-count-text").textContent = appState.violationCount;
+            document.getElementById("violation-counter-badge").className = "inline-flex items-center gap-1 font-bold text-rose-600";
+
+            if (appState.violationCount >= appState.maxViolations) {
+                // Kunci sesi & kirim otomatis ke tabel lomba_report
+                appState.isLockedOrSubmitted = true;
+                appState.isExamActive = false;
+                clearTimeout(appState.autoSaveTimer);
+
+                document.getElementById("fullscreen-warning-overlay").classList.add("hidden");
+                document.getElementById("exam-header").classList.add("hidden");
+                document.getElementById("dq-student-name").textContent = appState.selectedStudentObj.nama_siswa;
+                switchView("view-disqualified");
+
+                // Simpan juga draf terakhir jika siswa sudah mengetik sesuatu
+                if (appState.category) {
+                    await saveDraftToSupabase();
+                }
+
+                await sendReportToSupabase();
+            } else {
+                document.getElementById("overlay-violation-count").textContent = appState.violationCount;
+                document.getElementById("fullscreen-warning-overlay").classList.remove("hidden");
+            }
+        }
+
+        async function sendReportToSupabase() {
+            const statusBox = document.getElementById("dq-report-status");
+            const student = appState.selectedStudentObj;
+            const jenisLomba = appState.category || "cerpen";
+
+            const reportPayload = {
+                siswa_id: student.id,
+                nama_siswa: student.nama_siswa,
+                kelas: student.kelas,
+                jenis_lomba: jenisLomba,
+                jumlah_pelanggaran: appState.violationCount,
+                keterangan_report: `Peserta ${student.nama_siswa} (${student.kelas}) melakukan ${appState.violationCount} kali percobaan keluar dari layar penuh / berpindah aplikasi pada lomba ${jenisLomba}.`,
+                log_kejadian: appState.violationLogs,
+                status_tindakan: "terkunci_5x_pelanggaran",
+                updated_at: new Date().toISOString()
+            };
+
+            try {
+                const { error } = await supabaseClient
+                    .from("lomba_report")
+                    .insert([reportPayload]);
+
+                if (error) throw error;
+                statusBox.textContent = "✓ Laporan pelanggaran (5/5) berhasil tersimpan di tabel lomba_report panitia.";
+            } catch (err) {
+                console.error("Gagal menyimpan ke lomba_report:", err);
+                statusBox.textContent = "⚠️ Gagal mengirim report otomatis: " + err.message;
+            }
+        }
+
+        // 11. KONFIRMASI & PENGIRIMAN FINAL KE TABEL lomba_karya
+        function openConfirmModal() {
+            document.getElementById("confirm-submit-modal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirm-submit-modal").classList.add("hidden");
+        }
+
+        function getCerpenPayload() {
+            return {
+                judul: document.getElementById("cerpen-judul").value.trim(),
+                orientasi: document.getElementById("cerpen-orientasi").value.trim(),
+                komplikasi: document.getElementById("cerpen-komplikasi").value.trim(),
+                klimaks: document.getElementById("cerpen-klimaks").value.trim(),
+                antiklimaks: document.getElementById("cerpen-antiklimaks").value.trim(),
+                resolusi: document.getElementById("cerpen-resolusi").value.trim()
+            };
+        }
+
+        function getPuisiPayload() {
+            return {
+                judul: document.getElementById("puisi-judul").value.trim(),
+                isi: document.getElementById("puisi-isi").value.trim()
+            };
+        }
+
+        async function submitFinalKarya() {
+            const btnSend = document.getElementById("btn-final-send");
+            btnSend.disabled = true;
+            btnSend.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Mengirim...`;
+
+            clearTimeout(appState.autoSaveTimer);
+
+            const student = appState.selectedStudentObj;
+            const isCerpen = appState.category === "cerpen";
+            const nowIso = new Date().toISOString();
+
+            const payload = {
+                siswa_id: student.id,
+                nama_siswa: student.nama_siswa,
+                kelas: student.kelas,
+                jenis_lomba: appState.category,
+                puisi: !isCerpen ? getPuisiPayload() : null,
+                cerpen: isCerpen ? getCerpenPayload() : null,
+                status: "submitted",
+                updated_at: nowIso,
+                submitted_at: nowIso
+            };
+
+            try {
+                if (appState.karyaRecordId) {
+                    const { error } = await supabaseClient
+                        .from("lomba_karya")
+                        .update(payload)
+                        .eq("id", appState.karyaRecordId);
+                    if (error) throw error;
+                } else {
+                    const { error } = await supabaseClient
+                        .from("lomba_karya")
+                        .insert([payload]);
+                    if (error) throw error;
+                }
+
+                appState.isLockedOrSubmitted = true;
+                appState.isExamActive = false;
+
+                closeConfirmModal();
+                document.getElementById("exam-header").classList.add("hidden");
+
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+
+                document.getElementById("done-title").textContent = "Karya Berhasil Dikirim!";
+                document.getElementById("done-student-name").textContent = student.nama_siswa;
+                document.getElementById("done-student-class").textContent = student.kelas;
+                document.getElementById("done-category").textContent = appState.category;
+                document.getElementById("done-time-info").textContent =
+                    "Waktu Kirim: " + new Date(nowIso).toLocaleString("id-ID");
+                document.getElementById("done-violation-summary").textContent =
+                    `${appState.violationCount} Pelanggaran`;
+
+                switchView("view-success");
+            } catch (err) {
+                console.error("Gagal mengirim karya final:", err);
+                showToast("Gagal mengirim karya: " + (err.message || "Periksa koneksi internet"), "error");
+                btnSend.disabled = false;
+                btnSend.textContent = "Ya, Kirim Karya";
+            }
+        }
+    </script>
+</body>
+</html>
