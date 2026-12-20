@@ -742,20 +742,51 @@
       }));
     }
 
+    function getMapelTheme(namaMapel = "") {
+      const m = namaMapel.toLowerCase();
+      if (m.includes("ipa") || m.includes("pengetahuan alam") || m.includes("sains")) {
+        return { icon: "🔬", c1: "#0284c7", c2: "#0d9488", bg1: "rgba(2,132,199,0.14)", bg2: "rgba(13,148,136,0.14)" };
+      }
+      if (m.includes("seni")) {
+        return { icon: "🎨", c1: "#7c3aed", c2: "#db2777", bg1: "rgba(124,58,237,0.14)", bg2: "rgba(219,39,119,0.14)" };
+      }
+      if (m.includes("koding") || m.includes("informatika") || m.includes("komputer")) {
+        return { icon: "💻", c1: "#4f46e5", c2: "#06b6d4", bg1: "rgba(79,70,229,0.14)", bg2: "rgba(6,182,212,0.14)" };
+      }
+      if (m.includes("matematika")) {
+        return { icon: "📐", c1: "#2563eb", c2: "#4f46e5", bg1: "rgba(37,99,235,0.14)", bg2: "rgba(79,70,229,0.14)" };
+      }
+      return { icon: "📚", c1: "#7c3aed", c2: "#ec4899", bg1: "rgba(124,58,237,0.14)", bg2: "rgba(236,72,153,0.14)" };
+    }
+
     function renderAssignments() {
       const list = document.getElementById("assignment-list");
       const empty = document.getElementById("assignment-empty");
       list.innerHTML = "";
       if (!state.assignments.length) { empty.classList.remove("hidden"); return; }
       empty.classList.add("hidden");
+
       state.assignments.forEach(a => {
+        const theme = getMapelTheme(a.nama_mapel);
         const div = document.createElement("div");
         div.className = "assign-card";
+        div.style.setProperty("--card-c1", theme.c1);
+        div.style.setProperty("--card-c2", theme.c2);
+        div.style.setProperty("--card-bg1", theme.bg1);
+        div.style.setProperty("--card-bg2", theme.bg2);
+
         div.innerHTML = `
+          <div class="assign-top">
+            <div class="assign-icon">${theme.icon}</div>
+            <span class="assign-kelas-badge">Kelas ${esc(a.nama_kelas)}</span>
+          </div>
           <div class="assign-mapel">${esc(a.nama_mapel)}</div>
-          <div class="assign-kelas">Kelas ${esc(a.nama_kelas)}</div>
-          <div class="assign-meta">TP ${esc(a.tahun_pelajaran)} • Semester ${esc(a.semester)}</div>
-          <div class="assign-meta" style="margin-top:6px;"><strong>Guru:</strong> ${esc(a.guru_nama)}</div>
+          <div class="assign-meta">📅 TP ${esc(a.tahun_pelajaran)} • Semester ${esc(a.semester)}</div>
+          <div class="assign-meta">👨‍🏫 <strong>${esc(a.guru_nama)}</strong></div>
+          <div class="assign-footer">
+            <span>Buka Administrasi</span>
+            <span class="assign-arrow">→</span>
+          </div>
         `;
         div.addEventListener("click", () => openWorkspace(a));
         list.appendChild(div);
