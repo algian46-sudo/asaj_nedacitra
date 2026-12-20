@@ -497,8 +497,8 @@
             <div>Mengetahui,</div>
             <div>Kepala Sekolah</div>
             <div class="ttd-space"></div>
-            <div style="font-weight:700; text-decoration:underline;">........................................</div>
-            <div>NIP. ........................</div>
+            <div style="font-weight:700; text-decoration:underline;" id="ttd-kepsek-nama">........................................</div>
+            <div>NIP. <span id="ttd-kepsek-nip">........................</span></div>
           </div>
           <div class="ttd-box">
             <div>Bekasi, .................... 2026</div>
@@ -524,6 +524,7 @@
     const state = {
       isDemo: false,
       profile: null,
+      kepsek: null,
       assignments: [],
       currentAssignment: null,
       activeTab: "absen",
@@ -684,6 +685,16 @@
     }
 
     async function loadAssignments() {
+      // Ambil data Kepala Sekolah dari adm_guru
+      const { data: kepsekData } = await sbClient
+        .from("adm_guru")
+        .select("nama_lengkap, nip, role")
+        .or("role.ilike.%kepala sekolah%,role.ilike.%kepala_sekolah%,role.ilike.%kepsek%")
+        .limit(1)
+        .maybeSingle();
+
+      state.kepsek = kepsekData || null;
+
       const role = String(state.profile?.role || "guru").toLowerCase();
       let query = sbClient.from("adm_penugasan").select(`
         id, guru_id, mapel_id, kelas_id, kktp,
@@ -819,6 +830,8 @@
       document.getElementById("info-semester").textContent = a.semester;
       document.getElementById("ttd-guru-nama").textContent = a.guru_nama;
       document.getElementById("ttd-guru-nip").textContent = a.guru_nip || "-";
+      document.getElementById("ttd-kepsek-nama").textContent = state.kepsek?.nama_lengkap || "........................................";
+      document.getElementById("ttd-kepsek-nip").textContent = state.kepsek?.nip || "........................";
 
       await loadWorkspaceData(a);
       switchTab(state.activeTab || "absen");
