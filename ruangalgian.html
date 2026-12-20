@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUANG KERJA ALGIAN MANGGARA, S.Agr</title>
+  <style>
+    :root {
+      --bg-violet: #ede9fe;
+      --bg-sky: #e0f2fe;
+      --bg-pink: #fce7f3;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.90);
+      --border-glass: rgba(167, 139, 250, 0.28);
+      --text: #0f172a;
+      --muted: #475569;
+      --violet: #7c3aed;
+      --indigo: #4f46e5;
+      --pink: #db2777;
+      --sky: #0284c7;
+      --shadow-glass: 0 18px 42px rgba(79, 70, 229, 0.12), 0 4px 16px rgba(219, 39, 119, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(167, 139, 250, 0.45), transparent 40%),
+        radial-gradient(circle at 90% 12%, rgba(56, 189, 248, 0.35), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(244, 114, 182, 0.32), transparent 46%),
+        linear-gradient(135deg, var(--bg-violet) 0%, #ffffff 48%, var(--bg-pink) 100%);
+      background-attachment: fixed;
+      line-height: 1.45;
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Hero Header */
+    .hero {
+      border-radius: 26px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      right: -60px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.12), rgba(2, 132, 199, 0.12));
+      color: var(--indigo);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, var(--indigo), var(--violet), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 1;
+    }
+    .clock-pill {
+      background: var(--surface-strong);
+      border: 1px solid var(--border-glass);
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      text-align: right;
+    }
+    .clock-pill span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .stats-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(219, 39, 119, 0.22);
+    }
+
+    /* Controls Bar */
+    .controls {
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: var(--surface-strong);
+      font-size: 13px;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--violet);
+      color: var(--violet);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--indigo), var(--pink));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.24);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--c1), var(--c2));
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--c1);
+      box-shadow: 0 18px 34px rgba(79, 70, 229, 0.16), 0 6px 14px rgba(15, 23, 42, 0.06);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.24s ease;
+    }
+    .card:hover .card-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--c1);
+      background: var(--bg1);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #1e1b4b;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--c1);
+    }
+    .card-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    .card:hover .card-arrow {
+      transform: translateX(5px);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 20px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 22px 20px; }
+      .hero-right { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero glass">
+      <div>
+        <div class="badge">✨ Portal Program Kerja Digital • SMP Negeri 8 Cikarang Utara</div>
+        <h1>RUANG KERJA ALGIAN MANGGARA, S.Agr</h1>
+        <p>Kumpulan aplikasi &amp; asisten digital penunjang pembelajaran, penilaian, administrasi kelas, wali kelas, dan sarana prasarana • NIP. 199404122025211046</p>
+      </div>
+      <div class="hero-right">
+        <div class="clock-pill" id="live-clock">
+          --:--:-- WIB
+          <span id="live-date">Memuat tanggal...</span>
+        </div>
+        <div class="stats-pill" id="count-pill">11 Aplikasi Aktif</div>
+      </div>
+    </header>
+
+    <!-- Search & Filter -->
+    <section class="controls glass">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Cari aplikasi, contoh: soal, rapor, TTE, sarpras..." />
+      </div>
+      <div class="filters" id="filter-bar">
+        <button type="button" class="filter-btn active" data-cat="Semua">Semua</button>
+        <button type="button" class="filter-btn" data-cat="AI & Asisten">AI &amp; Asisten</button>
+        <button type="button" class="filter-btn" data-cat="Administrasi & TTE">Administrasi &amp; TTE</button>
+        <button type="button" class="filter-btn" data-cat="Penilaian & Soal">Penilaian &amp; Soal</button>
+        <button type="button" class="filter-btn" data-cat="Wali Kelas & Sarpras">Wali Kelas &amp; Sarpras</button>
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <main class="grid" id="cards-grid"></main>
+
+    <footer>
+      © 2026 Algian Manggara, S.Agr • SMP Negeri 8 Cikarang Utara (Nedacitra)
+    </footer>
+  </div>
+
+  <script>
+    const APPS = [
+      {
+        title: "NEDAQUIZ",
+        category: "AI & Asisten",
+        icon: "🎯",
+        desc: "Kuis interaktif berbasis AI untuk meningkatkan keterlibatan dan evaluasi belajar siswa.",
+        url: "https://share.gemini.google/NKwbtRNGhHz6",
+        c1: "#7c3aed", c2: "#db2777", bg1: "rgba(124,58,237,0.12)", bg2: "rgba(219,39,119,0.12)"
+      },
+      {
+        title: "ASISTEN GURU NEDACITRA",
+        category: "AI & Asisten",
+        icon: "🤖",
+        desc: "Perangkat ajar otomatis berbasis AI untuk menyusun modul, materi, dan dokumen pembelajaran.",
+        url: "https://share.gemini.google/D01KGMVswWAx",
+        c1: "#4f46e5", c2: "#0284c7", bg1: "rgba(79,70,229,0.12)", bg2: "rgba(2,132,199,0.12)"
+      },
+      {
+        title: "SISTEM TTE NEDACITRA",
+        category: "Administrasi & TTE",
+        icon: "🔐",
+        desc: "Layanan tanda tangan elektronik (TTE) berbasis QR dan validasi dokumen resmi sekolah.",
+        url: "https://script.google.com/macros/s/AKfycbxpRUFVeN9XkSlXIgbSwLb-Ej3owY6Bt_YToFLJdQjg-CQYgLi4m8aV8y1VFi34EHCM/exec",
+        c1: "#0284c7", c2: "#0d9488", bg1: "rgba(2,132,199,0.12)", bg2: "rgba(13,148,136,0.12)"
+      },
+      {
+        title: "ADMINISTRASI GURU",
+        category: "Administrasi & TTE",
+        icon: "🗂️",
+        desc: "Absensi, jurnal mengajar, rekap kehadiran, nilai formatif, sumatif, dan rapor berbasis Supabase.",
+        url: "https://algian46-sudo.github.io/asaj_nedacitra/administrasiguru.html",
+        c1: "#7c3aed", c2: "#4f46e5", bg1: "rgba(124,58,237,0.12)", bg2: "rgba(79,70,229,0.12)"
+      },
+      {
+        title: "GENERATOR KARTU SOAL",
+        category: "Penilaian & Soal",
+        icon: "🃏",
+        desc: "Pembuat kartu soal terstruktur siap cetak sesuai standar evaluasi pembelajaran.",
+        url: "https://algian46-sudo.github.io/nedacitra/generator_kartu_soal_1.html",
+        c1: "#db2777", c2: "#f43f5e", bg1: "rgba(219,39,119,0.12)", bg2: "rgba(244,63,94,0.12)"
+      },
+      {
+        title: "GENERATOR BANK SOAL",
+        category: "Penilaian & Soal",
+        icon: "📚",
+        desc: "Pengelola dan generator bank soal untuk mendukung pelaksanaan ujian digital maupun cetak.",
+        url: "https://algian46-sudo.github.io/nedacitra/bank_soal.html",
+        c1: "#6366f1", c2: "#8b5cf6", bg1: "rgba(99,102,241,0.12)", bg2: "rgba(139,92,246,0.12)"
+      },
+      {
+        title: "ANALISIS NILAI SUMATIF",
+        category: "Penilaian & Soal",
+        icon: "📊",
+        desc: "Pengolahan dan analisis hasil penilaian sumatif siswa secara cepat dan terukur.",
+        url: "https://algian46-sudo.github.io/nedacitra/analisisnilai.html",
+        c1: "#0284c7", c2: "#2563eb", bg1: "rgba(2,132,199,0.12)", bg2: "rgba(37,99,235,0.12)"
+      },
+      {
+        title: "ANALISIS NILAI HARIAN, PENGAYAAN & REMEDIAL",
+        category: "Penilaian & Soal",
+        icon: "📈",
+        desc: "Analisis nilai harian sekaligus pemetaan program pengayaan dan remedial peserta didik.",
+        url: "https://algian46-sudo.github.io/asaj_nedacitra/analisis_harian.html",
+        c1: "#0d9488", c2: "#059669", bg1: "rgba(13,148,136,0.12)", bg2: "rgba(5,150,105,0.12)"
+      },
+      {
+        title: "ADMINISTRASI UMUM WALI",
+        category: "Wali Kelas & Sarpras",
+        icon: "👨‍👩‍👧‍👦",
+        desc: "Portal administrasi kelas dan pemantauan siswa terintegrasi untuk wali kelas dan orang tua.",
+        url: "https://algian46-sudo.github.io/nedacitra/siswawali.html",
+        c1: "#7c3aed", c2: "#ec4899", bg1: "rgba(124,58,237,0.12)", bg2: "rgba(236,72,153,0.12)"
+      },
+      {
+        title: "LAPORAN JURNAL GURU WALI",
+        category: "Wali Kelas & Sarpras",
+        icon: "📝",
+        desc: "Pelaporan jurnal, observasi, dan tindak lanjut bimbingan siswa oleh guru wali.",
+        url: "https://algian46-sudo.github.io/nedacitra/apkguruwali.html",
+        c1: "#4f46e5", c2: "#7c3aed", bg1: "rgba(79,70,229,0.12)", bg2: "rgba(124,58,237,0.12)"
+      },
+      {
+        title: "APK SARPRAS",
+        category: "Wali Kelas & Sarpras",
+        icon: "🏫",
+        desc: "Manajemen inventaris, aset, berita acara, dan pelaporan sarana prasarana sekolah.",
+        url: "https://algian46-sudo.github.io/nedacitra/apksarpras.html",
+        c1: "#0f766e", c2: "#0284c7", bg1: "rgba(15,118,110,0.12)", bg2: "rgba(2,132,199,0.12)"
+      }
+    ];
+
+    let activeCat = "Semua";
+    let searchQuery = "";
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const filtered = APPS.filter(app => {
+        const matchCat = activeCat === "Semua" || app.category === activeCat;
+        const q = searchQuery.toLowerCase();
+        const matchQ = !q || app.title.toLowerCase().includes(q) || app.desc.toLowerCase().includes(q) || app.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("count-pill").textContent = `${filtered.length} Aplikasi Ditampilkan`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state glass">Tidak ada aplikasi yang cocok dengan pencarian "<strong>${searchQuery}</strong>".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => `
+        <a class="card" href="${app.url}" target="_blank" rel="noopener noreferrer"
+           style="--c1:${app.c1}; --c2:${app.c2}; --bg1:${app.bg1}; --bg2:${app.bg2};">
+          <div class="card-top">
+            <div class="card-icon">${app.icon}</div>
+            <span class="card-cat">${app.category}</span>
+          </div>
+          <div class="card-title">${app.title}</div>
+          <div class="card-desc">${app.desc}</div>
+          <div class="card-footer">
+            <span>Buka Aplikasi</span>
+            <span class="card-arrow">→</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      renderCards();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderCards();
+      });
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const dateStr = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("live-clock").innerHTML = `${timeStr} WIB <span>${dateStr}</span>`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderCards();
+  </script>
+</body>
+</html>
