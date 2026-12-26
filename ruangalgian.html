@@ -332,7 +332,7 @@
           --:--:-- WIB
           <span id="live-date">Memuat tanggal...</span>
         </div>
-        <div class="stats-pill" id="count-pill">11 Aplikasi Aktif</div>
+        <div class="stats-pill" id="count-pill">12 Aplikasi Aktif</div>
       </div>
     </header>
 
@@ -340,7 +340,7 @@
     <section class="controls glass">
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Cari aplikasi, contoh: soal, rapor, TTE, sarpras..." />
+        <input type="text" id="search-input" placeholder="Cari aplikasi, contoh: soal, ujian, rapor, TTE, sarpras..." />
       </div>
       <div class="filters" id="filter-bar">
         <button type="button" class="filter-btn active" data-cat="Semua">Semua</button>
@@ -361,6 +361,7 @@
 
   <script>
     const APPS = [
+      // 1. AI & Asisten
       {
         title: "NEDAQUIZ",
         category: "AI & Asisten",
@@ -377,6 +378,16 @@
         url: "https://share.gemini.google/XYuLDK70m71l",
         c1: "#4f46e5", c2: "#0284c7", bg1: "rgba(79,70,229,0.12)", bg2: "rgba(2,132,199,0.12)"
       },
+
+      // 2. Administrasi & TTE
+      {
+        title: "ADMINISTRASI GURU",
+        category: "Administrasi & TTE",
+        icon: "🗂️",
+        desc: "Absensi, jurnal mengajar, rekap kehadiran, nilai formatif, sumatif, dan rapor berbasis Supabase.",
+        url: "https://algian46-sudo.github.io/asaj_nedacitra/administrasiguru.html",
+        c1: "#7c3aed", c2: "#4f46e5", bg1: "rgba(124,58,237,0.12)", bg2: "rgba(79,70,229,0.12)"
+      },
       {
         title: "SISTEM TTE NEDACITRA",
         category: "Administrasi & TTE",
@@ -385,13 +396,15 @@
         url: "https://script.google.com/macros/s/AKfycbxpRUFVeN9XkSlXIgbSwLb-Ej3owY6Bt_YToFLJdQjg-CQYgLi4m8aV8y1VFi34EHCM/exec",
         c1: "#0284c7", c2: "#0d9488", bg1: "rgba(2,132,199,0.12)", bg2: "rgba(13,148,136,0.12)"
       },
+
+      // 3. Penilaian & Soal (urut dari pembuatan soal → analisis hasil)
       {
-        title: "ADMINISTRASI GURU",
-        category: "Administrasi & TTE",
-        icon: "🗂️",
-        desc: "Absensi, jurnal mengajar, rekap kehadiran, nilai formatif, sumatif, dan rapor berbasis Supabase.",
-        url: "https://algian46-sudo.github.io/asaj_nedacitra/administrasiguru.html",
-        c1: "#7c3aed", c2: "#4f46e5", bg1: "rgba(124,58,237,0.12)", bg2: "rgba(79,70,229,0.12)"
+        title: "GENERATOR BANK SOAL",
+        category: "Penilaian & Soal",
+        icon: "📚",
+        desc: "Pengelola dan generator bank soal untuk mendukung pelaksanaan ujian digital maupun cetak.",
+        url: "https://algian46-sudo.github.io/nedacitra/bank_soal.html",
+        c1: "#6366f1", c2: "#8b5cf6", bg1: "rgba(99,102,241,0.12)", bg2: "rgba(139,92,246,0.12)"
       },
       {
         title: "GENERATOR KARTU SOAL",
@@ -402,12 +415,12 @@
         c1: "#db2777", c2: "#f43f5e", bg1: "rgba(219,39,119,0.12)", bg2: "rgba(244,63,94,0.12)"
       },
       {
-        title: "GENERATOR BANK SOAL",
+        title: "ANALISIS HASIL UJIAN",
         category: "Penilaian & Soal",
-        icon: "📚",
-        desc: "Pengelola dan generator bank soal untuk mendukung pelaksanaan ujian digital maupun cetak.",
-        url: "https://algian46-sudo.github.io/nedacitra/bank_soal.html",
-        c1: "#6366f1", c2: "#8b5cf6", bg1: "rgba(99,102,241,0.12)", bg2: "rgba(139,92,246,0.12)"
+        icon: "📋",
+        desc: "Pengolahan, rekapitulasi, dan analisis butir maupun hasil ujian peserta didik secara terstruktur.",
+        url: "https://algian46-sudo.github.io/nedacitra/analisishasilujian.html",
+        c1: "#9333ea", c2: "#ec4899", bg1: "rgba(147,51,234,0.12)", bg2: "rgba(236,72,153,0.12)"
       },
       {
         title: "ANALISIS NILAI SUMATIF",
@@ -425,6 +438,8 @@
         url: "https://algian46-sudo.github.io/asaj_nedacitra/analisis_harian.html",
         c1: "#0d9488", c2: "#059669", bg1: "rgba(13,148,136,0.12)", bg2: "rgba(5,150,105,0.12)"
       },
+
+      // 4. Wali Kelas & Sarpras
       {
         title: "ADMINISTRASI UMUM WALI",
         category: "Wali Kelas & Sarpras",
