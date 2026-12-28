@@ -1,0 +1,29 @@
+  :root { --blue:#259cd7; --pink:#dd1d5e; --ink:#1b1f3b; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; background:#0e1726; overflow:hidden; }
+  body { display:grid; place-items:center; font-family:"Press Start 2P",ui-monospace,monospace; color:#fff;
+         -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  #game { position:relative; aspect-ratio:144/256; height:min(100dvh, 100vw*256/144); touch-action:none; cursor:pointer; }
+  canvas { width:100%; height:100%; display:block; image-rendering:pixelated; }
+  .txt { text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),3px 3px var(--ink); }
+  #hud { position:absolute; top:6%; width:100%; text-align:center; pointer-events:none; }
+  #score { font-size:clamp(20px,6dvh,44px); }
+  #level { margin-top:1.2dvh; font-size:clamp(8px,1.6dvh,12px); color:#ffe08a; }
+  #level.up { color:var(--pink); }
+  #panel { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+           padding:9% 8% 24%; text-align:center; pointer-events:none; }
+  #panel > div { display:flex; flex-direction:column; align-items:center; gap:2dvh; }
+  #panel img { height:11dvh; image-rendering:auto; filter:drop-shadow(2px 2px 0 var(--ink)); }
+  #title { font-size:clamp(12px,3.2dvh,24px); color:#fff; line-height:1.4; }
+  #title b { color:var(--pink); font-weight:normal; }
+  #msg { font-size:clamp(8px,1.6dvh,12px); line-height:1.8; background:rgba(27,31,59,.82); border:3px solid var(--ink);
+         box-shadow:0 0 0 3px var(--blue); padding:1.4em 1.2em; }
+  #hint { font-size:clamp(9px,1.8dvh,13px); color:#ffe08a; animation:blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:0 } }
+  @media (prefers-reduced-motion:reduce) { #hint { animation:none } }
+  #mute { position:absolute; top:2%; right:3%; z-index:1; padding:8px; line-height:0; color:#fff; cursor:pointer;
+          background:rgba(27,31,59,.6); border:2px solid var(--ink); }
+  #mute:focus-visible { outline:2px solid #ffe08a; outline-offset:2px; }
+  #mute .off, #mute[aria-pressed="true"] .on { display:none; }
+  #mute[aria-pressed="true"] .off { display:inline; }
+  [hidden] { display:none !important; }
