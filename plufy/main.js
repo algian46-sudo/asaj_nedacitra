@@ -10,7 +10,7 @@
   const hud = $('hud'), scoreEl = $('score'), levelEl = $('level'), panel = $('panel'), titleEl = $('title'), msgEl = $('msg'), hintEl = $('hint');
   const intro = { title: titleEl.innerHTML, msg: msgEl.innerHTML };
 
-  const img = src => Object.assign(new Image(), { src: '/plufy/assets/' + src });
+  const img = src => Object.assign(new Image(), { src: 'https://algian46-sudo.github.io/asaj_nedacitra/plufy/assets/' + src });
   const A = { bird: img('bird.png'), pole: img('pole.png'), ground: img('ground.png'), bg: img('bg.png') };
 
   let best = 0;
